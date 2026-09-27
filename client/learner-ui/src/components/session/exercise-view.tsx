@@ -79,7 +79,7 @@ function instructionFor(item: ExerciseItem): string {
     case 'en_ett':
       return 'en or ett?';
     case 'translate':
-      return item.prompt.lang === TARGET_LANG ? 'What does this mean?' : 'How do you say this in Swedish?';
+      return item.prompt.lang === TARGET_LANG ? 'Translate this word' : 'How do you say this in Swedish?';
     case 'assemble':
       return 'Type this word in Swedish';
     case 'base_form':

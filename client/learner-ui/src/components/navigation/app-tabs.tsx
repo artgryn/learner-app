@@ -1,30 +1,33 @@
-import { Icon, Label, NativeTabs } from 'expo-router/unstable-native-tabs';
-import { useColorScheme } from 'react-native';
+import { NativeTabs } from 'expo-router/unstable-native-tabs';
 
 import { Colors } from '@/constants/theme';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 
-// SDK 54 (Expo Go compatible): Icon/Label are separate exports, not NativeTabs.Trigger.* statics.
-// Icon Android support needs a native `drawable` resource, which Expo Go can't provide — icons are
-// iOS-only for now (labels still show on Android); iOS is the primary target per the product brief.
+// SDK 57: Icon/Label are NativeTabs.Trigger.* statics — the standalone Icon/Label exports this file
+// used on SDK 54 are gone. Icons stay iOS-only (`sf`) for now; labels still show on Android. Android
+// icons no longer need a native drawable — NativeTabs.Trigger.VectorIcon can feed the `src` prop —
+// but that's a design call, not part of this upgrade. iOS is the primary target per the product brief.
 export default function AppTabs() {
   const scheme = useColorScheme();
-  const colors = Colors[scheme ?? 'light'];
+  const colors = Colors[scheme];
 
   return (
     <NativeTabs backgroundColor={colors.surface} tintColor={colors.accentPrimary}>
       <NativeTabs.Trigger name="index">
-        <Label>Home</Label>
-        <Icon sf={{ default: 'house', selected: 'house.fill' }} />
+        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="lists">
-        <Label>Lists</Label>
-        <Icon sf="list.bullet" />
+        <NativeTabs.Trigger.Label>Lists</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="list.bullet" />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="settings">
-        <Label>Account</Label>
-        <Icon sf={{ default: 'person.crop.circle', selected: 'person.crop.circle.fill' }} />
+        <NativeTabs.Trigger.Label>Account</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'person.crop.circle', selected: 'person.crop.circle.fill' }}
+        />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

@@ -1,10 +1,15 @@
-import { Pressable, StyleSheet, type ViewStyle } from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/components/ui/themed-text';
 import { Radius, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-export type OptionState = 'neutral' | 'selected' | 'correct' | 'wrong';
+// 'missed' = a correct answer the user did NOT pick — distinct from 'correct' (a correct answer
+// the user DID pick) so a partially-right multi_select shows exactly what was missed instead of
+// looking indistinguishable from a fully-correct answer. Single-select exercises only ever use
+// 'correct'/'wrong'/'neutral' since there's nothing to miss with one pick.
+export type OptionState = 'neutral' | 'selected' | 'correct' | 'wrong' | 'missed';
 
 type OptionButtonProps = {
   label: string;
@@ -32,9 +37,23 @@ export function OptionButton({
       ? { borderColor: theme.success, backgroundColor: theme.successTint }
       : state === 'wrong'
         ? { borderColor: theme.error, backgroundColor: theme.errorTint }
-        : state === 'selected'
-          ? { borderColor: theme.accentPrimary, backgroundColor: theme.accentPrimaryTint }
-          : { borderColor: theme.borderHairline, backgroundColor: theme.surface };
+        : state === 'missed'
+          ? { borderColor: theme.highlight, backgroundColor: theme.highlightTint }
+          : state === 'selected'
+            ? { borderColor: theme.accentPrimary, backgroundColor: theme.accentPrimaryTint }
+            : { borderColor: theme.borderHairline, backgroundColor: theme.surface };
+
+  // Icon reinforces the color so correct/wrong/missed don't rely on color alone (and stays
+  // legible even where the tint is subtle) — same three glyphs everywhere a graded option
+  // appears, single-choice or multi-select.
+  const icon =
+    state === 'correct'
+      ? { name: 'check' as const, color: theme.success }
+      : state === 'wrong'
+        ? { name: 'x' as const, color: theme.error }
+        : state === 'missed'
+          ? { name: 'plus-circle' as const, color: theme.highlight }
+          : null;
 
   return (
     <Pressable
@@ -47,9 +66,16 @@ export function OptionButton({
         pressed && !disabled && styles.pressed,
         style,
       ]}>
-      <ThemedText type="body" style={align === 'left' ? styles.labelLeft : styles.labelCenter}>
+      <ThemedText
+        type="body"
+        style={[align === 'left' ? styles.labelLeft : styles.labelCenter, icon && styles.labelWithIcon]}>
         {label}
       </ThemedText>
+      {icon && (
+        <View style={styles.iconBadge}>
+          <Feather name={icon.name} size={14} color={icon.color} />
+        </View>
+      )}
     </Pressable>
   );
 }
@@ -72,6 +98,14 @@ const styles = StyleSheet.create({
   },
   labelLeft: {
     textAlign: 'left',
+  },
+  labelWithIcon: {
+    paddingRight: Space[5],
+  },
+  iconBadge: {
+    position: 'absolute',
+    top: Space[2],
+    right: Space[2],
   },
   pressed: {
     opacity: 0.75,

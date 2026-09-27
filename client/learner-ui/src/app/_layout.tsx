@@ -1,10 +1,10 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useState } from 'react';
-import { useColorScheme } from 'react-native';
 
 import AppTabs from '@/components/navigation/app-tabs';
 import { LoadingScreen } from '@/components/ui/loading-screen';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AuthScreen } from '@/screens/auth-screen';
 import { InitAccountScreen } from '@/screens/init-account-screen';
 

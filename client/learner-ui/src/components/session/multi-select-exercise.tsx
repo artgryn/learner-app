@@ -31,8 +31,14 @@ export function MultiSelectExercise({ options, correctAnswers, onSubmit }: Multi
 
   function stateFor(option: string): OptionState {
     if (graded) {
-      if (correctAnswers.includes(option)) return 'correct';
-      if (selected.has(option)) return 'wrong';
+      const isCorrectAnswer = correctAnswers.includes(option);
+      const wasSelected = selected.has(option);
+      // Distinguish "you picked this and it's right" from "this was right but you never picked
+      // it" (previously both just showed 'correct', so a partial answer silently looked
+      // complete — the missing picks appeared to have graded themselves in).
+      if (isCorrectAnswer && wasSelected) return 'correct';
+      if (isCorrectAnswer && !wasSelected) return 'missed';
+      if (wasSelected) return 'wrong';
       return 'neutral';
     }
     return selected.has(option) ? 'selected' : 'neutral';
