@@ -288,6 +288,19 @@ fields to `ProgressService` — don't duplicate that mapping in a third place.
   `wipe_all.sql` — three widening levels of reset: user activity only /
   activity + catalog (keep language + account) / everything. See each file's
   header comment for the exact table list.
+- `src/test/resources/db/test_fixture.sql` + `application-test.yml` — the
+  `@SpringBootTest` suite runs against its OWN database, `learner_test_db`,
+  in the same compose container, and rebuilds it from `01_schema.sql` + the
+  fixture on every context start. The dev DB is never touched by a test run.
+  The `ensureTestDatabase` Gradle task (build.gradle, wired to `test`) starts
+  the compose service and creates that database if it is missing, so a cold
+  machine or a fresh clone needs no manual setup; `-PskipTestDb` opts out.
+  The fixture is tiny and hard-coded into the tests' assertions (list 1 =
+  3 words, list 2 = 1 word restricted to `{en_ett,translate}`, account 1
+  enrolled in list 1), and it deliberately
+  carries one same-pos sibling per pos per language so every word has a real
+  distractor pool — without that, `eligibleTypes()` starves and each word
+  yields a single exercise.
 - The `.md` files (lexeme, word_form, translation, list, list_item, account,
   user_list, list_progress, sessions, attempt, etc.) are the design knowledge
   base — per-table specs with rationale.

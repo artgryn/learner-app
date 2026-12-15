@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { usePathname } from 'expo-router';
 import { Tabs, TabList, TabTrigger, TabSlot, TabTriggerSlotProps, TabListProps } from 'expo-router/ui';
+import { type ComponentRef, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/ui/themed-text';
@@ -46,12 +47,16 @@ export default function AppTabs() {
 
 type TabButtonProps = TabTriggerSlotProps & { icon: keyof typeof Feather.glyphMap };
 
-export function TabButton({ children, isFocused, icon, ...props }: TabButtonProps) {
+export function TabButton({ children, isFocused, icon, ref, ...props }: TabButtonProps) {
   const theme = useTheme();
   const color = isFocused ? theme.accentPrimary : theme.textSecondary;
 
   return (
-    <View {...props} style={styles.tabButton}>
+    // expo-router 58 declares TabTriggerSlotProps with `React.RefAttributes<View>`, but in
+    // RN 0.88 `View` in a type position is the component function, not a View instance — so
+    // the ref it hands us doesn't typecheck when spread onto a real <View>. The runtime value
+    // IS a View instance ref, so pull it out of the spread and re-attach it as one.
+    <View ref={ref as Ref<ComponentRef<typeof View>>} {...props} style={styles.tabButton}>
       <Feather name={icon} size={20} color={color} />
       <ThemedText type="caption1" color={isFocused ? 'accentPrimary' : 'textSecondary'}>
         {children}

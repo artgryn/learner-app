@@ -1,0 +1,28 @@
+# =============================================================
+#  Test-profile overrides (activated by @ActiveProfiles("test")).
+#
+#  The @SpringBootTest controller tests run against a REAL PostgreSQL and
+#  assert on concrete ids and counts (list 1 "Swedish Basics", list 2
+#  "En/Ett Nouns", account 1 enrolled in list 1). That needs a fixed,
+#  known dataset - so they get their own database, learner_test_db, in the
+#  same compose container as the dev DB. The dev DB (learner_db, loaded
+#  with seed_first50) is never touched by a test run.
+#
+#  Both the container and the database are brought up by the
+#  `ensureTestDatabase` Gradle task, which `test` depends on - no manual
+#  setup. Opt out with -PskipTestDb to point the suite at an external DB.
+#
+#  sql.init rebuilds it from scratch before every Spring context start:
+#  01_schema.sql drops and recreates every table, db/test_fixture.sql
+#  (src/test/resources) reloads the fixture. Spring Boot orders script
+#  init BEFORE the EntityManagerFactory, so Hibernate's ddl-auto: validate
+#  still sees the freshly created schema.
+# =============================================================
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:15432/learner_test_db
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/01_schema.sql
+      data-locations: classpath:db/test_fixture.sql

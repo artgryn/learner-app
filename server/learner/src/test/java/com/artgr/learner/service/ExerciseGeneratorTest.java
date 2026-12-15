@@ -358,6 +358,96 @@ class ExerciseGeneratorTest {
         assertTrue(payload.options().contains("springa") || payload.options().contains("springer"));
     }
 
+    // --- citation-form convention (CitationFormResolver.hasCitationConvention) ---
+
+    @Test
+    void englishNounCitationResolvesToSgNotIndefSg() {
+        // en nouns store sg/pl, not the Swedish indef_sg - a pos-only citation
+        // map matched neither, making every form "non-citation".
+        Lexeme house = lexeme(2L, EN, "house", "noun", null, 500);
+        house.setCitation("house");
+        List<WordForm> forms = List.of(form(2L, "sg", "house"), form(2L, "pl", "houses"));
+
+        assertTrue(citationFormResolver.isCitationForm(forms.get(0), house), "sg is the English noun citation form");
+        assertEquals(List.of("pl"), citationFormResolver.nonCitationForms(house, forms).stream()
+                .map(f -> f.getId().getFormType()).toList());
+        assertEquals("house", citationFormResolver.citationFormString(house, forms));
+    }
+
+    @Test
+    void englishNounBaseFormNeverAsksForTheFormItAlreadyShows() {
+        Lexeme house = lexeme(2L, EN, "house", "noun", null, 500);
+        house.setCitation("house");
+        Lexeme car = lexeme(8L, EN, "car", "noun", null, 250);
+        car.setCitation("car");
+        List<WordForm> forms = List.of(form(2L, "sg", "house"), form(2L, "pl", "houses"));
+        when(lexemeRepository.findDistractorCandidates("en", "noun", 2L, 500)).thenReturn(List.of(car));
+        when(wordFormRepository.findByLexemeId(2L)).thenReturn(forms);
+        when(wordFormRepository.findByLexemeId(8L)).thenReturn(List.of(form(8L, "sg", "car")));
+
+        // The prompt form is drawn at random from the non-citation forms, so
+        // one draw could pass by luck. Draw many times from ONE generator -
+        // a fresh Random(seed) per iteration would not do: new Random(n)
+        // .nextInt(2) returns 1 for every small n, so the "random" pick would
+        // be pinned to the same index on every seed and never exercise the
+        // citation form at all.
+        ExerciseGenerator generator = generator(1);
+        Set<String> promptsSeen = new java.util.HashSet<>();
+        for (int draw = 0; draw < 40; draw++) {
+            ExerciseGenerator.GeneratedExercise exercise = generator.buildExerciseQueue(
+                    house, forms, List.of(), Set.of(ExerciseType.base_form),
+                    LanguageCode.en, LanguageCode.sv, 1, false).get(0);
+
+            OptionsPayload payload = (OptionsPayload) exercise.exercise();
+            promptsSeen.add(exercise.prompt().text());
+            assertEquals("house", payload.correctAnswer());
+            assertFalse(exercise.prompt().text().equals(payload.correctAnswer()),
+                    "exercise must not answer itself (draw " + draw + ")");
+        }
+        assertEquals(Set.of("houses"), promptsSeen, "only the non-citation form may be prompted");
+    }
+
+    @Test
+    void posWithoutCitationConventionIsNotEligibleForCitationSingLingExercises() {
+        // adverb has no entry in any word_form.md catalog: nothing marks which
+        // form is the citation, so base_form/produce_form cannot be built
+        // honestly and must not be offered.
+        Lexeme snabbt = lexeme(20L, SV, "snabbt", "adverb", null, 400);
+        Lexeme ofta = lexeme(21L, SV, "ofta", "adverb", null, 410);
+        List<WordForm> forms = List.of(form(20L, "base", "snabbt"), form(20L, "comparative", "snabbare"));
+        when(lexemeRepository.findDistractorCandidates("sv", "adverb", 20L, 400)).thenReturn(List.of(ofta));
+
+        Set<ExerciseType> eligible = generator(1).eligibleTypes(snabbt, forms, List.of(), LanguageCode.en);
+
+        assertFalse(eligible.contains(ExerciseType.base_form), "no citation convention -> no base_form");
+        assertFalse(eligible.contains(ExerciseType.produce_form), "no citation convention -> no produce_form");
+        assertFalse(citationFormResolver.hasCitationConvention(snabbt));
+    }
+
+    @Test
+    void swedishAdjectiveKeepsItsCitationConvention() {
+        // 'adjective' (not 'adj') is the canonical pos spelling - the one the
+        // staging word list uses and the one word_form.md's citation table names.
+        Lexeme stark = lexeme(30L, SV, "stark", "adjective", null, 700);
+        List<WordForm> forms = List.of(
+                form(30L, "utrum", "stark"), form(30L, "neutrum", "starkt"), form(30L, "plural", "starka"));
+
+        assertTrue(citationFormResolver.hasCitationConvention(stark));
+        assertTrue(citationFormResolver.isCitationForm(forms.get(0), stark), "utrum is the Swedish adjective citation");
+        assertEquals(List.of("neutrum", "plural"), citationFormResolver.nonCitationForms(stark, forms).stream()
+                .map(f -> f.getId().getFormType()).toList());
+    }
+
+    @Test
+    void produceFormLabelsEnglishAndAdjectiveFormTypes() {
+        // produce_form puts this label in the prompt; a raw code like "pl" or
+        // "neutrum" is not a usable instruction to the learner.
+        assertEquals("plural", citationFormResolver.formTypeLabel("pl"));
+        assertEquals("singular", citationFormResolver.formTypeLabel("sg"));
+        assertEquals("3rd-person singular present", citationFormResolver.formTypeLabel("present_3sg"));
+        assertEquals("ett-gender (neuter) agreement", citationFormResolver.formTypeLabel("neutrum"));
+    }
+
     private static Language language(String code) {
         Language language = new Language();
         language.setCode(code);

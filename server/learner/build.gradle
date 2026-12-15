@@ -1,3 +1,5 @@
+import javax.inject.Inject
+
 plugins {
 	id 'java'
 	id 'org.springframework.boot' version '4.1.0'
@@ -35,6 +37,98 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+// --------------------------------------------------------------------------
+//  Test database bootstrap
+//
+//  The @SpringBootTest suite runs against a REAL PostgreSQL - the compose
+//  service in compose.yaml - and against its own database inside it,
+//  learner_test_db (src/test/resources/application-test.yml). Nothing in the
+//  test JVM manages either: spring-boot-docker-compose is developmentOnly, so
+//  it is not on the test runtime classpath. Without this task a stopped
+//  container or a fresh clone fails every test at context load with a
+//  dialect/connect error that says nothing about the real cause.
+//
+//  Skip it with -PskipTestDb (tests then use whatever
+//  spring.datasource.url resolves to - e.g. a DB supplied by CI).
+// --------------------------------------------------------------------------
+ext {
+	testDbName = 'learner_test_db'
+	// Must match compose.yaml's POSTGRES_USER and the credentials in
+	// application.yml; the test profile overrides only the database name.
+	dbUser = 'myuser'
+	composeService = 'postgres'
+}
+
+abstract class EnsureTestDatabase extends DefaultTask {
+
+	@Input abstract Property<String> getDatabaseName()
+	@Input abstract Property<String> getDatabaseUser()
+	@Input abstract Property<String> getServiceName()
+	@InputFile abstract RegularFileProperty getComposeFile()
+
+	@Inject abstract ExecOperations getExecOperations()
+
+	@TaskAction
+	void ensure() {
+		compose(['up', '-d', serviceName.get()])
+		awaitReady()
+		if (!databaseExists()) {
+			logger.lifecycle("Creating test database ${databaseName.get()}")
+			psql(['-d', 'postgres', '-c',
+			      "CREATE DATABASE ${databaseName.get()} OWNER ${databaseUser.get()}".toString()])
+		}
+	}
+
+	private void awaitReady() {
+		// `compose up -d` returns once the container is running, which is
+		// earlier than postgres accepting connections - the first run after a
+		// container create takes a few seconds to initdb.
+		for (int i = 0; i < 60; i++) {
+			if (compose(['exec', '-T', serviceName.get(),
+			             'pg_isready', '-q', '-U', databaseUser.get()], true) == 0) {
+				return
+			}
+			Thread.sleep(1000)
+		}
+		throw new GradleException(
+			"PostgreSQL in compose service '${serviceName.get()}' did not become ready within 60s")
+	}
+
+	private boolean databaseExists() {
+		def out = new ByteArrayOutputStream()
+		psql(['-d', 'postgres', '-tAc',
+		      "SELECT 1 FROM pg_database WHERE datname = '${databaseName.get()}'".toString()], out)
+		return out.toString().trim() == '1'
+	}
+
+	private void psql(List<String> args, OutputStream out = null) {
+		compose(['exec', '-T', serviceName.get(), 'psql', '-U', databaseUser.get()] + args, false, out)
+	}
+
+	private int compose(List<String> args, boolean ignoreFailure = false, OutputStream out = null) {
+		def result = execOperations.exec {
+			commandLine(['docker', 'compose', '-f', composeFile.get().asFile.absolutePath] + args)
+			ignoreExitValue = ignoreFailure
+			if (out != null) {
+				standardOutput = out
+			}
+			errorOutput = new ByteArrayOutputStream()
+		}
+		return result.exitValue
+	}
+}
+
+tasks.register('ensureTestDatabase', EnsureTestDatabase) {
+	description = 'Starts the compose PostgreSQL and creates the test database if it is missing.'
+	group = 'verification'
+	onlyIf { !project.hasProperty('skipTestDb') }
+	databaseName = project.ext.testDbName
+	databaseUser = project.ext.dbUser
+	serviceName = project.ext.composeService
+	composeFile = layout.projectDirectory.file('compose.yaml')
+}
+
 tasks.named('test') {
 	useJUnitPlatform()
+	dependsOn 'ensureTestDatabase'
 }

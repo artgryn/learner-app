@@ -1,0 +1,10 @@
+db:
+  application:
+    url: jdbc:postgresql://localhost:15432/learner_db
+    username: seeduser_learner
+    password: seedpas
+  seed:
+    url: jdbc:postgresql://localhost:15432/words_db
+    username: seeduser
+    password: seedpas
+current_position: 3001

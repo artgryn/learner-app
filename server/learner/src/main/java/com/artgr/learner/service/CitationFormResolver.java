@@ -15,15 +15,27 @@ import java.util.Optional;
 @Component
 public class CitationFormResolver {
 
-    private static final Map<String, String> CITATION_FORM_TYPE = Map.of(
-            "noun", "indef_sg",
-            "verb", "infinitive",
-            "pronoun", "subject",
-            "number", "base",
-            "adjective", "utrum"
+    // (lang, pos) -> the form_type that serves as the citation form, from the
+    // PER-LANGUAGE catalogs in doc/app-info/Data/word_form.md. Keyed by
+    // language as well as pos because the inventories genuinely differ: a
+    // Swedish noun cites indef_sg but an English noun cites sg, a Swedish
+    // adjective cites utrum but an English one base. A pos-only key resolved
+    // those English form_types to nothing, so isCitationForm() was false for
+    // the word's ENTIRE paradigm and the citation form could be handed to
+    // base_form/produce_form as the form to ask for.
+    private static final Map<String, String> CITATION_FORM_TYPE = Map.ofEntries(
+            Map.entry("sv:noun", "indef_sg"),
+            Map.entry("sv:verb", "infinitive"),
+            Map.entry("sv:pronoun", "subject"),
+            Map.entry("sv:number", "base"),
+            Map.entry("sv:adjective", "utrum"),
+            Map.entry("en:noun", "sg"),
+            Map.entry("en:verb", "infinitive"),
+            Map.entry("en:pronoun", "subject"),
+            Map.entry("en:adjective", "base")
     );
 
-    // "full name" column of doc/app-info/Data/word_form.md's Swedish catalog - the same
+    // "full name" column of doc/app-info/Data/word_form.md's catalogs - the same
     // labels ingestion/docs already use for these codes. produce_form needs this: its prompt
     // is a bare citation form (e.g. "flicka") with several sibling forms as options (flickan,
     // flickor, flickorna) - without naming which inflection is being asked for, every sibling
@@ -45,8 +57,36 @@ public class CitationFormResolver {
             Map.entry("possessive_c", "possessive (en-gender)"),
             Map.entry("possessive_n", "possessive (ett-gender)"),
             Map.entry("possessive_pl", "possessive plural"),
-            Map.entry("base", "base form")
+            Map.entry("base", "base form"),
+            // English catalog (word_form.md "form_type catalog - English")
+            Map.entry("sg", "singular"),
+            Map.entry("pl", "plural"),
+            Map.entry("present_3sg", "3rd-person singular present"),
+            // Adjective catalog (word_form.md "Swedish adjectives", plus the
+            // English base/comparative/superlative set)
+            Map.entry("utrum", "en-gender (common) agreement"),
+            Map.entry("neutrum", "ett-gender (neuter) agreement"),
+            Map.entry("plural", "plural agreement"),
+            Map.entry("definite", "definite agreement"),
+            Map.entry("comparative", "comparative"),
+            Map.entry("superlative", "superlative")
     );
+
+    private static String citationFormType(Lexeme lexeme) {
+        return CITATION_FORM_TYPE.get(lexeme.getLanguage().getCode() + ":" + lexeme.getPos());
+    }
+
+    // Whether this (lang, pos) has a citation-form convention at all. The
+    // exercise types that must tell the citation form apart from the rest of
+    // the paradigm (base_form, produce_form) are not offered when it does
+    // not: with no convention every form counts as non-citation, so the
+    // citation form itself can be picked as the form to ask for while the
+    // prompt already displays it. Uninflected parts of speech (adverb,
+    // preposition, conjunction, interjection) have no catalog entry in
+    // doc/app-info/Data/word_form.md and land here.
+    public boolean hasCitationConvention(Lexeme lexeme) {
+        return citationFormType(lexeme) != null;
+    }
 
     // Falls back to the raw code (underscores as spaces) for a form_type not yet in the
     // catalog above, rather than throwing - form_type is open text (doc/CLAUDE.md), so new
@@ -58,7 +98,7 @@ public class CitationFormResolver {
     // Bare citation form (no article/marker) - used wherever showing the
     // article would give away an answer (e.g. en_ett's own prompt).
     public String citationFormString(Lexeme lexeme, List<WordForm> forms) {
-        String citationType = CITATION_FORM_TYPE.get(lexeme.getPos());
+        String citationType = citationFormType(lexeme);
         if (citationType != null) {
             Optional<String> form = forms.stream()
                     .filter(f -> f.getId().getFormType().equals(citationType))
@@ -82,7 +122,7 @@ public class CitationFormResolver {
     }
 
     public boolean isCitationForm(WordForm form, Lexeme lexeme) {
-        String citationType = CITATION_FORM_TYPE.get(lexeme.getPos());
+        String citationType = citationFormType(lexeme);
         return citationType != null && citationType.equals(form.getId().getFormType());
     }
 

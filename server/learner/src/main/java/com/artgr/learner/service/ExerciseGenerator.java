@@ -77,15 +77,26 @@ public class ExerciseGenerator {
         if (!forms.isEmpty() && translationPartner.isPresent()) {
             types.add(ExerciseType.assemble);
         }
+        // base_form and produce_form both single out the citation form - one
+        // asks for it, the other excludes it from what it asks for - so both
+        // need the word's (lang, pos) to HAVE a citation convention. Without
+        // one, nonCitationForms() returns the whole paradigm and the citation
+        // form becomes an askable target while the prompt already shows it
+        // (see CitationFormResolver.hasCitationConvention).
+        boolean hasCitationConvention = citationFormResolver.hasCitationConvention(lexeme);
         // base_form's distractors are the lexeme's OWN same-pos pool
         // (buildDistractorCitations(lexeme,...)) - same guard reasoning.
-        if (!citationFormResolver.nonCitationForms(lexeme, forms).isEmpty() && hasSamePosDistractors(lexeme)) {
+        if (hasCitationConvention
+                && !citationFormResolver.nonCitationForms(lexeme, forms).isEmpty()
+                && hasSamePosDistractors(lexeme)) {
             types.add(ExerciseType.base_form);
         }
         // produce_form's distractors are sibling forms of THIS word, not
         // other lexemes (see buildProduceForm) - so its own guard is "enough
         // distinct forms to offer a real distractor", not same-pos siblings.
-        if (!citationFormResolver.nonCitationForms(lexeme, forms).isEmpty() && distinctFormStrings(forms).size() >= 2) {
+        if (hasCitationConvention
+                && !citationFormResolver.nonCitationForms(lexeme, forms).isEmpty()
+                && distinctFormStrings(forms).size() >= 2) {
             types.add(ExerciseType.produce_form);
         }
         if (distinctFormStrings(forms).size() >= 2 && hasSamePosDistractors(lexeme)) {

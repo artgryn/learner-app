@@ -66,7 +66,11 @@ export function MultiSelectExercise({ options, correctAnswers, onSubmit }: Multi
         ))}
       </View>
       {!graded && (
-        <Button variant="primary" disabled={selected.size === 0} onPress={handleConfirm}>
+        <Button
+          variant="primary"
+          style={styles.confirmButton}
+          disabled={selected.size === 0}
+          onPress={handleConfirm}>
           Confirm
         </Button>
       )}
@@ -76,12 +80,24 @@ export function MultiSelectExercise({ options, correctAnswers, onSubmit }: Multi
 
 const styles = StyleSheet.create({
   container: {
+    // flexGrow (not flex: 1) so this answer area absorbs the leftover height in ExerciseView's
+    // column — which is what lets Confirm pin to the bottom — without ever shrinking below the
+    // grid's own height. RN's default flexShrink is 0, so a tall grid overflows rather than
+    // compressing its tiles, same as before this became a growing box.
+    flexGrow: 1,
     gap: Space[5],
   },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Space[3],
+  },
+  // Pinned to the bottom at the same offset as ExerciseView's Next button, so Confirm and the
+  // Next that replaces it after grading sit on exactly the same level instead of Confirm riding
+  // up under the grid. Keep in sync with exercise-view's nextButton/autoAdvanceBar marginBottom.
+  confirmButton: {
+    marginTop: 'auto',
+    marginBottom: Space[5],
   },
   tile: {
     flexBasis: '46%',

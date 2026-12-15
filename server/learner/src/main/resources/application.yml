@@ -5,6 +5,15 @@ server:
 spring:
   application:
     name: learner
+  docker:
+    compose:
+      # start-only, NOT the default start-and-stop: spring-boot-docker-compose
+      # otherwise stops the postgres service every time the app shuts down,
+      # which takes the database out from under the next `./gradlew test` run
+      # (the test JVM does not manage compose - the starter is developmentOnly,
+      # so it is not on the test classpath). Stop the DB deliberately with
+      # `docker compose stop` when you actually want it down.
+      lifecycle-management: start-only
   datasource:
     url: jdbc:postgresql://localhost:15432/learner_db
     username: myuser

@@ -1,9 +1,11 @@
-import { NativeTabs } from 'expo-router/unstable-native-tabs';
+import { NativeTabs } from 'expo-router/native-tabs';
 
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
-// SDK 57: Icon/Label are NativeTabs.Trigger.* statics — the standalone Icon/Label exports this file
+// SDK 58: native tabs graduated out of `expo-router/unstable-native-tabs` to `expo-router/native-tabs`
+// — the old subpath still re-exports these but every export in it is now @deprecated.
+// Icon/Label are NativeTabs.Trigger.* statics — the standalone Icon/Label exports this file
 // used on SDK 54 are gone. Icons stay iOS-only (`sf`) for now; labels still show on Android. Android
 // icons no longer need a native drawable — NativeTabs.Trigger.VectorIcon can feed the `src` prop —
 // but that's a design call, not part of this upgrade. iOS is the primary target per the product brief.
