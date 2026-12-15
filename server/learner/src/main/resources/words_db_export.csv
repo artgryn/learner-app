@@ -1,0 +1,3002 @@
+id,lemma,lemma_lang,type,gender,tag,translation,translation_lang
+1,och,sv,conjunction,,,and,en
+2,i,sv,preposition,,,in,en
+3,att,sv,conjunction,,,that,en
+4,det,sv,pronoun,,,it,en
+5,som,sv,pronoun,,,"that, which",en
+6,en,sv,numeral,en,number,one,en
+7,på,sv,preposition,,,on,en
+8,av,sv,preposition,,,of,en
+9,för,sv,preposition,,,for,en
+10,med,sv,preposition,,,with,en
+11,till,sv,preposition,,,to,en
+12,den,sv,pronoun,,,it,en
+13,de,sv,pronoun,,,they,en
+14,inte,sv,adverb,,,not,en
+15,om,sv,preposition,,,"about, if",en
+16,ett,sv,numeral,ett,number,one,en
+17,han,sv,pronoun,,,he,en
+18,men,sv,conjunction,,,but,en
+19,jag,sv,pronoun,,,I,en
+20,sig,sv,pronoun,,,oneself,en
+21,från,sv,preposition,,,from,en
+22,vi,sv,pronoun,,,we,en
+23,så,sv,adverb,,,so,en
+24,man,sv,pronoun,,,one (generic),en
+25,när,sv,conjunction,,,when,en
+26,år,sv,noun,ett,date,year,en
+27,hon,sv,pronoun,,,she,en
+28,under,sv,preposition,,,"under, during",en
+29,också,sv,adverb,,,also,en
+30,efter,sv,preposition,,,after,en
+31,eller,sv,conjunction,,,or,en
+32,nu,sv,adverb,,,now,en
+33,sin,sv,pronoun,,,one's own,en
+34,där,sv,adverb,,,there,en
+35,vid,sv,preposition,,,"at, by",en
+36,mot,sv,preposition,,,"against, towards",en
+37,ut,sv,adverb,,,out,en
+38,vara,sv,verb,,,to be,en
+39,ha,sv,verb,,,to have,en
+40,bli,sv,verb,,,to become,en
+41,kunna,sv,verb,,,to be able to,en
+42,skola,sv,verb,,,"shall, to be going to",en
+43,komma,sv,verb,,,to come,en
+44,få,sv,verb,,,"to get, to be allowed to",en
+45,finnas,sv,verb,,,"to exist, to be there",en
+46,säga,sv,verb,,,to say,en
+47,göra,sv,verb,,,"to do, to make",en
+48,ta,sv,verb,,,to take,en
+49,gå,sv,verb,,,"to go, to walk",en
+50,se,sv,verb,,,to see,en
+51,vilja,sv,verb,,,to want,en
+52,måste,sv,verb,,,"must, to have to",en
+53,ge,sv,verb,,,to give,en
+54,stå,sv,verb,,,to stand,en
+55,hålla,sv,verb,,,to hold,en
+56,ligga,sv,verb,,,"to lie, to be lying",en
+57,veta,sv,verb,,,to know (a fact),en
+58,tycka,sv,verb,,,"to think, to have an opinion",en
+59,gälla,sv,verb,,,"to apply, to be valid",en
+60,tro,sv,verb,,,to believe,en
+61,börja,sv,verb,,,to begin,en
+62,leva,sv,verb,,,to live (be alive),en
+63,känna,sv,verb,,,"to feel, to know (a person)",en
+64,fråga,sv,verb,,,to ask,en
+65,tänka,sv,verb,,,to think,en
+66,sitta,sv,verb,,,to sit,en
+67,visa,sv,verb,,,to show,en
+68,heta,sv,verb,,,to be called,en
+69,hitta,sv,verb,,,to find,en
+70,låta,sv,verb,,,"to let, to sound",en
+71,behöva,sv,verb,,,to need,en
+72,bo,sv,verb,,,to live (reside),en
+73,arbeta,sv,verb,,,to work,en
+74,jobba,sv,verb,,,to work (colloquial),en
+75,försöka,sv,verb,,,to try,en
+76,handla,sv,verb,,,"to shop, to be about",en
+77,betyda,sv,verb,,,to mean,en
+78,verka,sv,verb,,,to seem,en
+79,skriva,sv,verb,,,to write,en
+80,läsa,sv,verb,,,to read,en
+81,prata,sv,verb,,,to talk,en
+82,tala,sv,verb,,,to speak,en
+83,hända,sv,verb,,,to happen,en
+84,fortsätta,sv,verb,,,to continue,en
+85,vänta,sv,verb,,,to wait,en
+86,spela,sv,verb,,,to play,en
+87,höra,sv,verb,,,to hear,en
+88,köra,sv,verb,,,to drive,en
+89,öka,sv,verb,,,to increase,en
+90,minska,sv,verb,,,to decrease,en
+91,skapa,sv,verb,,,to create,en
+92,ställa,sv,verb,,,to put (standing),en
+93,sätta,sv,verb,,,"to set, to put",en
+94,lägga,sv,verb,,,"to lay, to put (lying)",en
+95,bära,sv,verb,,,to carry,en
+96,dö,sv,verb,,,to die,en
+97,vinna,sv,verb,,,to win,en
+98,förlora,sv,verb,,,to lose,en
+99,välja,sv,verb,,,to choose,en
+100,äta,sv,verb,,,to eat,en
+101,dricka,sv,verb,,,to drink,en
+102,sova,sv,verb,,,to sleep,en
+103,springa,sv,verb,,,to run,en
+104,resa,sv,verb,,,to travel,en
+105,flytta,sv,verb,,,to move,en
+106,hjälpa,sv,verb,,,to help,en
+107,använda,sv,verb,,,to use,en
+108,bygga,sv,verb,,,to build,en
+109,betala,sv,verb,,,to pay,en
+110,köpa,sv,verb,,,to buy,en
+111,sälja,sv,verb,,,to sell,en
+112,kosta,sv,verb,,,to cost,en
+113,öppna,sv,verb,,,to open,en
+114,stänga,sv,verb,,,to close,en
+115,lära,sv,verb,,,"to teach, to learn",en
+116,förstå,sv,verb,,,to understand,en
+117,minnas,sv,verb,,,to remember,en
+118,glömma,sv,verb,,,to forget,en
+119,älska,sv,verb,,,to love,en
+120,gilla,sv,verb,,,to like,en
+121,hoppas,sv,verb,,,to hope,en
+122,behålla,sv,verb,,,to keep,en
+123,lämna,sv,verb,,,to leave,en
+124,ringa,sv,verb,,,to call (on the phone),en
+125,svara,sv,verb,,,to answer,en
+126,möta,sv,verb,,,to meet,en
+127,träffa,sv,verb,,,"to meet, to run into",en
+128,följa,sv,verb,,,to follow,en
+129,leda,sv,verb,,,to lead,en
+130,skicka,sv,verb,,,to send,en
+131,dra,sv,verb,,,to pull,en
+132,falla,sv,verb,,,to fall,en
+133,ändra,sv,verb,,,to change,en
+134,kalla,sv,verb,,,to call (name),en
+135,mena,sv,verb,,,to mean,en
+136,räkna,sv,verb,,,to count,en
+137,nå,sv,verb,,,to reach,en
+138,ske,sv,verb,,,to occur,en
+139,kräva,sv,verb,,,"to demand, to require",en
+140,tillhöra,sv,verb,,,to belong to,en
+141,innebära,sv,verb,,,"to imply, to entail",en
+142,undersöka,sv,verb,,,"to examine, to investigate",en
+143,beskriva,sv,verb,,,to describe,en
+144,föra,sv,verb,,,"to lead, to carry",en
+145,dela,sv,verb,,,"to share, to divide",en
+146,lyckas,sv,verb,,,to succeed,en
+147,sluta,sv,verb,,,"to stop, to finish",en
+148,stoppa,sv,verb,,,to stop,en
+149,slå,sv,verb,,,to hit,en
+150,skjuta,sv,verb,,,"to shoot, to push",en
+151,dansa,sv,verb,,,to dance,en
+152,sjunga,sv,verb,,,to sing,en
+153,le,sv,verb,,,to smile,en
+154,skratta,sv,verb,,,to laugh,en
+155,gråta,sv,verb,,,to cry,en
+156,titta,sv,verb,,,to look,en
+157,lyssna,sv,verb,,,to listen,en
+158,laga,sv,verb,,,"to cook, to fix",en
+159,städa,sv,verb,,,"to clean, to tidy",en
+160,tvätta,sv,verb,,,to wash,en
+161,duscha,sv,verb,,,to shower,en
+162,vakna,sv,verb,,,to wake up,en
+163,somna,sv,verb,,,to fall asleep,en
+164,klä,sv,verb,,,to dress,en
+165,bjuda,sv,verb,,,"to invite, to offer",en
+166,besöka,sv,verb,,,to visit,en
+167,studera,sv,verb,,,to study,en
+168,plugga,sv,verb,,,"to study, to cram",en
+169,undervisa,sv,verb,,,to teach,en
+170,förklara,sv,verb,,,to explain,en
+171,översätta,sv,verb,,,to translate,en
+172,upprepa,sv,verb,,,to repeat,en
+173,öva,sv,verb,,,to practise,en
+174,träna,sv,verb,,,"to train, to exercise",en
+175,simma,sv,verb,,,to swim,en
+176,cykla,sv,verb,,,to cycle,en
+177,flyga,sv,verb,,,to fly,en
+178,åka,sv,verb,,,to go (by vehicle),en
+179,stanna,sv,verb,,,"to stop, to stay",en
+180,sticka,sv,verb,,,"to take off, to sting",en
+181,hämta,sv,verb,,,"to fetch, to pick up",en
+182,bestämma,sv,verb,,,to decide,en
+183,planera,sv,verb,,,to plan,en
+184,organisera,sv,verb,,,to organize,en
+185,diskutera,sv,verb,,,to discuss,en
+186,berätta,sv,verb,,,to tell,en
+187,nämna,sv,verb,,,to mention,en
+188,påstå,sv,verb,,,to claim,en
+189,lova,sv,verb,,,to promise,en
+190,erbjuda,sv,verb,,,to offer,en
+191,acceptera,sv,verb,,,to accept,en
+192,neka,sv,verb,,,"to deny, to refuse",en
+193,vägra,sv,verb,,,to refuse,en
+194,tillåta,sv,verb,,,to allow,en
+195,förbjuda,sv,verb,,,to forbid,en
+196,skydda,sv,verb,,,to protect,en
+197,rädda,sv,verb,,,"to rescue, to save",en
+198,döda,sv,verb,,,to kill,en
+199,skada,sv,verb,,,"to harm, to injure",en
+200,bränna,sv,verb,,,to burn,en
+201,bryta,sv,verb,,,to break,en
+202,knacka,sv,verb,,,to knock,en
+203,hänga,sv,verb,,,to hang,en
+204,lyfta,sv,verb,,,to lift,en
+205,kasta,sv,verb,,,to throw,en
+206,fånga,sv,verb,,,to catch,en
+207,dölja,sv,verb,,,to conceal,en
+208,gömma,sv,verb,,,to hide,en
+209,söka,sv,verb,,,"to search, to seek",en
+210,leta,sv,verb,,,to look for,en
+211,samla,sv,verb,,,"to collect, to gather",en
+212,spara,sv,verb,,,to save,en
+213,slösa,sv,verb,,,to waste,en
+214,låna,sv,verb,,,"to borrow, to lend",en
+215,hyra,sv,verb,,,to rent,en
+216,äga,sv,verb,,,to own,en
+217,tjäna,sv,verb,,,"to earn, to serve",en
+218,detta,sv,pronoun,,,this,en
+219,dessa,sv,pronoun,,,these,en
+220,denna,sv,pronoun,,,this,en
+221,här,sv,adverb,,,here,en
+222,då,sv,adverb,,,then,en
+223,sedan,sv,adverb,,,"then, afterwards",en
+224,bara,sv,adverb,,,"only, just",en
+225,mycket,sv,adverb,,,"much, very",en
+226,mer,sv,adverb,,,more,en
+227,mest,sv,adverb,,,most,en
+228,redan,sv,adverb,,,already,en
+229,alltid,sv,adverb,,,always,en
+230,aldrig,sv,adverb,,,never,en
+231,ofta,sv,adverb,,,often,en
+232,ibland,sv,adverb,,,sometimes,en
+233,sällan,sv,adverb,,,"seldom, rarely",en
+234,igen,sv,adverb,,,again,en
+235,ännu,sv,adverb,,,"still, yet",en
+236,fortfarande,sv,adverb,,,still,en
+237,även,sv,adverb,,,"also, even",en
+238,ju,sv,adverb,,,as you know,en
+239,väl,sv,adverb,,,"surely, well",en
+240,nog,sv,adverb,,,"probably, enough",en
+241,kanske,sv,adverb,,,maybe,en
+242,verkligen,sv,adverb,,,really,en
+243,egentligen,sv,adverb,,,actually,en
+244,särskilt,sv,adverb,,,especially,en
+245,helt,sv,adverb,,,completely,en
+246,ganska,sv,adverb,,,"fairly, quite",en
+247,lite,sv,adverb,,,a little,en
+248,väldigt,sv,adverb,,,very,en
+249,jättebra,sv,adjective,,,"great, really good",en
+250,för,sv,adverb,,,too (excessively),en
+251,hur,sv,adverb,,,how,en
+252,varför,sv,adverb,,,why,en
+253,var,sv,adverb,,,where,en
+254,vart,sv,adverb,,,where to,en
+255,vem,sv,pronoun,,,who,en
+256,vad,sv,pronoun,,,what,en
+257,vilken,sv,pronoun,,,which,en
+258,när,sv,adverb,,,when,en
+259,in,sv,adverb,,,in (inward),en
+260,upp,sv,adverb,,,up,en
+261,ner,sv,adverb,,,down,en
+262,fram,sv,adverb,,,forward,en
+263,bort,sv,adverb,,,away,en
+264,hem,sv,adverb,,,home (homeward),en
+265,hemma,sv,adverb,,,at home,en
+266,borta,sv,adverb,,,"away, gone",en
+267,inne,sv,adverb,,,inside,en
+268,ute,sv,adverb,,,outside,en
+269,uppe,sv,adverb,,,up (be up),en
+270,nere,sv,adverb,,,down (be down),en
+271,framme,sv,adverb,,,"there, arrived",en
+272,tillbaka,sv,adverb,,,back,en
+273,därför,sv,adverb,,,therefore,en
+274,alltså,sv,adverb,,,"so, thus",en
+275,dock,sv,adverb,,,however,en
+276,däremot,sv,adverb,,,on the other hand,en
+277,tyvärr,sv,adverb,,,unfortunately,en
+278,snart,sv,adverb,,,soon,en
+279,genast,sv,adverb,,,immediately,en
+280,direkt,sv,adverb,,,directly,en
+281,tidigt,sv,adverb,,,early,en
+282,sent,sv,adverb,,,late,en
+283,länge,sv,adverb,,,for a long time,en
+284,idag,sv,adverb,,date,today,en
+285,igår,sv,adverb,,date,yesterday,en
+286,imorgon,sv,adverb,,date,tomorrow,en
+287,ikväll,sv,adverb,,,tonight,en
+288,inatt,sv,adverb,,,tonight (during the night),en
+289,imorse,sv,adverb,,,this morning,en
+290,förut,sv,adverb,,,"before, previously",en
+291,efteråt,sv,adverb,,,afterwards,en
+292,nyss,sv,adverb,,,just now,en
+293,plötsligt,sv,adverb,,,suddenly,en
+294,äntligen,sv,adverb,,,finally,en
+295,precis,sv,adverb,,,"exactly, just",en
+296,exakt,sv,adverb,,,exactly,en
+297,nästan,sv,adverb,,,almost,en
+298,ungefär,sv,adverb,,,approximately,en
+299,endast,sv,adverb,,,only,en
+300,annars,sv,adverb,,,otherwise,en
+301,dessutom,sv,adverb,,,"besides, moreover",en
+302,tillsammans,sv,adverb,,,together,en
+303,ensam,sv,adjective,,,"alone, lonely",en
+304,själv,sv,pronoun,,,"oneself, self",en
+305,du,sv,pronoun,,,you (singular),en
+306,ni,sv,pronoun,,,you (plural),en
+307,dem,sv,pronoun,,,them,en
+308,mig,sv,pronoun,,,me,en
+309,dig,sv,pronoun,,,"you (object, singular)",en
+310,honom,sv,pronoun,,,him,en
+311,henne,sv,pronoun,,,her,en
+312,oss,sv,pronoun,,,us,en
+313,er,sv,pronoun,,,"you (object, plural)",en
+314,min,sv,pronoun,,,my,en
+315,din,sv,pronoun,,,your (singular),en
+316,hans,sv,pronoun,,,his,en
+317,hennes,sv,pronoun,,,her,en
+318,dess,sv,pronoun,,,its,en
+319,vår,sv,pronoun,,,our,en
+320,deras,sv,pronoun,,,their,en
+321,någon,sv,pronoun,,,"someone, some",en
+322,något,sv,pronoun,,,"something, some",en
+323,några,sv,pronoun,,,"some, a few",en
+324,ingen,sv,pronoun,,,"no one, no",en
+325,inget,sv,pronoun,,,"nothing, no",en
+326,inga,sv,pronoun,,,no (plural),en
+327,all,sv,pronoun,,,all,en
+328,alla,sv,pronoun,,,"everyone, all",en
+329,allt,sv,pronoun,,,everything,en
+330,varje,sv,pronoun,,,"each, every",en
+331,var,sv,pronoun,,,each,en
+332,annan,sv,pronoun,,,other,en
+333,andra,sv,pronoun,,,"other, second",en
+334,samma,sv,pronoun,,,same,en
+335,varandra,sv,pronoun,,,each other,en
+336,sådan,sv,pronoun,,,such,en
+337,hen,sv,pronoun,,,they (gender-neutral singular),en
+338,mången,sv,pronoun,,,many a,en
+339,båda,sv,pronoun,,,both,en
+340,bägge,sv,pronoun,,,both,en
+341,övrig,sv,adjective,,,"remaining, other",en
+342,hel,sv,adjective,,,whole,en
+343,stor,sv,adjective,,,big,en
+344,liten,sv,adjective,,,small,en
+345,ny,sv,adjective,,,new,en
+346,gammal,sv,adjective,,,old,en
+347,bra,sv,adjective,,,good,en
+348,god,sv,adjective,,,good,en
+349,dålig,sv,adjective,,,bad,en
+350,lång,sv,adjective,,,"long, tall",en
+351,kort,sv,adjective,,,short,en
+352,hög,sv,adjective,,,"high, tall",en
+353,låg,sv,adjective,,,low,en
+354,ung,sv,adjective,,,young,en
+355,viktig,sv,adjective,,,important,en
+356,egen,sv,adjective,,,own,en
+357,möjlig,sv,adjective,,,possible,en
+358,svår,sv,adjective,,,difficult,en
+359,lätt,sv,adjective,,,"easy, light",en
+360,enkel,sv,adjective,,,simple,en
+361,stark,sv,adjective,,,strong,en
+362,svag,sv,adjective,,,weak,en
+363,rätt,sv,adjective,,,"right, correct",en
+364,fel,sv,adjective,,,wrong,en
+365,sann,sv,adjective,,,true,en
+366,falsk,sv,adjective,,,false,en
+367,klar,sv,adjective,,,"clear, ready",en
+368,fri,sv,adjective,,,free,en
+369,full,sv,adjective,,,full,en
+370,tom,sv,adjective,,,empty,en
+371,öppen,sv,adjective,,,open,en
+372,stängd,sv,adjective,,,closed,en
+373,varm,sv,adjective,,,warm,en
+374,kall,sv,adjective,,,cold,en
+375,het,sv,adjective,,,hot,en
+376,sval,sv,adjective,,,cool,en
+377,glad,sv,adjective,,,happy,en
+378,ledsen,sv,adjective,,,sad,en
+379,arg,sv,adjective,,,angry,en
+380,trött,sv,adjective,,,tired,en
+381,sjuk,sv,adjective,,,"ill, sick",en
+382,frisk,sv,adjective,,,healthy,en
+383,rik,sv,adjective,,,rich,en
+384,fattig,sv,adjective,,,poor,en
+385,dyr,sv,adjective,,,expensive,en
+386,billig,sv,adjective,,,cheap,en
+387,snabb,sv,adjective,,,fast,en
+388,långsam,sv,adjective,,,slow,en
+389,tidig,sv,adjective,,,early,en
+390,sen,sv,adjective,,,late,en
+391,nästa,sv,adjective,,,next,en
+392,förra,sv,adjective,,,"last, previous",en
+393,sista,sv,adjective,,,"last, final",en
+394,första,sv,numeral,,number,first,en
+395,senaste,sv,adjective,,,latest,en
+396,vanlig,sv,adjective,,,"common, usual",en
+397,ovanlig,sv,adjective,,,unusual,en
+398,konstig,sv,adjective,,,strange,en
+399,rolig,sv,adjective,,,"fun, funny",en
+400,tråkig,sv,adjective,,,boring,en
+401,intressant,sv,adjective,,,interesting,en
+402,vacker,sv,adjective,,,beautiful,en
+403,fin,sv,adjective,,,"fine, nice",en
+404,snygg,sv,adjective,,,good-looking,en
+405,ful,sv,adjective,,,ugly,en
+406,söt,sv,adjective,,,"sweet, cute",en
+407,duktig,sv,adjective,,,good (skilled),en
+408,smart,sv,adjective,,,smart,en
+409,dum,sv,adjective,,,stupid,en
+410,snäll,sv,adjective,,,kind,en
+411,elak,sv,adjective,,,"mean, nasty",en
+412,trevlig,sv,adjective,,,"pleasant, nice",en
+413,vänlig,sv,adjective,,,friendly,en
+414,lugn,sv,adjective,,,calm,en
+415,nöjd,sv,adjective,,,satisfied,en
+416,rädd,sv,adjective,,,afraid,en
+417,säker,sv,adjective,,,"safe, sure",en
+418,osäker,sv,adjective,,,"unsure, unsafe",en
+419,farlig,sv,adjective,,,dangerous,en
+420,trygg,sv,adjective,,,"secure, safe",en
+421,noga,sv,adjective,,,"careful, particular",en
+422,nära,sv,adjective,,,"near, close",en
+423,långt,sv,adverb,,,far,en
+424,fjärran,sv,adjective,,,"distant, far away",en
+425,bred,sv,adjective,,,wide,en
+426,smal,sv,adjective,,,"narrow, slim",en
+427,tjock,sv,adjective,,,"thick, fat",en
+428,tunn,sv,adjective,,,thin,en
+429,tung,sv,adjective,,,heavy,en
+430,mjuk,sv,adjective,,,soft,en
+431,hård,sv,adjective,,,hard,en
+432,ren,sv,adjective,,,clean,en
+433,smutsig,sv,adjective,,,dirty,en
+434,torr,sv,adjective,,,dry,en
+435,våt,sv,adjective,,,wet,en
+436,blöt,sv,adjective,,,soaked,en
+437,mörk,sv,adjective,,color,dark,en
+438,ljus,sv,adjective,,color,"light, bright",en
+439,tyst,sv,adjective,,,"quiet, silent",en
+440,djup,sv,adjective,,,deep,en
+441,grund,sv,adjective,,,shallow,en
+442,platt,sv,adjective,,,flat,en
+443,rund,sv,adjective,,,round,en
+444,fyrkantig,sv,adjective,,,square,en
+445,rak,sv,adjective,,,straight,en
+446,krokig,sv,adjective,,,crooked,en
+447,skarp,sv,adjective,,,sharp,en
+448,slö,sv,adjective,,,"dull, blunt",en
+449,sur,sv,adjective,,,sour,en
+450,salt,sv,adjective,,,salty,en
+451,bitter,sv,adjective,,,bitter,en
+452,äcklig,sv,adjective,,,disgusting,en
+453,färsk,sv,adjective,,,fresh,en
+454,mogen,sv,adjective,,,"ripe, mature",en
+455,rå,sv,adjective,,,raw,en
+456,kokt,sv,adjective,,,boiled,en
+457,stekt,sv,adjective,,,fried,en
+458,hungrig,sv,adjective,,,hungry,en
+459,törstig,sv,adjective,,,thirsty,en
+460,mätt,sv,adjective,,,full (sated),en
+461,nykter,sv,adjective,,,sober,en
+462,vaken,sv,adjective,,,awake,en
+463,upptagen,sv,adjective,,,"busy, occupied",en
+464,ledig,sv,adjective,,,"free, vacant",en
+465,gratis,sv,adjective,,,free (of charge),en
+466,privat,sv,adjective,,,private,en
+467,offentlig,sv,adjective,,,public,en
+468,allmän,sv,adjective,,,"general, public",en
+469,politisk,sv,adjective,,,political,en
+470,ekonomisk,sv,adjective,,,economic,en
+471,social,sv,adjective,,,social,en
+472,svensk,sv,adjective,,,Swedish,en
+473,utländsk,sv,adjective,,,foreign,en
+474,internationell,sv,adjective,,,international,en
+475,nationell,sv,adjective,,,national,en
+476,lokal,sv,adjective,,,local,en
+477,olika,sv,adjective,,,"different, various",en
+478,lik,sv,adjective,,,"alike, similar",en
+479,likadan,sv,adjective,,,identical,en
+480,annorlunda,sv,adjective,,,different,en
+481,särskild,sv,adjective,,,"special, particular",en
+482,speciell,sv,adjective,,,special,en
+483,normal,sv,adjective,,,normal,en
+484,naturlig,sv,adjective,,,natural,en
+485,konstgjord,sv,adjective,,,artificial,en
+486,modern,sv,adjective,,,modern,en
+487,gammaldags,sv,adjective,,,old-fashioned,en
+488,klassisk,sv,adjective,,,classic,en
+489,känd,sv,adjective,,,known,en
+490,okänd,sv,adjective,,,unknown,en
+491,berömd,sv,adjective,,,famous,en
+492,populär,sv,adjective,,,popular,en
+493,bekväm,sv,adjective,,,comfortable,en
+494,obekväm,sv,adjective,,,uncomfortable,en
+495,praktisk,sv,adjective,,,practical,en
+496,nödvändig,sv,adjective,,,necessary,en
+497,tillräcklig,sv,adjective,,,sufficient,en
+498,färdig,sv,adjective,,,"finished, ready",en
+499,beredd,sv,adjective,,,prepared,en
+500,redo,sv,adjective,,,ready,en
+501,intresserad,sv,adjective,,,interested,en
+502,orolig,sv,adjective,,,worried,en
+503,förvånad,sv,adjective,,,surprised,en
+504,besviken,sv,adjective,,,disappointed,en
+505,stolt,sv,adjective,,,proud,en
+506,lycklig,sv,adjective,,,happy,en
+507,olycklig,sv,adjective,,,unhappy,en
+508,kär,sv,adjective,,,"in love, dear",en
+509,gift,sv,adjective,,,married,en
+510,ogift,sv,adjective,,,unmarried,en
+511,singel,sv,adjective,,,single,en
+512,skild,sv,adjective,,,divorced,en
+513,levande,sv,adjective,,,"alive, living",en
+514,död,sv,adjective,,,dead,en
+515,blind,sv,adjective,,,blind,en
+516,döv,sv,adjective,,,deaf,en
+517,dag,sv,noun,en,,day,en
+518,tid,sv,noun,en,,time,en
+519,människa,sv,noun,en,,human being,en
+520,person,sv,noun,en,,person,en
+521,man,sv,noun,en,,man,en
+522,kvinna,sv,noun,en,,woman,en
+523,barn,sv,noun,ett,,child,en
+524,land,sv,noun,ett,,country,en
+525,stad,sv,noun,en,,"city, town",en
+526,kommun,sv,noun,en,,municipality,en
+527,gång,sv,noun,en,,time (occasion),en
+528,sätt,sv,noun,ett,,"way, manner",en
+529,del,sv,noun,en,,part,en
+530,fall,sv,noun,ett,,case,en
+531,sak,sv,noun,en,,thing,en
+532,liv,sv,noun,ett,,life,en
+533,värld,sv,noun,en,,world,en
+534,arbete,sv,noun,ett,,work,en
+535,jobb,sv,noun,ett,,job,en
+536,hus,sv,noun,ett,,house,en
+537,hem,sv,noun,ett,,home,en
+538,bostad,sv,noun,en,,"housing, residence",en
+539,lägenhet,sv,noun,en,,apartment,en
+540,rum,sv,noun,ett,,room,en
+541,kök,sv,noun,ett,,kitchen,en
+542,sovrum,sv,noun,ett,,bedroom,en
+543,vardagsrum,sv,noun,ett,,living room,en
+544,badrum,sv,noun,ett,,bathroom,en
+545,toalett,sv,noun,en,,toilet,en
+546,hall,sv,noun,en,,hallway,en
+547,fönster,sv,noun,ett,,window,en
+548,dörr,sv,noun,en,,door,en
+549,golv,sv,noun,ett,,floor,en
+550,tak,sv,noun,ett,,"ceiling, roof",en
+551,vägg,sv,noun,en,,wall,en
+552,trappa,sv,noun,en,,stairs,en
+553,källare,sv,noun,en,,basement,en
+554,vind,sv,noun,en,,"attic, wind",en
+555,balkong,sv,noun,en,,balcony,en
+556,trädgård,sv,noun,en,,garden,en
+557,gård,sv,noun,en,,"yard, farm",en
+558,grind,sv,noun,en,,gate,en
+559,nyckel,sv,noun,en,,key,en
+560,lås,sv,noun,ett,,lock,en
+561,familj,sv,noun,en,,family,en
+562,förälder,sv,noun,en,,parent,en
+563,mamma,sv,noun,en,,mum,en
+564,pappa,sv,noun,en,,dad,en
+565,mor,sv,noun,en,,mother,en
+566,far,sv,noun,en,,father,en
+567,son,sv,noun,en,,son,en
+568,dotter,sv,noun,en,,daughter,en
+569,bror,sv,noun,en,,brother,en
+570,syster,sv,noun,en,,sister,en
+571,syskon,sv,noun,ett,,sibling,en
+572,farfar,sv,noun,en,,grandfather (paternal),en
+573,farmor,sv,noun,en,,grandmother (paternal),en
+574,morfar,sv,noun,en,,grandfather (maternal),en
+575,mormor,sv,noun,en,,grandmother (maternal),en
+576,farbror,sv,noun,en,,uncle (father's brother),en
+577,morbror,sv,noun,en,,uncle (mother's brother),en
+578,faster,sv,noun,en,,aunt (father's sister),en
+579,moster,sv,noun,en,,aunt (mother's sister),en
+580,kusin,sv,noun,en,,cousin,en
+581,brorson,sv,noun,en,,nephew (brother's son),en
+582,systerdotter,sv,noun,en,,niece (sister's daughter),en
+583,make,sv,noun,en,,"husband, spouse",en
+584,maka,sv,noun,en,,"wife, spouse",en
+585,fru,sv,noun,en,,"wife, Mrs",en
+586,pojkvän,sv,noun,en,,boyfriend,en
+587,flickvän,sv,noun,en,,girlfriend,en
+588,sambo,sv,noun,en,,live-in partner,en
+589,partner,sv,noun,en,,partner,en
+590,vän,sv,noun,en,,friend,en
+591,kompis,sv,noun,en,,"buddy, mate",en
+592,kamrat,sv,noun,en,,"comrade, companion",en
+593,granne,sv,noun,en,,neighbour,en
+594,gäst,sv,noun,en,,guest,en
+595,pojke,sv,noun,en,,boy,en
+596,flicka,sv,noun,en,,girl,en
+597,kille,sv,noun,en,,guy,en
+598,tjej,sv,noun,en,,girl (colloquial),en
+599,bebis,sv,noun,en,,baby,en
+600,baby,sv,noun,en,,baby,en
+601,tonåring,sv,noun,en,,teenager,en
+602,vuxen,sv,noun,en,,adult,en
+603,pensionär,sv,noun,en,,pensioner,en
+604,herr,sv,noun,en,,Mr,en
+605,dam,sv,noun,en,,lady,en
+606,folk,sv,noun,ett,,people,en
+607,befolkning,sv,noun,en,,population,en
+608,samhälle,sv,noun,ett,,society,en
+609,regering,sv,noun,en,,government,en
+610,stat,sv,noun,en,,state,en
+611,riksdag,sv,noun,en,,parliament (Swedish),en
+612,politik,sv,noun,en,,politics,en
+613,politiker,sv,noun,en,,politician,en
+614,parti,sv,noun,ett,,party (political),en
+615,val,sv,noun,ett,,"election, choice",en
+616,makt,sv,noun,en,,power,en
+617,lag,sv,noun,en,,law,en
+618,rätt,sv,noun,en,,"justice, right",en
+619,domstol,sv,noun,en,,court,en
+620,polis,sv,noun,en,,police,en
+621,brott,sv,noun,ett,,crime,en
+622,krig,sv,noun,ett,,war,en
+623,fred,sv,noun,en,,peace,en
+624,försvar,sv,noun,ett,,defence,en
+625,militär,sv,noun,en,,military,en
+626,armé,sv,noun,en,,army,en
+627,soldat,sv,noun,en,,soldier,en
+628,vapen,sv,noun,ett,,weapon,en
+629,säkerhet,sv,noun,en,,"safety, security",en
+630,fara,sv,noun,en,,danger,en
+631,risk,sv,noun,en,,risk,en
+632,problem,sv,noun,ett,,problem,en
+633,fråga,sv,noun,en,,question,en
+634,svar,sv,noun,ett,,answer,en
+635,lösning,sv,noun,en,,solution,en
+636,anledning,sv,noun,en,,reason,en
+637,orsak,sv,noun,en,,cause,en
+638,skäl,sv,noun,ett,,"reason, grounds",en
+639,resultat,sv,noun,ett,,result,en
+640,effekt,sv,noun,en,,effect,en
+641,följd,sv,noun,en,,consequence,en
+642,möjlighet,sv,noun,en,,possibility,en
+643,chans,sv,noun,en,,chance,en
+644,mål,sv,noun,ett,,goal,en
+645,syfte,sv,noun,ett,,purpose,en
+646,plan,sv,noun,en,,plan,en
+647,idé,sv,noun,en,,idea,en
+648,tanke,sv,noun,en,,thought,en
+649,åsikt,sv,noun,en,,opinion,en
+650,mening,sv,noun,en,,"meaning, sentence",en
+651,känsla,sv,noun,en,,feeling,en
+652,upplevelse,sv,noun,en,,experience (event),en
+653,erfarenhet,sv,noun,en,,experience (acquired),en
+654,minne,sv,noun,ett,,memory,en
+655,dröm,sv,noun,en,,dream,en
+656,hopp,sv,noun,ett,,hope,en
+657,rädsla,sv,noun,en,,fear,en
+658,glädje,sv,noun,en,,joy,en
+659,kärlek,sv,noun,en,,love,en
+660,lycka,sv,noun,en,,"happiness, luck",en
+661,sorg,sv,noun,en,,"sorrow, grief",en
+662,ilska,sv,noun,en,,anger,en
+663,skam,sv,noun,en,,shame,en
+664,stolthet,sv,noun,en,,pride,en
+665,frihet,sv,noun,en,,freedom,en
+666,ansvar,sv,noun,ett,,responsibility,en
+667,pengar,sv,noun,,,money,en
+668,krona,sv,noun,en,,krona (Swedish currency),en
+669,öre,sv,noun,ett,,öre (Swedish cent),en
+670,euro,sv,noun,en,,euro,en
+671,dollar,sv,noun,en,,dollar,en
+672,pris,sv,noun,ett,,price,en
+673,kostnad,sv,noun,en,,cost,en
+674,lön,sv,noun,en,,"salary, wage",en
+675,skatt,sv,noun,en,,tax,en
+676,ekonomi,sv,noun,en,,economy,en
+677,marknad,sv,noun,en,,market,en
+678,företag,sv,noun,ett,,company,en
+679,firma,sv,noun,en,,firm,en
+680,bolag,sv,noun,ett,,company (corporation),en
+681,affär,sv,noun,en,,"shop, business",en
+682,butik,sv,noun,en,,"shop, store",en
+683,handel,sv,noun,en,,"trade, commerce",en
+684,kund,sv,noun,en,,customer,en
+685,chef,sv,noun,en,,"boss, manager",en
+686,anställd,sv,noun,en,,employee,en
+687,kollega,sv,noun,en,,colleague,en
+688,arbetsgivare,sv,noun,en,,employer,en
+689,arbetare,sv,noun,en,,worker,en
+690,personal,sv,noun,en,,"staff, personnel",en
+691,kontor,sv,noun,ett,,office,en
+692,möte,sv,noun,ett,,meeting,en
+693,avtal,sv,noun,ett,,agreement,en
+694,kontrakt,sv,noun,ett,,contract,en
+695,projekt,sv,noun,ett,,project,en
+696,uppgift,sv,noun,en,,"task, assignment",en
+697,verksamhet,sv,noun,en,,"activity, operations",en
+698,tjänst,sv,noun,en,,"service, position",en
+699,service,sv,noun,en,,service,en
+700,produkt,sv,noun,en,,product,en
+701,vara,sv,noun,en,,"goods, commodity",en
+702,utveckling,sv,noun,en,,development,en
+703,förändring,sv,noun,en,,change,en
+704,ökning,sv,noun,en,,increase,en
+705,minskning,sv,noun,en,,decrease,en
+706,tillväxt,sv,noun,en,,growth,en
+707,procent,sv,noun,en,,percent,en
+708,siffra,sv,noun,en,number,"digit, figure",en
+709,antal,sv,noun,ett,,number (quantity),en
+710,nummer,sv,noun,ett,number,number,en
+711,summa,sv,noun,en,,sum,en
+712,mängd,sv,noun,en,,"amount, quantity",en
+713,hälft,sv,noun,en,number,half,en
+714,kvart,sv,noun,en,number,quarter,en
+715,grupp,sv,noun,en,,group,en
+716,team,sv,noun,ett,,team,en
+717,förening,sv,noun,en,,association,en
+718,organisation,sv,noun,en,,organization,en
+719,system,sv,noun,ett,,system,en
+720,modell,sv,noun,en,,model,en
+721,metod,sv,noun,en,,method,en
+722,process,sv,noun,en,,process,en
+723,nivå,sv,noun,en,,level,en
+724,grad,sv,noun,en,,degree,en
+725,form,sv,noun,en,,"shape, form",en
+726,typ,sv,noun,en,,type,en
+727,sort,sv,noun,en,,"kind, sort",en
+728,slag,sv,noun,ett,,"kind, sort",en
+729,exempel,sv,noun,ett,,example,en
+730,skillnad,sv,noun,en,,difference,en
+731,likhet,sv,noun,en,,similarity,en
+732,jämförelse,sv,noun,en,,comparison,en
+733,förhållande,sv,noun,ett,,"relationship, condition",en
+734,relation,sv,noun,en,,relation,en
+735,kontakt,sv,noun,en,,contact,en
+736,samarbete,sv,noun,ett,,cooperation,en
+737,hjälp,sv,noun,en,,help,en
+738,stöd,sv,noun,ett,,support,en
+739,råd,sv,noun,ett,,advice,en
+740,information,sv,noun,en,,information,en
+741,fakta,sv,noun,ett,,fact,en
+742,nyhet,sv,noun,en,,news,en
+743,tidning,sv,noun,en,,newspaper,en
+744,artikel,sv,noun,en,,article,en
+745,bok,sv,noun,en,,book,en
+746,sida,sv,noun,en,,"page, side",en
+747,text,sv,noun,en,,text,en
+748,ord,sv,noun,ett,,word,en
+749,språk,sv,noun,ett,,language,en
+750,bokstav,sv,noun,en,,letter (of the alphabet),en
+751,fras,sv,noun,en,,phrase,en
+752,brev,sv,noun,ett,,letter (mail),en
+753,meddelande,sv,noun,ett,,message,en
+754,sms,sv,noun,ett,,text message,en
+755,mejl,sv,noun,ett,,email,en
+756,e-post,sv,noun,en,,email,en
+757,telefon,sv,noun,en,,telephone,en
+758,mobil,sv,noun,en,,mobile phone,en
+759,dator,sv,noun,en,,computer,en
+760,internet,sv,noun,ett,,internet,en
+761,nät,sv,noun,ett,,"net, network",en
+762,hemsida,sv,noun,en,,website,en
+763,webbplats,sv,noun,en,,website,en
+764,app,sv,noun,en,,app,en
+765,program,sv,noun,ett,,program,en
+766,spel,sv,noun,ett,,game,en
+767,film,sv,noun,en,,"film, movie",en
+768,bild,sv,noun,en,,"picture, image",en
+769,foto,sv,noun,ett,,photo,en
+770,video,sv,noun,en,,video,en
+771,tv,sv,noun,en,,TV,en
+772,radio,sv,noun,en,,radio,en
+773,musik,sv,noun,en,,music,en
+774,låt,sv,noun,en,,song (track),en
+775,sång,sv,noun,en,,"song, singing",en
+776,band,sv,noun,ett,,band,en
+777,konsert,sv,noun,en,,concert,en
+778,teater,sv,noun,en,,theatre,en
+779,konst,sv,noun,en,,art,en
+780,kultur,sv,noun,en,,culture,en
+781,historia,sv,noun,en,,"history, story",en
+782,berättelse,sv,noun,en,,"story, account",en
+783,saga,sv,noun,en,,fairy tale,en
+784,roman,sv,noun,en,,novel,en
+785,dikt,sv,noun,en,,poem,en
+786,skola,sv,noun,en,,school,en
+787,klass,sv,noun,en,,class,en
+788,lektion,sv,noun,en,,lesson,en
+789,lärare,sv,noun,en,,teacher,en
+790,elev,sv,noun,en,,pupil,en
+791,student,sv,noun,en,,student,en
+792,universitet,sv,noun,ett,,university,en
+793,utbildning,sv,noun,en,,education,en
+794,kurs,sv,noun,en,,course,en
+795,prov,sv,noun,ett,,"test, exam",en
+796,examen,sv,noun,en,,"degree, exam",en
+797,läxa,sv,noun,en,,homework,en
+798,kunskap,sv,noun,en,,knowledge,en
+799,forskning,sv,noun,en,,research,en
+800,vetenskap,sv,noun,en,,science,en
+801,studie,sv,noun,en,,study,en
+802,undersökning,sv,noun,en,,"survey, investigation",en
+803,kropp,sv,noun,en,,body,en
+804,huvud,sv,noun,ett,,head,en
+805,ansikte,sv,noun,ett,,face,en
+806,öga,sv,noun,ett,,eye,en
+807,öra,sv,noun,ett,,ear,en
+808,näsa,sv,noun,en,,nose,en
+809,mun,sv,noun,en,,mouth,en
+810,läpp,sv,noun,en,,lip,en
+811,tand,sv,noun,en,,tooth,en
+812,tunga,sv,noun,en,,tongue,en
+813,hår,sv,noun,ett,,hair,en
+814,hals,sv,noun,en,,"throat, neck",en
+815,nacke,sv,noun,en,,back of the neck,en
+816,axel,sv,noun,en,,shoulder,en
+817,arm,sv,noun,en,,arm,en
+818,armbåge,sv,noun,en,,elbow,en
+819,hand,sv,noun,en,,hand,en
+820,finger,sv,noun,ett,,finger,en
+821,tumme,sv,noun,en,,thumb,en
+822,nagel,sv,noun,en,,nail,en
+823,bröst,sv,noun,ett,,"chest, breast",en
+824,mage,sv,noun,en,,"stomach, belly",en
+825,rygg,sv,noun,en,,back,en
+826,höft,sv,noun,en,,hip,en
+827,ben,sv,noun,ett,,"leg, bone",en
+828,knä,sv,noun,ett,,knee,en
+829,fot,sv,noun,en,,foot,en
+830,tå,sv,noun,en,,toe,en
+831,häl,sv,noun,en,,heel,en
+832,hud,sv,noun,en,,skin,en
+833,blod,sv,noun,ett,,blood,en
+834,hjärta,sv,noun,ett,,heart,en
+835,hjärna,sv,noun,en,,brain,en
+836,lunga,sv,noun,en,,lung,en
+837,lever,sv,noun,en,,liver,en
+838,njure,sv,noun,en,,kidney,en
+839,muskel,sv,noun,en,,muscle,en
+840,skelett,sv,noun,ett,,skeleton,en
+841,hälsa,sv,noun,en,,health,en
+842,sjukdom,sv,noun,en,,"disease, illness",en
+843,smärta,sv,noun,en,,pain,en
+844,värk,sv,noun,en,,ache,en
+845,huvudvärk,sv,noun,en,,headache,en
+846,feber,sv,noun,en,,fever,en
+847,förkylning,sv,noun,en,,cold (illness),en
+848,hosta,sv,noun,en,,cough,en
+849,skada,sv,noun,en,,injury,en
+850,sår,sv,noun,ett,,wound,en
+851,olycka,sv,noun,en,,accident,en
+852,sjukhus,sv,noun,ett,,hospital,en
+853,vårdcentral,sv,noun,en,,health centre,en
+854,läkare,sv,noun,en,,"doctor, physician",en
+855,doktor,sv,noun,en,,doctor,en
+856,sjuksköterska,sv,noun,en,,nurse,en
+857,tandläkare,sv,noun,en,,dentist,en
+858,patient,sv,noun,en,,patient,en
+859,medicin,sv,noun,en,,medicine,en
+860,tablett,sv,noun,en,,"tablet, pill",en
+861,recept,sv,noun,ett,,"prescription, recipe",en
+862,apotek,sv,noun,ett,,pharmacy,en
+863,vård,sv,noun,en,,care,en
+864,ambulans,sv,noun,en,,ambulance,en
+865,mat,sv,noun,en,,food,en
+866,måltid,sv,noun,en,,meal,en
+867,frukost,sv,noun,en,,breakfast,en
+868,lunch,sv,noun,en,,lunch,en
+869,middag,sv,noun,en,,dinner,en
+870,kvällsmat,sv,noun,en,,supper,en
+871,fika,sv,noun,en,,coffee break,en
+872,mellanmål,sv,noun,ett,,snack,en
+873,dryck,sv,noun,en,,"drink, beverage",en
+874,vatten,sv,noun,ett,,water,en
+875,mjölk,sv,noun,en,,milk,en
+876,kaffe,sv,noun,ett,,coffee,en
+877,te,sv,noun,ett,,tea,en
+878,juice,sv,noun,en,,juice,en
+879,saft,sv,noun,en,,"squash, cordial",en
+880,öl,sv,noun,en,,beer,en
+881,vin,sv,noun,ett,,wine,en
+882,bröd,sv,noun,ett,,bread,en
+883,smör,sv,noun,ett,,butter,en
+884,ost,sv,noun,en,,cheese,en
+885,skinka,sv,noun,en,,ham,en
+886,korv,sv,noun,en,,sausage,en
+887,kött,sv,noun,ett,,meat,en
+888,fläsk,sv,noun,ett,,pork,en
+889,nötkött,sv,noun,ett,,beef,en
+890,kyckling,sv,noun,en,,chicken,en
+891,fisk,sv,noun,en,,fish,en
+892,lax,sv,noun,en,,salmon,en
+893,sill,sv,noun,en,,herring,en
+894,räka,sv,noun,en,,shrimp,en
+895,ägg,sv,noun,ett,,egg,en
+896,ris,sv,noun,ett,,rice,en
+897,pasta,sv,noun,en,,pasta,en
+898,potatis,sv,noun,en,,potato,en
+899,gröt,sv,noun,en,,porridge,en
+900,soppa,sv,noun,en,,soup,en
+901,sallad,sv,noun,en,,salad,en
+902,smörgås,sv,noun,en,,open sandwich,en
+903,macka,sv,noun,en,,sandwich,en
+904,pizza,sv,noun,en,,pizza,en
+905,hamburgare,sv,noun,en,,hamburger,en
+906,kaka,sv,noun,en,,"cake, cookie",en
+907,tårta,sv,noun,en,,cake (layer cake),en
+908,bulle,sv,noun,en,,bun,en
+909,glass,sv,noun,en,,ice cream,en
+910,godis,sv,noun,ett,,"sweets, candy",en
+911,choklad,sv,noun,en,,chocolate,en
+912,socker,sv,noun,ett,,sugar,en
+913,salt,sv,noun,ett,,salt,en
+914,peppar,sv,noun,en,,pepper,en
+915,olja,sv,noun,en,,oil,en
+916,sås,sv,noun,en,,sauce,en
+917,grönsak,sv,noun,en,,vegetable,en
+918,frukt,sv,noun,en,,fruit,en
+919,bär,sv,noun,ett,,berry,en
+920,äpple,sv,noun,ett,,apple,en
+921,päron,sv,noun,ett,,pear,en
+922,banan,sv,noun,en,,banana,en
+923,apelsin,sv,noun,en,,orange,en
+924,citron,sv,noun,en,,lemon,en
+925,jordgubbe,sv,noun,en,,strawberry,en
+926,blåbär,sv,noun,ett,,blueberry,en
+927,lingon,sv,noun,ett,,lingonberry,en
+928,druva,sv,noun,en,,grape,en
+929,tomat,sv,noun,en,,tomato,en
+930,gurka,sv,noun,en,,cucumber,en
+931,morot,sv,noun,en,,carrot,en
+932,lök,sv,noun,en,,onion,en
+933,vitlök,sv,noun,en,,garlic,en
+934,kål,sv,noun,en,,cabbage,en
+935,svamp,sv,noun,en,,mushroom,en
+936,ärta,sv,noun,en,,pea,en
+937,böna,sv,noun,en,,bean,en
+938,mjöl,sv,noun,ett,,flour,en
+939,gryn,sv,noun,ett,,"grains, groats",en
+940,restaurang,sv,noun,en,,restaurant,en
+941,kafé,sv,noun,ett,,café,en
+942,café,sv,noun,ett,,café,en
+943,bar,sv,noun,en,,bar,en
+944,meny,sv,noun,en,,menu,en
+945,nota,sv,noun,en,,"bill, check",en
+946,servitör,sv,noun,en,,waiter,en
+947,kock,sv,noun,en,,"cook, chef",en
+948,tallrik,sv,noun,en,,plate,en
+949,glas,sv,noun,ett,,glass,en
+950,kopp,sv,noun,en,,cup,en
+951,mugg,sv,noun,en,,mug,en
+952,sked,sv,noun,en,,spoon,en
+953,gaffel,sv,noun,en,,fork,en
+954,kniv,sv,noun,en,,knife,en
+955,skål,sv,noun,en,,bowl,en
+956,kastrull,sv,noun,en,,saucepan,en
+957,stekpanna,sv,noun,en,,frying pan,en
+958,ugn,sv,noun,en,,oven,en
+959,spis,sv,noun,en,,stove,en
+960,kylskåp,sv,noun,ett,,fridge,en
+961,frys,sv,noun,en,,freezer,en
+962,diskmaskin,sv,noun,en,,dishwasher,en
+963,tvättmaskin,sv,noun,en,,washing machine,en
+964,bord,sv,noun,ett,,table,en
+965,stol,sv,noun,en,,chair,en
+966,soffa,sv,noun,en,,sofa,en
+967,säng,sv,noun,en,,bed,en
+968,fåtölj,sv,noun,en,,armchair,en
+969,skåp,sv,noun,ett,,"cupboard, cabinet",en
+970,hylla,sv,noun,en,,shelf,en
+971,byrå,sv,noun,en,,chest of drawers,en
+972,lampa,sv,noun,en,,lamp,en
+973,matta,sv,noun,en,,"rug, carpet",en
+974,gardin,sv,noun,en,,curtain,en
+975,spegel,sv,noun,en,,mirror,en
+976,klocka,sv,noun,en,,"clock, watch",en
+977,kudde,sv,noun,en,,"pillow, cushion",en
+978,täcke,sv,noun,ett,,"duvet, quilt",en
+979,lakan,sv,noun,ett,,sheet,en
+980,handduk,sv,noun,en,,towel,en
+981,tvål,sv,noun,en,,soap,en
+982,tandborste,sv,noun,en,,toothbrush,en
+983,tandkräm,sv,noun,en,,toothpaste,en
+984,schampo,sv,noun,ett,,shampoo,en
+985,kläder,sv,noun,,,clothes,en
+986,plagg,sv,noun,ett,,garment,en
+987,tröja,sv,noun,en,,"sweater, jumper",en
+988,skjorta,sv,noun,en,,shirt,en
+989,blus,sv,noun,en,,blouse,en
+990,t-shirt,sv,noun,en,,T-shirt,en
+991,byxor,sv,noun,,,"trousers, pants",en
+992,jeans,sv,noun,,,jeans,en
+993,kjol,sv,noun,en,,skirt,en
+994,klänning,sv,noun,en,,dress,en
+995,kostym,sv,noun,en,,suit,en
+996,jacka,sv,noun,en,,jacket,en
+997,rock,sv,noun,en,,coat (men's),en
+998,kappa,sv,noun,en,,coat (women's),en
+999,sko,sv,noun,en,,shoe,en
+1000,stövel,sv,noun,en,,boot,en
+1001,strumpa,sv,noun,en,,sock,en
+1002,mössa,sv,noun,en,,"beanie, knitted hat",en
+1003,hatt,sv,noun,en,,hat,en
+1004,keps,sv,noun,en,,cap,en
+1005,halsduk,sv,noun,en,,scarf,en
+1006,vante,sv,noun,en,,mitten,en
+1007,handske,sv,noun,en,,glove,en
+1008,väska,sv,noun,en,,bag,en
+1009,ryggsäck,sv,noun,en,,backpack,en
+1010,plånbok,sv,noun,en,,wallet,en
+1011,glasögon,sv,noun,,,glasses,en
+1012,ring,sv,noun,en,,ring,en
+1013,halsband,sv,noun,ett,,necklace,en
+1014,ficka,sv,noun,en,,pocket,en
+1015,knapp,sv,noun,en,,button,en
+1016,paraply,sv,noun,ett,,umbrella,en
+1017,natur,sv,noun,en,,nature,en
+1018,miljö,sv,noun,en,,environment,en
+1019,klimat,sv,noun,ett,,climate,en
+1020,väder,sv,noun,ett,,weather,en
+1021,sol,sv,noun,en,,sun,en
+1022,måne,sv,noun,en,,moon,en
+1023,stjärna,sv,noun,en,,star,en
+1024,himmel,sv,noun,en,,"sky, heaven",en
+1025,moln,sv,noun,ett,,cloud,en
+1026,regn,sv,noun,ett,,rain,en
+1027,snö,sv,noun,en,,snow,en
+1028,is,sv,noun,en,,ice,en
+1029,storm,sv,noun,en,,storm,en
+1030,åska,sv,noun,en,,thunder,en
+1031,blixt,sv,noun,en,,lightning,en
+1032,dimma,sv,noun,en,,fog,en
+1033,temperatur,sv,noun,en,,temperature,en
+1034,luft,sv,noun,en,,air,en
+1035,jord,sv,noun,en,,"earth, soil",en
+1036,mark,sv,noun,en,,ground,en
+1037,sten,sv,noun,en,,stone,en
+1038,sand,sv,noun,en,,sand,en
+1039,berg,sv,noun,ett,,mountain,en
+1040,kulle,sv,noun,en,,hill,en
+1041,dal,sv,noun,en,,valley,en
+1042,skog,sv,noun,en,,forest,en
+1043,träd,sv,noun,ett,,tree,en
+1044,gren,sv,noun,en,,branch,en
+1045,löv,sv,noun,ett,,leaf,en
+1046,blomma,sv,noun,en,,flower,en
+1047,gräs,sv,noun,ett,,grass,en
+1048,växt,sv,noun,en,,plant,en
+1049,rot,sv,noun,en,,root,en
+1050,frö,sv,noun,ett,,seed,en
+1051,fält,sv,noun,ett,,field,en
+1052,äng,sv,noun,en,,meadow,en
+1053,åker,sv,noun,en,,field (arable),en
+1054,hav,sv,noun,ett,,"sea, ocean",en
+1055,sjö,sv,noun,en,,lake,en
+1056,å,sv,noun,en,,"stream, small river",en
+1057,flod,sv,noun,en,,river,en
+1058,bäck,sv,noun,en,,"brook, creek",en
+1059,strand,sv,noun,en,,"beach, shore",en
+1060,kust,sv,noun,en,,coast,en
+1061,ö,sv,noun,en,,island,en
+1062,våg,sv,noun,en,,wave,en
+1063,eld,sv,noun,en,,fire,en
+1064,brand,sv,noun,en,,fire (blaze),en
+1065,rök,sv,noun,en,,smoke,en
+1066,ljus,sv,noun,ett,,"light, candle",en
+1067,mörker,sv,noun,ett,,darkness,en
+1068,skugga,sv,noun,en,,shadow,en
+1069,djur,sv,noun,ett,,animal,en
+1070,hund,sv,noun,en,,dog,en
+1071,katt,sv,noun,en,,cat,en
+1072,häst,sv,noun,en,,horse,en
+1073,ko,sv,noun,en,,cow,en
+1074,gris,sv,noun,en,,pig,en
+1075,får,sv,noun,ett,,sheep,en
+1076,get,sv,noun,en,,goat,en
+1077,höna,sv,noun,en,,hen,en
+1078,tupp,sv,noun,en,,rooster,en
+1079,anka,sv,noun,en,,duck,en
+1080,gås,sv,noun,en,,goose,en
+1081,kanin,sv,noun,en,,rabbit,en
+1082,mus,sv,noun,en,,mouse,en
+1083,råtta,sv,noun,en,,rat,en
+1084,fågel,sv,noun,en,,bird,en
+1085,björn,sv,noun,en,,bear,en
+1086,varg,sv,noun,en,,wolf,en
+1087,räv,sv,noun,en,,fox,en
+1088,älg,sv,noun,en,,"moose, elk",en
+1089,rådjur,sv,noun,ett,,roe deer,en
+1090,hjort,sv,noun,en,,deer,en
+1091,ekorre,sv,noun,en,,squirrel,en
+1092,igelkott,sv,noun,en,,hedgehog,en
+1093,orm,sv,noun,en,,snake,en
+1094,groda,sv,noun,en,,frog,en
+1095,insekt,sv,noun,en,,insect,en
+1096,fluga,sv,noun,en,,fly,en
+1097,mygga,sv,noun,en,,mosquito,en
+1098,bi,sv,noun,ett,,bee,en
+1099,geting,sv,noun,en,,wasp,en
+1100,myra,sv,noun,en,,ant,en
+1101,spindel,sv,noun,en,,spider,en
+1102,fjäril,sv,noun,en,,butterfly,en
+1103,lejon,sv,noun,ett,,lion,en
+1104,tiger,sv,noun,en,,tiger,en
+1105,elefant,sv,noun,en,,elephant,en
+1106,apa,sv,noun,en,,monkey,en
+1107,säl,sv,noun,en,,seal,en
+1108,mås,sv,noun,en,,seagull,en
+1109,kråka,sv,noun,en,,crow,en
+1110,uggla,sv,noun,en,,owl,en
+1111,örn,sv,noun,en,,eagle,en
+1112,stund,sv,noun,en,,"while, moment",en
+1113,ögonblick,sv,noun,ett,,"moment, instant",en
+1114,sekund,sv,noun,en,,second,en
+1115,minut,sv,noun,en,,minute,en
+1116,timme,sv,noun,en,,hour,en
+1117,vecka,sv,noun,en,date,week,en
+1118,månad,sv,noun,en,date,month,en
+1119,morgon,sv,noun,en,,morning,en
+1120,förmiddag,sv,noun,en,,late morning,en
+1121,eftermiddag,sv,noun,en,,afternoon,en
+1122,kväll,sv,noun,en,,evening,en
+1123,natt,sv,noun,en,,night,en
+1124,helg,sv,noun,en,date,"weekend, holiday",en
+1125,vardag,sv,noun,en,date,weekday,en
+1126,semester,sv,noun,en,,"holiday, vacation",en
+1127,ledighet,sv,noun,en,,time off,en
+1128,lov,sv,noun,ett,,school holiday,en
+1129,jul,sv,noun,en,,Christmas,en
+1130,påsk,sv,noun,en,,Easter,en
+1131,midsommar,sv,noun,en,,Midsummer,en
+1132,nyår,sv,noun,ett,,New Year,en
+1133,födelsedag,sv,noun,en,,birthday,en
+1134,fest,sv,noun,en,,party,en
+1135,kalas,sv,noun,ett,,party (celebration),en
+1136,present,sv,noun,en,,"present, gift",en
+1137,gåva,sv,noun,en,,gift,en
+1138,bröllop,sv,noun,ett,,wedding,en
+1139,begravning,sv,noun,en,,funeral,en
+1140,årstid,sv,noun,en,date,season,en
+1141,vår,sv,noun,en,date,spring,en
+1142,sommar,sv,noun,en,date,summer,en
+1143,höst,sv,noun,en,date,"autumn, fall",en
+1144,vinter,sv,noun,en,date,winter,en
+1145,början,sv,noun,en,,beginning,en
+1146,slut,sv,noun,ett,,end,en
+1147,mitt,sv,noun,en,,middle,en
+1148,framtid,sv,noun,en,,future,en
+1149,nutid,sv,noun,en,,present (time),en
+1150,dåtid,sv,noun,en,,past,en
+1151,period,sv,noun,en,,period,en
+1152,epok,sv,noun,en,,"epoch, era",en
+1153,sekel,sv,noun,ett,,century,en
+1154,århundrade,sv,noun,ett,,century,en
+1155,decennium,sv,noun,ett,,decade,en
+1156,datum,sv,noun,ett,date,date,en
+1157,kalender,sv,noun,en,date,calendar,en
+1158,schema,sv,noun,ett,,schedule,en
+1159,plats,sv,noun,en,,place,en
+1160,ställe,sv,noun,ett,,"place, spot",en
+1161,område,sv,noun,ett,,area,en
+1162,region,sv,noun,en,,region,en
+1163,län,sv,noun,ett,,county,en
+1164,landskap,sv,noun,ett,,"province, landscape",en
+1165,by,sv,noun,en,,village,en
+1166,ort,sv,noun,en,,"locality, town",en
+1167,centrum,sv,noun,ett,,"centre, downtown",en
+1168,förort,sv,noun,en,,suburb,en
+1169,gata,sv,noun,en,,street,en
+1170,väg,sv,noun,en,,"road, way",en
+1171,torg,sv,noun,ett,,square (town),en
+1172,park,sv,noun,en,,park,en
+1173,bro,sv,noun,en,,bridge,en
+1174,hörn,sv,noun,ett,,corner,en
+1175,kvarter,sv,noun,ett,,block (city),en
+1176,adress,sv,noun,en,,address,en
+1177,karta,sv,noun,en,,map,en
+1178,riktning,sv,noun,en,,direction,en
+1179,norr,sv,noun,en,,north,en
+1180,söder,sv,noun,en,,south,en
+1181,öster,sv,noun,en,,east,en
+1182,väster,sv,noun,en,,west,en
+1183,höger,sv,noun,en,,right (side),en
+1184,vänster,sv,noun,en,,left (side),en
+1185,avstånd,sv,noun,ett,,distance,en
+1186,kilometer,sv,noun,en,,kilometre,en
+1187,meter,sv,noun,en,,metre,en
+1188,mil,sv,noun,en,,Swedish mile (10 km),en
+1189,centimeter,sv,noun,en,,centimetre,en
+1190,kilo,sv,noun,ett,,kilo,en
+1191,gram,sv,noun,ett,,gram,en
+1192,liter,sv,noun,en,,litre,en
+1193,byggnad,sv,noun,en,,building,en
+1194,kyrka,sv,noun,en,,church,en
+1195,slott,sv,noun,ett,,"castle, palace",en
+1196,museum,sv,noun,ett,,museum,en
+1197,bibliotek,sv,noun,ett,,library,en
+1198,bank,sv,noun,en,,bank,en
+1199,post,sv,noun,en,,"post, mail",en
+1200,station,sv,noun,en,,station,en
+1201,hållplats,sv,noun,en,,bus stop,en
+1202,flygplats,sv,noun,en,,airport,en
+1203,hamn,sv,noun,en,,"harbour, port",en
+1204,hotell,sv,noun,ett,,hotel,en
+1205,vandrarhem,sv,noun,ett,,youth hostel,en
+1206,mataffär,sv,noun,en,,grocery store,en
+1207,fabrik,sv,noun,en,,factory,en
+1208,gym,sv,noun,ett,,gym,en
+1209,simhall,sv,noun,en,,swimming hall,en
+1210,arena,sv,noun,en,,arena,en
+1211,bio,sv,noun,en,,cinema,en
+1212,biograf,sv,noun,en,,cinema,en
+1213,förskola,sv,noun,en,,preschool,en
+1214,dagis,sv,noun,ett,,"daycare, nursery",en
+1215,polisstation,sv,noun,en,,police station,en
+1216,fängelse,sv,noun,ett,,prison,en
+1217,trafik,sv,noun,en,,traffic,en
+1218,bil,sv,noun,en,,car,en
+1219,buss,sv,noun,en,,bus,en
+1220,tåg,sv,noun,ett,,train,en
+1221,spårvagn,sv,noun,en,,tram,en
+1222,tunnelbana,sv,noun,en,,"underground, subway",en
+1223,taxi,sv,noun,en,,taxi,en
+1224,cykel,sv,noun,en,,bicycle,en
+1225,motorcykel,sv,noun,en,,motorcycle,en
+1226,båt,sv,noun,en,,boat,en
+1227,fartyg,sv,noun,ett,,"ship, vessel",en
+1228,färja,sv,noun,en,,ferry,en
+1229,flygplan,sv,noun,ett,,aeroplane,en
+1230,lastbil,sv,noun,en,,"lorry, truck",en
+1231,resa,sv,noun,en,,"journey, trip",en
+1232,tur,sv,noun,en,,"tour, luck",en
+1233,utflykt,sv,noun,en,,"excursion, outing",en
+1234,biljett,sv,noun,en,,ticket,en
+1235,pass,sv,noun,ett,,passport,en
+1236,bagage,sv,noun,ett,,luggage,en
+1237,resväska,sv,noun,en,,suitcase,en
+1238,turist,sv,noun,en,,tourist,en
+1239,förare,sv,noun,en,,driver,en
+1240,chaufför,sv,noun,en,,"driver, chauffeur",en
+1241,passagerare,sv,noun,en,,passenger,en
+1242,parkering,sv,noun,en,,parking,en
+1243,körkort,sv,noun,ett,,driving licence,en
+1244,bensin,sv,noun,en,,"petrol, gasoline",en
+1245,motor,sv,noun,en,,"engine, motor",en
+1246,hjul,sv,noun,ett,,wheel,en
+1247,ratt,sv,noun,en,,steering wheel,en
+1248,sport,sv,noun,en,,sport,en
+1249,fotboll,sv,noun,en,,"football, soccer",en
+1250,ishockey,sv,noun,en,,ice hockey,en
+1251,handboll,sv,noun,en,,handball,en
+1252,tennis,sv,noun,en,,tennis,en
+1253,golf,sv,noun,en,,golf,en
+1254,skida,sv,noun,en,,ski,en
+1255,match,sv,noun,en,,"match, game",en
+1256,spelare,sv,noun,en,,player,en
+1257,tränare,sv,noun,en,,"coach, trainer",en
+1258,träning,sv,noun,en,,training,en
+1259,tävling,sv,noun,en,,competition,en
+1260,lopp,sv,noun,ett,,race,en
+1261,seger,sv,noun,en,,victory,en
+1262,förlust,sv,noun,en,,"loss, defeat",en
+1263,poäng,sv,noun,en,,"point, score",en
+1264,boll,sv,noun,en,,ball,en
+1265,hobby,sv,noun,en,,hobby,en
+1266,fritid,sv,noun,en,,leisure time,en
+1267,intresse,sv,noun,ett,,interest,en
+1268,nöje,sv,noun,ett,,"pleasure, fun",en
+1269,yrke,sv,noun,ett,,"profession, occupation",en
+1270,arbetslöshet,sv,noun,en,,unemployment,en
+1271,pension,sv,noun,en,,"pension, retirement",en
+1272,sjukvård,sv,noun,en,,healthcare,en
+1273,försäkring,sv,noun,en,,insurance,en
+1274,avgift,sv,noun,en,,"fee, charge",en
+1275,räkning,sv,noun,en,,"bill, invoice",en
+1276,kvitto,sv,noun,ett,,receipt,en
+1277,konto,sv,noun,ett,,account,en
+1278,kort,sv,noun,ett,,card,en
+1279,kontanter,sv,noun,,,cash,en
+1280,lån,sv,noun,ett,,loan,en
+1281,skuld,sv,noun,en,,"debt, guilt",en
+1282,hyra,sv,noun,en,,rent,en
+1283,utgift,sv,noun,en,,expense,en
+1284,inkomst,sv,noun,en,,income,en
+1285,vinst,sv,noun,en,,"profit, win",en
+1286,budget,sv,noun,en,,budget,en
+1287,industri,sv,noun,en,,industry,en
+1288,jordbruk,sv,noun,ett,,agriculture,en
+1289,bonde,sv,noun,en,,farmer,en
+1290,teknik,sv,noun,en,,technology,en
+1291,maskin,sv,noun,en,,machine,en
+1292,verktyg,sv,noun,ett,,tool,en
+1293,material,sv,noun,ett,,material,en
+1294,trä,sv,noun,ett,,wood,en
+1295,metall,sv,noun,en,,metal,en
+1296,järn,sv,noun,ett,,iron,en
+1297,guld,sv,noun,ett,,gold,en
+1298,silver,sv,noun,ett,,silver,en
+1299,plast,sv,noun,en,,plastic,en
+1300,papper,sv,noun,ett,,paper,en
+1301,tyg,sv,noun,ett,,"fabric, cloth",en
+1302,energi,sv,noun,en,,energy,en
+1303,el,sv,noun,en,,electricity,en
+1304,ström,sv,noun,en,,"current, stream",en
+1305,kraft,sv,noun,en,,"force, power",en
+1306,värme,sv,noun,en,,"heat, warmth",en
+1307,gas,sv,noun,en,,gas,en
+1308,kol,sv,noun,ett,,"coal, carbon",en
+1309,ting,sv,noun,ett,,thing,en
+1310,föremål,sv,noun,ett,,object,en
+1311,låda,sv,noun,en,,box,en
+1312,kartong,sv,noun,en,,cardboard box,en
+1313,påse,sv,noun,en,,bag (plastic/paper),en
+1314,burk,sv,noun,en,,"jar, can",en
+1315,flaska,sv,noun,en,,bottle,en
+1316,korg,sv,noun,en,,basket,en
+1317,hink,sv,noun,en,,bucket,en
+1318,penna,sv,noun,en,,pen,en
+1319,blyertspenna,sv,noun,en,,pencil,en
+1320,sudd,sv,noun,ett,,eraser,en
+1321,linjal,sv,noun,en,,ruler,en
+1322,sax,sv,noun,en,,scissors,en
+1323,anteckningsbok,sv,noun,en,,notebook,en
+1324,häfte,sv,noun,ett,,booklet,en
+1325,papperskorg,sv,noun,en,,wastebasket,en
+1326,skrivbord,sv,noun,ett,,desk,en
+1327,tangentbord,sv,noun,ett,,keyboard,en
+1328,skärm,sv,noun,en,,screen,en
+1329,skrivare,sv,noun,en,,printer,en
+1330,laddare,sv,noun,en,,charger,en
+1331,batteri,sv,noun,ett,,battery,en
+1332,sladd,sv,noun,en,,"cord, cable",en
+1333,kamera,sv,noun,en,,camera,en
+1334,lapp,sv,noun,en,,"note, slip of paper",en
+1335,kuvert,sv,noun,ett,,envelope,en
+1336,frimärke,sv,noun,ett,,stamp,en
+1337,paket,sv,noun,ett,,"parcel, package",en
+1338,gud,sv,noun,en,,god,en
+1339,religion,sv,noun,en,,religion,en
+1340,tro,sv,noun,en,,"faith, belief",en
+1341,själ,sv,noun,en,,soul,en
+1342,ande,sv,noun,en,,spirit,en
+1343,helvete,sv,noun,ett,,hell,en
+1344,kristendom,sv,noun,en,,Christianity,en
+1345,islam,sv,noun,en,,Islam,en
+1346,präst,sv,noun,en,,priest,en
+1347,kung,sv,noun,en,,king,en
+1348,drottning,sv,noun,en,,queen,en
+1349,prins,sv,noun,en,,prince,en
+1350,prinsessa,sv,noun,en,,princess,en
+1351,president,sv,noun,en,,president,en
+1352,minister,sv,noun,en,,minister,en
+1353,statsminister,sv,noun,en,,prime minister,en
+1354,ledare,sv,noun,en,,leader,en
+1355,medborgare,sv,noun,en,,citizen,en
+1356,invandrare,sv,noun,en,,immigrant,en
+1357,flykting,sv,noun,en,,refugee,en
+1358,utlänning,sv,noun,en,,foreigner,en
+1359,svensk,sv,noun,en,,Swede,en
+1360,rättighet,sv,noun,en,,right (entitlement),en
+1361,skyldighet,sv,noun,en,,"obligation, duty",en
+1362,demokrati,sv,noun,en,,democracy,en
+1363,diktatur,sv,noun,en,,dictatorship,en
+1364,konflikt,sv,noun,en,,conflict,en
+1365,kris,sv,noun,en,,crisis,en
+1366,protest,sv,noun,en,,protest,en
+1367,debatt,sv,noun,en,,debate,en
+1368,diskussion,sv,noun,en,,discussion,en
+1369,beslut,sv,noun,ett,,decision,en
+1370,förslag,sv,noun,ett,,"proposal, suggestion",en
+1371,krav,sv,noun,ett,,"demand, requirement",en
+1372,regel,sv,noun,en,,rule,en
+1373,ordning,sv,noun,en,,order,en
+1374,kontroll,sv,noun,en,,"control, check",en
+1375,tillstånd,sv,noun,ett,,"permit, state (condition)",en
+1376,situation,sv,noun,en,,situation,en
+1377,läge,sv,noun,ett,,"position, situation",en
+1378,skick,sv,noun,ett,,"condition, shape",en
+1379,tillfälle,sv,noun,ett,,"occasion, opportunity",en
+1380,händelse,sv,noun,en,,event,en
+1381,fenomen,sv,noun,ett,,phenomenon,en
+1382,utseende,sv,noun,ett,,appearance,en
+1383,storlek,sv,noun,en,,size,en
+1384,färg,sv,noun,en,color,colour,en
+1385,vikt,sv,noun,en,,weight,en
+1386,längd,sv,noun,en,,length,en
+1387,höjd,sv,noun,en,,height,en
+1388,bredd,sv,noun,en,,width,en
+1389,djup,sv,noun,ett,,depth,en
+1390,hastighet,sv,noun,en,,"speed, velocity",en
+1391,fart,sv,noun,en,,speed,en
+1392,ljud,sv,noun,ett,,sound,en
+1393,röst,sv,noun,en,,voice,en
+1394,lukt,sv,noun,en,,smell,en
+1395,smak,sv,noun,en,,taste,en
+1396,känsel,sv,noun,en,,touch (sense),en
+1397,syn,sv,noun,en,,"sight, vision",en
+1398,hörsel,sv,noun,en,,hearing,en
+1399,rörelse,sv,noun,en,,movement,en
+1400,steg,sv,noun,ett,,step,en
+1401,handling,sv,noun,en,,"action, act",en
+1402,aktivitet,sv,noun,en,,activity,en
+1403,övning,sv,noun,en,,"exercise, practice",en
+1404,försök,sv,noun,ett,,attempt,en
+1405,misstag,sv,noun,ett,,mistake,en
+1406,fel,sv,noun,ett,,"error, fault",en
+1407,sanning,sv,noun,en,,truth,en
+1408,lögn,sv,noun,en,,lie,en
+1409,hemlighet,sv,noun,en,,secret,en
+1410,överraskning,sv,noun,en,,surprise,en
+1411,skämt,sv,noun,ett,,joke,en
+1412,lek,sv,noun,en,,"play, game",en
+1413,leksak,sv,noun,en,,toy,en
+1414,docka,sv,noun,en,,doll,en
+1415,namn,sv,noun,ett,,name,en
+1416,efternamn,sv,noun,ett,,surname,en
+1417,förnamn,sv,noun,ett,,first name,en
+1418,ålder,sv,noun,en,,age,en
+1419,kön,sv,noun,ett,,"gender, sex",en
+1420,nationalitet,sv,noun,en,,nationality,en
+1421,identitet,sv,noun,en,,identity,en
+1422,personnummer,sv,noun,ett,,personal identity number,en
+1423,signatur,sv,noun,en,,signature,en
+1424,underskrift,sv,noun,en,,signature,en
+1425,blankett,sv,noun,en,,form (to fill in),en
+1426,dokument,sv,noun,ett,,document,en
+1427,intyg,sv,noun,ett,,certificate,en
+1428,ansökan,sv,noun,en,,application,en
+1429,intervju,sv,noun,en,,interview,en
+1430,rapport,sv,noun,en,,report,en
+1431,lista,sv,noun,en,,list,en
+1432,tabell,sv,noun,en,,table (chart),en
+1433,diagram,sv,noun,ett,,"diagram, chart",en
+1434,symbol,sv,noun,en,,symbol,en
+1435,tecken,sv,noun,ett,,sign,en
+1436,punkt,sv,noun,en,,"point, full stop",en
+1437,linje,sv,noun,en,,line,en
+1438,cirkel,sv,noun,en,,circle,en
+1439,kvadrat,sv,noun,en,,square,en
+1440,triangel,sv,noun,en,,triangle,en
+1441,kant,sv,noun,en,,edge,en
+1442,yta,sv,noun,en,,surface,en
+1443,botten,sv,noun,en,,bottom,en
+1444,topp,sv,noun,en,,top,en
+1445,spets,sv,noun,en,,"point, tip",en
+1446,framsida,sv,noun,en,,front side,en
+1447,baksida,sv,noun,en,,back side,en
+1448,insida,sv,noun,en,,inside,en
+1449,utsida,sv,noun,en,,outside,en
+1450,bilda,sv,verb,,,to form,en
+1451,utgöra,sv,verb,,,to constitute,en
+1452,utveckla,sv,verb,,,to develop,en
+1453,påverka,sv,verb,,,"to affect, to influence",en
+1454,bidra,sv,verb,,,to contribute,en
+1455,ingå,sv,verb,,,"to be included, to be part of",en
+1456,uppstå,sv,verb,,,to arise,en
+1457,förekomma,sv,verb,,,to occur,en
+1458,framgå,sv,verb,,,to be apparent,en
+1459,uppleva,sv,verb,,,to experience,en
+1460,upptäcka,sv,verb,,,to discover,en
+1461,genomföra,sv,verb,,,to carry out,en
+1462,införa,sv,verb,,,to introduce,en
+1463,erhålla,sv,verb,,,"to receive, to obtain",en
+1464,ange,sv,verb,,,"to state, to specify",en
+1465,anse,sv,verb,,,to consider,en
+1466,anta,sv,verb,,,"to assume, to adopt",en
+1467,avgöra,sv,verb,,,"to determine, to decide",en
+1468,avsluta,sv,verb,,,"to finish, to end",en
+1469,bedöma,sv,verb,,,"to assess, to judge",en
+1470,behandla,sv,verb,,,"to treat, to handle",en
+1471,bekräfta,sv,verb,,,to confirm,en
+1472,beröra,sv,verb,,,"to touch, to concern",en
+1473,besluta,sv,verb,,,to decide,en
+1474,bevisa,sv,verb,,,to prove,en
+1475,bero,sv,verb,,,to depend,en
+1476,beställa,sv,verb,,,to order,en
+1477,betrakta,sv,verb,,,"to regard, to observe",en
+1478,bevara,sv,verb,,,to preserve,en
+1479,blanda,sv,verb,,,to mix,en
+1480,blåsa,sv,verb,,,to blow,en
+1481,blicka,sv,verb,,,to glance,en
+1482,blinka,sv,verb,,,to blink,en
+1483,blöda,sv,verb,,,to bleed,en
+1484,boka,sv,verb,,,to book,en
+1485,bomba,sv,verb,,,to bomb,en
+1486,borra,sv,verb,,,to drill,en
+1487,borsta,sv,verb,,,to brush,en
+1488,byta,sv,verb,,,"to change, to swap",en
+1489,böja,sv,verb,,,to bend,en
+1490,dyka,sv,verb,,,to dive,en
+1491,döma,sv,verb,,,"to judge, to sentence",en
+1492,fatta,sv,verb,,,"to grasp, to get hold of",en
+1493,fira,sv,verb,,,to celebrate,en
+1494,fiska,sv,verb,,,to fish,en
+1495,flyta,sv,verb,,,to float,en
+1496,frysa,sv,verb,,,to freeze,en
+1497,fylla,sv,verb,,,to fill,en
+1498,föda,sv,verb,,,to give birth to,en
+1499,föreslå,sv,verb,,,"to propose, to suggest",en
+1500,förbereda,sv,verb,,,to prepare,en
+1501,förbättra,sv,verb,,,to improve,en
+1502,förena,sv,verb,,,"to unite, to join",en
+1503,förlåta,sv,verb,,,to forgive,en
+1504,förse,sv,verb,,,"to provide, to supply",en
+1505,försvara,sv,verb,,,to defend,en
+1506,försvinna,sv,verb,,,to disappear,en
+1507,förvänta,sv,verb,,,to expect,en
+1508,garantera,sv,verb,,,to guarantee,en
+1509,gifta,sv,verb,,,to marry,en
+1510,gissa,sv,verb,,,to guess,en
+1511,glida,sv,verb,,,"to glide, to slide",en
+1512,gräva,sv,verb,,,to dig,en
+1513,gripa,sv,verb,,,"to seize, to grab",en
+1514,grunda,sv,verb,,,"to found, to base",en
+1515,gräla,sv,verb,,,to quarrel,en
+1516,gunga,sv,verb,,,to swing,en
+1517,hata,sv,verb,,,to hate,en
+1518,hindra,sv,verb,,,"to prevent, to hinder",en
+1519,hoppa,sv,verb,,,to jump,en
+1520,hosta,sv,verb,,,to cough,en
+1521,hälsa,sv,verb,,,to greet,en
+1522,hänvisa,sv,verb,,,to refer,en
+1523,härska,sv,verb,,,"to rule, to reign",en
+1524,höja,sv,verb,,,to raise,en
+1525,jaga,sv,verb,,,"to hunt, to chase",en
+1526,jämföra,sv,verb,,,to compare,en
+1527,kliva,sv,verb,,,"to step, to stride",en
+1528,klippa,sv,verb,,,to cut (with scissors),en
+1529,klara,sv,verb,,,"to manage, to cope",en
+1530,klättra,sv,verb,,,to climb,en
+1531,knyta,sv,verb,,,"to tie, to knot",en
+1532,koka,sv,verb,,,to boil,en
+1533,kontrollera,sv,verb,,,"to check, to control",en
+1534,kopiera,sv,verb,,,to copy,en
+1535,krama,sv,verb,,,to hug,en
+1536,kyssa,sv,verb,,,to kiss,en
+1537,kämpa,sv,verb,,,"to fight, to struggle",en
+1538,kännas,sv,verb,,,to feel (seem),en
+1539,klaga,sv,verb,,,to complain,en
+1540,koppla,sv,verb,,,to connect,en
+1541,krossa,sv,verb,,,"to crush, to smash",en
+1542,krypa,sv,verb,,,to crawl,en
+1543,kyla,sv,verb,,,"to chill, to cool",en
+1544,landa,sv,verb,,,to land,en
+1545,leka,sv,verb,,,to play (as children),en
+1546,leverera,sv,verb,,,to deliver,en
+1547,ljuga,sv,verb,,,to lie (tell a lie),en
+1548,ladda,sv,verb,,,"to charge, to load",en
+1549,lida,sv,verb,,,to suffer,en
+1550,likna,sv,verb,,,to resemble,en
+1551,lita,sv,verb,,,to trust,en
+1552,lukta,sv,verb,,,to smell,en
+1553,lysa,sv,verb,,,to shine,en
+1554,låsa,sv,verb,,,to lock,en
+1555,läcka,sv,verb,,,to leak,en
+1556,lösa,sv,verb,,,"to solve, to loosen",en
+1557,markera,sv,verb,,,to mark,en
+1558,mata,sv,verb,,,to feed,en
+1559,meddela,sv,verb,,,"to notify, to announce",en
+1560,missa,sv,verb,,,to miss,en
+1561,må,sv,verb,,,to feel (be well),en
+1562,måla,sv,verb,,,to paint,en
+1563,mäta,sv,verb,,,to measure,en
+1564,märka,sv,verb,,,to notice,en
+1565,möjliggöra,sv,verb,,,to enable,en
+1566,nicka,sv,verb,,,to nod,en
+1567,njuta,sv,verb,,,to enjoy,en
+1568,nysa,sv,verb,,,to sneeze,en
+1569,nöja,sv,verb,,,to satisfy,en
+1570,offra,sv,verb,,,to sacrifice,en
+1571,orka,sv,verb,,,to have the energy to,en
+1572,packa,sv,verb,,,to pack,en
+1573,passa,sv,verb,,,"to fit, to suit",en
+1574,peka,sv,verb,,,to point,en
+1575,placera,sv,verb,,,to place,en
+1576,pressa,sv,verb,,,to press,en
+1577,producera,sv,verb,,,to produce,en
+1578,prova,sv,verb,,,"to try, to try on",en
+1579,pröva,sv,verb,,,"to try, to test",en
+1580,publicera,sv,verb,,,to publish,en
+1581,putsa,sv,verb,,,"to polish, to clean",en
+1582,påminna,sv,verb,,,to remind,en
+1583,reagera,sv,verb,,,to react,en
+1584,regna,sv,verb,,,to rain,en
+1585,rensa,sv,verb,,,"to clean, to clear",en
+1586,reparera,sv,verb,,,to repair,en
+1587,representera,sv,verb,,,to represent,en
+1588,resultera,sv,verb,,,to result,en
+1589,rida,sv,verb,,,to ride (a horse),en
+1590,riva,sv,verb,,,"to tear, to grate",en
+1591,rita,sv,verb,,,to draw,en
+1592,ropa,sv,verb,,,"to shout, to call",en
+1593,rulla,sv,verb,,,to roll,en
+1594,rusa,sv,verb,,,to rush,en
+1595,rycka,sv,verb,,,"to jerk, to yank",en
+1596,råka,sv,verb,,,to happen to,en
+1597,räcka,sv,verb,,,"to suffice, to reach",en
+1598,röka,sv,verb,,,to smoke,en
+1599,röra,sv,verb,,,"to touch, to stir",en
+1600,rösta,sv,verb,,,to vote,en
+1601,segla,sv,verb,,,to sail,en
+1602,sikta,sv,verb,,,to aim,en
+1603,sjunka,sv,verb,,,to sink,en
+1604,skaka,sv,verb,,,to shake,en
+1605,skilja,sv,verb,,,"to separate, to distinguish",en
+1606,skina,sv,verb,,,to shine,en
+1607,skrika,sv,verb,,,"to scream, to shout",en
+1608,skämmas,sv,verb,,,to be ashamed,en
+1609,skära,sv,verb,,,to cut,en
+1610,slicka,sv,verb,,,to lick,en
+1611,slita,sv,verb,,,"to wear out, to toil",en
+1612,slänga,sv,verb,,,to throw away,en
+1613,smaka,sv,verb,,,to taste,en
+1614,smälta,sv,verb,,,"to melt, to digest",en
+1615,smita,sv,verb,,,to sneak away,en
+1616,smyga,sv,verb,,,"to sneak, to creep",en
+1617,snöa,sv,verb,,,to snow,en
+1618,sparka,sv,verb,,,to kick,en
+1619,spricka,sv,verb,,,to crack,en
+1620,sprida,sv,verb,,,to spread,en
+1621,spå,sv,verb,,,"to predict, to foretell",en
+1622,stava,sv,verb,,,to spell,en
+1623,steka,sv,verb,,,to fry,en
+1624,stiga,sv,verb,,,"to rise, to step",en
+1625,stjäla,sv,verb,,,to steal,en
+1626,stryka,sv,verb,,,"to iron, to stroke",en
+1627,stödja,sv,verb,,,to support,en
+1628,störa,sv,verb,,,to disturb,en
+1629,sucka,sv,verb,,,to sigh,en
+1630,supa,sv,verb,,,to drink heavily,en
+1631,svettas,sv,verb,,,to sweat,en
+1632,svälja,sv,verb,,,to swallow,en
+1633,synas,sv,verb,,,"to be visible, to seem",en
+1634,sy,sv,verb,,,to sew,en
+1635,säkra,sv,verb,,,to secure,en
+1636,sänka,sv,verb,,,to lower,en
+1637,tacka,sv,verb,,,to thank,en
+1638,tappa,sv,verb,,,"to drop, to lose",en
+1639,teckna,sv,verb,,,"to draw, to sign",en
+1640,tillverka,sv,verb,,,to manufacture,en
+1641,tjata,sv,verb,,,to nag,en
+1642,torka,sv,verb,,,"to dry, to wipe",en
+1643,trivas,sv,verb,,,"to feel at home, to enjoy oneself",en
+1644,trampa,sv,verb,,,"to tread, to pedal",en
+1645,tvinga,sv,verb,,,to force,en
+1646,tveka,sv,verb,,,to hesitate,en
+1647,tåla,sv,verb,,,"to tolerate, to stand",en
+1648,tända,sv,verb,,,"to light, to turn on",en
+1649,undra,sv,verb,,,to wonder,en
+1650,undvika,sv,verb,,,to avoid,en
+1651,uppmana,sv,verb,,,"to urge, to call upon",en
+1652,uppnå,sv,verb,,,"to achieve, to attain",en
+1653,utnyttja,sv,verb,,,"to exploit, to make use of",en
+1654,utbilda,sv,verb,,,"to educate, to train",en
+1655,utföra,sv,verb,,,"to perform, to carry out",en
+1656,uttrycka,sv,verb,,,to express,en
+1657,vandra,sv,verb,,,"to hike, to wander",en
+1658,varna,sv,verb,,,to warn,en
+1659,vattna,sv,verb,,,to water,en
+1660,vika,sv,verb,,,to fold,en
+1661,vila,sv,verb,,,to rest,en
+1662,vinka,sv,verb,,,to wave,en
+1663,vissla,sv,verb,,,to whistle,en
+1664,vrida,sv,verb,,,"to twist, to turn",en
+1665,väcka,sv,verb,,,to wake (someone),en
+1666,väga,sv,verb,,,to weigh,en
+1667,välkomna,sv,verb,,,to welcome,en
+1668,vända,sv,verb,,,to turn,en
+1669,värma,sv,verb,,,"to warm, to heat",en
+1670,växa,sv,verb,,,to grow,en
+1671,växla,sv,verb,,,"to change, to exchange",en
+1672,återvända,sv,verb,,,to return,en
+1673,återkomma,sv,verb,,,to come back,en
+1674,överleva,sv,verb,,,to survive,en
+1675,överraska,sv,verb,,,to surprise,en
+1676,övertyga,sv,verb,,,to convince,en
+1677,önska,sv,verb,,,to wish,en
+1678,anmäla,sv,verb,,,"to report, to register",en
+1679,ansöka,sv,verb,,,to apply,en
+1680,anställa,sv,verb,,,"to employ, to hire",en
+1681,avbryta,sv,verb,,,"to interrupt, to cancel",en
+1682,avstå,sv,verb,,,"to refrain, to give up",en
+1683,dröja,sv,verb,,,"to be delayed, to take time",en
+1684,fungera,sv,verb,,,"to work, to function",en
+1685,förtjäna,sv,verb,,,"to deserve, to earn",en
+1686,förstöra,sv,verb,,,to destroy,en
+1687,föredra,sv,verb,,,to prefer,en
+1688,förhindra,sv,verb,,,to prevent,en
+1689,glädja,sv,verb,,,"to delight, to please",en
+1690,hälla,sv,verb,,,to pour,en
+1691,inse,sv,verb,,,to realize,en
+1692,inträffa,sv,verb,,,"to occur, to happen",en
+1693,kontakta,sv,verb,,,to contact,en
+1694,låtsas,sv,verb,,,to pretend,en
+1695,mötas,sv,verb,,,to meet (each other),en
+1696,ordna,sv,verb,,,"to arrange, to sort out",en
+1697,pågå,sv,verb,,,"to be going on, to last",en
+1698,registrera,sv,verb,,,to register,en
+1699,sakna,sv,verb,,,"to miss, to lack",en
+1700,skynda,sv,verb,,,to hurry,en
+1701,slutföra,sv,verb,,,to complete,en
+1702,spegla,sv,verb,,,"to mirror, to reflect",en
+1703,stämma,sv,verb,,,"to be correct, to tune",en
+1704,svära,sv,verb,,,to swear,en
+1705,ägna,sv,verb,,,"to devote, to dedicate",en
+1706,logga,sv,verb,,,to log (in),en
+1707,surfa,sv,verb,,,to surf,en
+1708,googla,sv,verb,,,to google,en
+1709,klicka,sv,verb,,,to click,en
+1710,radera,sv,verb,,,"to delete, to erase",en
+1711,sms:a,sv,verb,,,to text,en
+1712,mejla,sv,verb,,,to email,en
+1713,chatta,sv,verb,,,to chat,en
+1714,filma,sv,verb,,,to film,en
+1715,fotografera,sv,verb,,,to photograph,en
+1716,äkta,sv,adjective,,,"genuine, real",en
+1717,akut,sv,adjective,,,"acute, urgent",en
+1718,aktiv,sv,adjective,,,active,en
+1719,allvarlig,sv,adjective,,,serious,en
+1720,amerikansk,sv,adjective,,,American,en
+1721,ansvarig,sv,adjective,,,responsible,en
+1722,arbetslös,sv,adjective,,,unemployed,en
+1723,attraktiv,sv,adjective,,,attractive,en
+1724,avancerad,sv,adjective,,,advanced,en
+1725,bekant,sv,adjective,,,"familiar, acquainted",en
+1726,beroende,sv,adjective,,,"dependent, addicted",en
+1727,besvärlig,sv,adjective,,,"troublesome, awkward",en
+1728,blyg,sv,adjective,,,shy,en
+1729,bortskämd,sv,adjective,,,spoiled,en
+1730,central,sv,adjective,,,central,en
+1731,charmig,sv,adjective,,,charming,en
+1732,effektiv,sv,adjective,,,"effective, efficient",en
+1733,enorm,sv,adjective,,,enormous,en
+1734,envis,sv,adjective,,,stubborn,en
+1735,europeisk,sv,adjective,,,European,en
+1736,exakt,sv,adjective,,,exact,en
+1737,extra,sv,adjective,,,extra,en
+1738,fantastisk,sv,adjective,,,fantastic,en
+1739,fast,sv,adjective,,,"fixed, firm",en
+1740,feg,sv,adjective,,,cowardly,en
+1741,fet,sv,adjective,,,fat,en
+1742,fiktiv,sv,adjective,,,fictional,en
+1743,flitig,sv,adjective,,,"diligent, hard-working",en
+1744,flytande,sv,adjective,,,"fluent, liquid",en
+1745,främmande,sv,adjective,,,"strange, foreign",en
+1746,frusen,sv,adjective,,,"frozen, cold",en
+1747,fullständig,sv,adjective,,,"complete, full",en
+1748,fysisk,sv,adjective,,,physical,en
+1749,försiktig,sv,adjective,,,"careful, cautious",en
+1750,förtjust,sv,adjective,,,"delighted, fond",en
+1751,galen,sv,adjective,,,"crazy, mad",en
+1752,gemensam,sv,adjective,,,"common, shared",en
+1753,generös,sv,adjective,,,generous,en
+1754,genomsnittlig,sv,adjective,,,average,en
+1755,global,sv,adjective,,,global,en
+1756,grym,sv,adjective,,,cruel,en
+1757,gul,sv,adjective,,color,yellow,en
+1758,hemlig,sv,adjective,,,secret,en
+1759,historisk,sv,adjective,,,historical,en
+1760,hjälpsam,sv,adjective,,,helpful,en
+1761,hälsosam,sv,adjective,,,"healthy, wholesome",en
+1762,härlig,sv,adjective,,,"lovely, wonderful",en
+1763,hemsk,sv,adjective,,,"awful, horrible",en
+1764,hopplös,sv,adjective,,,hopeless,en
+1765,hövlig,sv,adjective,,,polite,en
+1766,ihålig,sv,adjective,,,hollow,en
+1767,ivrig,sv,adjective,,,eager,en
+1768,jämn,sv,adjective,,,"even, smooth",en
+1769,klok,sv,adjective,,,wise,en
+1770,komplicerad,sv,adjective,,,complicated,en
+1771,konkret,sv,adjective,,,concrete,en
+1772,korrekt,sv,adjective,,,correct,en
+1773,kreativ,sv,adjective,,,creative,en
+1774,kritisk,sv,adjective,,,critical,en
+1775,kul,sv,adjective,,,fun,en
+1776,kunnig,sv,adjective,,,knowledgeable,en
+1777,kvalificerad,sv,adjective,,,qualified,en
+1778,känslig,sv,adjective,,,sensitive,en
+1779,lagom,sv,adjective,,,just right,en
+1780,lat,sv,adjective,,,lazy,en
+1781,lojal,sv,adjective,,,loyal,en
+1782,lyxig,sv,adjective,,,luxurious,en
+1783,lös,sv,adjective,,,loose,en
+1784,mager,sv,adjective,,,"lean, thin",en
+1785,manlig,sv,adjective,,,"male, masculine",en
+1786,medveten,sv,adjective,,,"aware, conscious",en
+1787,mänsklig,sv,adjective,,,human,en
+1788,modig,sv,adjective,,,brave,en
+1789,nervös,sv,adjective,,,nervous,en
+1790,nyfiken,sv,adjective,,,curious,en
+1791,nyttig,sv,adjective,,,"useful, healthy",en
+1792,oberoende,sv,adjective,,,independent,en
+1793,obligatorisk,sv,adjective,,,"compulsory, mandatory",en
+1794,oerhörd,sv,adjective,,,"tremendous, immense",en
+1795,officiell,sv,adjective,,,official,en
+1796,ojämn,sv,adjective,,,uneven,en
+1797,okej,sv,adjective,,,okay,en
+1798,omöjlig,sv,adjective,,,impossible,en
+1799,onödig,sv,adjective,,,unnecessary,en
+1800,ordentlig,sv,adjective,,,"proper, thorough",en
+1801,originell,sv,adjective,,,original,en
+1802,otrolig,sv,adjective,,,incredible,en
+1803,perfekt,sv,adjective,,,perfect,en
+1804,personlig,sv,adjective,,,personal,en
+1805,positiv,sv,adjective,,,positive,en
+1806,negativ,sv,adjective,,,negative,en
+1807,professionell,sv,adjective,,,professional,en
+1808,pålitlig,sv,adjective,,,reliable,en
+1809,rejäl,sv,adjective,,,"substantial, proper",en
+1810,riktig,sv,adjective,,,"real, proper",en
+1811,rimlig,sv,adjective,,,reasonable,en
+1812,romantisk,sv,adjective,,,romantic,en
+1813,rättvis,sv,adjective,,,"fair, just",en
+1814,orättvis,sv,adjective,,,"unfair, unjust",en
+1815,seriös,sv,adjective,,,serious,en
+1816,självständig,sv,adjective,,,independent,en
+1817,skön,sv,adjective,,,"nice, comfortable",en
+1818,slarvig,sv,adjective,,,"careless, sloppy",en
+1819,slät,sv,adjective,,,smooth,en
+1820,snål,sv,adjective,,,stingy,en
+1821,sorglig,sv,adjective,,,sad,en
+1822,spännande,sv,adjective,,,exciting,en
+1823,stilig,sv,adjective,,,"stylish, handsome",en
+1824,stilla,sv,adjective,,,"still, calm",en
+1825,sträng,sv,adjective,,,"strict, severe",en
+1826,stum,sv,adjective,,,"mute, silent",en
+1827,sund,sv,adjective,,,"healthy, sound",en
+1828,sympatisk,sv,adjective,,,"likeable, nice",en
+1829,synlig,sv,adjective,,,visible,en
+1830,osynlig,sv,adjective,,,invisible,en
+1831,sällsynt,sv,adjective,,,rare,en
+1832,teknisk,sv,adjective,,,technical,en
+1833,tidigare,sv,adjective,,,"earlier, previous",en
+1834,tillgänglig,sv,adjective,,,"available, accessible",en
+1835,total,sv,adjective,,,total,en
+1836,tokig,sv,adjective,,,"crazy, silly",en
+1837,trång,sv,adjective,,,"narrow, cramped",en
+1838,tydlig,sv,adjective,,,"clear, distinct",en
+1839,typisk,sv,adjective,,,typical,en
+1840,tålmodig,sv,adjective,,,patient,en
+1841,underbar,sv,adjective,,,wonderful,en
+1842,uppenbar,sv,adjective,,,obvious,en
+1843,utmärkt,sv,adjective,,,excellent,en
+1844,vild,sv,adjective,,,wild,en
+1845,tam,sv,adjective,,,tame,en
+1846,värdefull,sv,adjective,,,valuable,en
+1847,värdig,sv,adjective,,,"worthy, dignified",en
+1848,värst,sv,adjective,,,worst,en
+1849,ärlig,sv,adjective,,,honest,en
+1850,oärlig,sv,adjective,,,dishonest,en
+1851,ömsesidig,sv,adjective,,,mutual,en
+1852,överraskande,sv,adjective,,,surprising,en
+1853,akademisk,sv,adjective,,,academic,en
+1854,aktuell,sv,adjective,,,"current, topical",en
+1855,ambitiös,sv,adjective,,,ambitious,en
+1856,användbar,sv,adjective,,,"useful, usable",en
+1857,artig,sv,adjective,,,polite,en
+1858,avslappnad,sv,adjective,,,relaxed,en
+1859,bekymrad,sv,adjective,,,"worried, concerned",en
+1860,bestämd,sv,adjective,,,"determined, definite",en
+1861,betydelsefull,sv,adjective,,,significant,en
+1862,blek,sv,adjective,,,pale,en
+1863,dyster,sv,adjective,,,gloomy,en
+1864,dubbel,sv,adjective,,,double,en
+1865,flera,sv,pronoun,,,several,en
+1866,fruktansvärd,sv,adjective,,,"terrible, dreadful",en
+1867,förtvivlad,sv,adjective,,,desperate,en
+1868,gravid,sv,adjective,,,pregnant,en
+1869,grov,sv,adjective,,,"coarse, rough",en
+1870,hal,sv,adjective,,,slippery,en
+1871,inre,sv,adjective,,,inner,en
+1872,yttre,sv,adjective,,,outer,en
+1873,intelligent,sv,adjective,,,intelligent,en
+1874,irriterad,sv,adjective,,,"irritated, annoyed",en
+1875,juridisk,sv,adjective,,,"legal, juridical",en
+1876,kristen,sv,adjective,,,Christian,en
+1877,kulturell,sv,adjective,,,cultural,en
+1878,lockig,sv,adjective,,,curly,en
+1879,medicinsk,sv,adjective,,,medical,en
+1880,mild,sv,adjective,,,mild,en
+1881,militär,sv,adjective,,,military,en
+1882,nyckfull,sv,adjective,,,"capricious, whimsical",en
+1883,oförskämd,sv,adjective,,,rude,en
+1884,oskyldig,sv,adjective,,,innocent,en
+1885,skyldig,sv,adjective,,,"guilty, owing",en
+1886,religiös,sv,adjective,,,religious,en
+1887,saftig,sv,adjective,,,juicy,en
+1888,sexuell,sv,adjective,,,sexual,en
+1889,sjuklig,sv,adjective,,,sickly,en
+1890,skadad,sv,adjective,,,"injured, damaged",en
+1891,smaklig,sv,adjective,,,tasty,en
+1892,smidig,sv,adjective,,,"flexible, agile",en
+1893,spänd,sv,adjective,,,tense,en
+1894,stressad,sv,adjective,,,stressed,en
+1895,svettig,sv,adjective,,,sweaty,en
+1896,trasig,sv,adjective,,,"broken, torn",en
+1897,trög,sv,adjective,,,"sluggish, slow",en
+1898,uppskattad,sv,adjective,,,appreciated,en
+1899,utmattad,sv,adjective,,,exhausted,en
+1900,vuxen,sv,adjective,,,"adult, grown-up",en
+1901,ekologisk,sv,adjective,,,"organic, ecological",en
+1902,digital,sv,adjective,,,digital,en
+1903,elektrisk,sv,adjective,,,electric,en
+1904,grön,sv,adjective,,color,green,en
+1905,genom,sv,preposition,,,through,en
+1906,över,sv,preposition,,,"over, above",en
+1907,utan,sv,preposition,,,without,en
+1908,enligt,sv,preposition,,,according to,en
+1909,bland,sv,preposition,,,among,en
+1910,inom,sv,preposition,,,within,en
+1911,hos,sv,preposition,,,at (someone's place),en
+1912,mellan,sv,preposition,,,between,en
+1913,utanför,sv,preposition,,,outside,en
+1914,innan,sv,conjunction,,,before,en
+1915,inför,sv,preposition,,,"before, facing",en
+1916,kring,sv,preposition,,,around,en
+1917,runt,sv,preposition,,,around,en
+1918,omkring,sv,preposition,,,"around, about",en
+1919,bakom,sv,preposition,,,behind,en
+1920,framför,sv,preposition,,,in front of,en
+1921,bredvid,sv,preposition,,,"beside, next to",en
+1922,ovanför,sv,preposition,,,above,en
+1923,nedanför,sv,preposition,,,below,en
+1924,nära,sv,preposition,,,"near, close to",en
+1925,trots,sv,preposition,,,despite,en
+1926,sedan,sv,preposition,,,since,en
+1927,sen,sv,adverb,,,later,en
+1928,förutom,sv,preposition,,,"except, besides",en
+1929,längs,sv,preposition,,,along,en
+1930,mittemot,sv,preposition,,,opposite,en
+1931,via,sv,preposition,,,via,en
+1932,per,sv,preposition,,,per,en
+1933,å,sv,preposition,,,on (formal),en
+1934,åt,sv,preposition,,,"to, for",en
+1935,ur,sv,preposition,,,out of,en
+1936,uppför,sv,preposition,,,up (along),en
+1937,nerför,sv,preposition,,,down (along),en
+1938,inuti,sv,preposition,,,inside,en
+1939,utmed,sv,preposition,,,along,en
+1940,angående,sv,preposition,,,"regarding, concerning",en
+1941,beträffande,sv,preposition,,,concerning,en
+1942,gentemot,sv,preposition,,,towards,en
+1943,jämte,sv,preposition,,,"beside, along with",en
+1944,undan,sv,preposition,,,out of the way,en
+1945,emellan,sv,preposition,,,between,en
+1946,samt,sv,conjunction,,,"and, as well as",en
+1947,utan,sv,conjunction,,,but (rather),en
+1948,fast,sv,conjunction,,,although,en
+1949,för,sv,conjunction,,,"for, because",en
+1950,så,sv,conjunction,,,so that,en
+1951,både,sv,conjunction,,,both,en
+1952,varken,sv,conjunction,,,neither,en
+1953,antingen,sv,conjunction,,,either,en
+1954,eftersom,sv,conjunction,,,"because, since",en
+1955,därför,sv,conjunction,,,therefore,en
+1956,om,sv,conjunction,,,"if, whether",en
+1957,medan,sv,conjunction,,,while,en
+1958,tills,sv,conjunction,,,until,en
+1959,sedan,sv,conjunction,,,"since, after",en
+1960,fastän,sv,conjunction,,,although,en
+1961,trots,sv,conjunction,,,despite (the fact that),en
+1962,ifall,sv,conjunction,,,"in case, if",en
+1963,såvida,sv,conjunction,,,provided that,en
+1964,än,sv,conjunction,,,than,en
+1965,som,sv,conjunction,,,"as, like",en
+1966,då,sv,conjunction,,,"when, since",en
+1967,liksom,sv,conjunction,,,"like, as well as",en
+1968,huruvida,sv,conjunction,,,whether,en
+1969,såsom,sv,conjunction,,,"such as, as",en
+1970,nämligen,sv,adverb,,,"namely, you see",en
+1971,ja,sv,interjection,,,yes,en
+1972,nej,sv,interjection,,,no,en
+1973,jo,sv,interjection,,,yes (to a negative question),en
+1974,nja,sv,interjection,,,"well, not quite",en
+1975,hej,sv,interjection,,,"hi, hello",en
+1976,hejsan,sv,interjection,,,hi there,en
+1977,hallå,sv,interjection,,,hello,en
+1978,tjena,sv,interjection,,,hi (slang),en
+1979,hejdå,sv,interjection,,,bye,en
+1980,adjö,sv,interjection,,,goodbye,en
+1981,tack,sv,interjection,,,thanks,en
+1982,förlåt,sv,interjection,,,sorry,en
+1983,ursäkta,sv,interjection,,,excuse me,en
+1984,oj,sv,interjection,,,"oops, oh",en
+1985,aj,sv,interjection,,,ouch,en
+1986,usch,sv,interjection,,,ugh,en
+1987,fy,sv,interjection,,,"yuck, shame on you",en
+1988,wow,sv,interjection,,,wow,en
+1989,okej,sv,interjection,,,okay,en
+1990,ok,sv,interjection,,,OK,en
+1991,jaha,sv,interjection,,,"I see, oh really",en
+1992,aha,sv,interjection,,,aha,en
+1993,hm,sv,interjection,,,hmm,en
+1994,grattis,sv,interjection,,,congratulations,en
+1995,välkommen,sv,interjection,,,welcome,en
+1996,skål,sv,interjection,,,cheers,en
+1997,prosit,sv,interjection,,,bless you,en
+1998,hurra,sv,interjection,,,hooray,en
+1999,synd,sv,interjection,,,what a shame,en
+2000,ack,sv,interjection,,,alas,en
+2001,pang,sv,interjection,,,bang,en
+2002,mm,sv,interjection,,,mhm,en
+2003,tyst,sv,interjection,,,quiet!,en
+2004,nehej,sv,interjection,,,oh no,en
+2005,jaså,sv,interjection,,,oh really,en
+2006,javisst,sv,interjection,,,yes of course,en
+2007,absolut,sv,adverb,,,absolutely,en
+2008,självklart,sv,adverb,,,"of course, obviously",en
+2009,visst,sv,adverb,,,"certainly, sure",en
+2010,gärna,sv,adverb,,,"gladly, willingly",en
+2011,helst,sv,adverb,,,preferably,en
+2012,hellre,sv,adverb,,,rather,en
+2013,säkert,sv,adverb,,,"certainly, surely",en
+2014,troligen,sv,adverb,,,probably,en
+2015,förmodligen,sv,adverb,,,presumably,en
+2016,antagligen,sv,adverb,,,"presumably, probably",en
+2017,möjligen,sv,adverb,,,possibly,en
+2018,naturligtvis,sv,adverb,,,"of course, naturally",en
+2019,dessvärre,sv,adverb,,,unfortunately,en
+2020,lyckligtvis,sv,adverb,,,fortunately,en
+2021,faktiskt,sv,adverb,,,"actually, in fact",en
+2022,bokstavligen,sv,adverb,,,literally,en
+2023,främst,sv,adverb,,,"primarily, above all",en
+2024,huvudsakligen,sv,adverb,,,mainly,en
+2025,framför,sv,adverb,,,above all,en
+2026,mestadels,sv,adverb,,,mostly,en
+2027,oftast,sv,adverb,,,most often,en
+2028,vanligtvis,sv,adverb,,,usually,en
+2029,normalt,sv,adverb,,,normally,en
+2030,allmänt,sv,adverb,,,generally,en
+2031,hittills,sv,adverb,,,"so far, until now",en
+2032,numera,sv,adverb,,,nowadays,en
+2033,nyligen,sv,adverb,,,recently,en
+2034,tidigare,sv,adverb,,,"earlier, previously",en
+2035,senare,sv,adverb,,,later,en
+2036,därefter,sv,adverb,,,after that,en
+2037,slutligen,sv,adverb,,,finally,en
+2038,först,sv,adverb,,,first,en
+2039,sist,sv,adverb,,,last,en
+2040,emellertid,sv,adverb,,,however,en
+2041,likaså,sv,adverb,,,likewise,en
+2042,heller,sv,adverb,,,either (in negatives),en
+2043,ej,sv,adverb,,,not,en
+2044,icke,sv,adverb,,,not,en
+2045,knappt,sv,adverb,,,"hardly, barely",en
+2046,jätte,sv,adverb,,,"really, super",en
+2047,riktigt,sv,adverb,,,"really, properly",en
+2048,rätt,sv,adverb,,,"quite, rather",en
+2049,alldeles,sv,adverb,,,"completely, quite",en
+2050,alltför,sv,adverb,,,far too,en
+2051,lagom,sv,adverb,,,just right,en
+2052,tillräckligt,sv,adverb,,,"enough, sufficiently",en
+2053,minst,sv,adverb,,,least,en
+2054,mindre,sv,adverb,,,less,en
+2055,bäst,sv,adverb,,,best,en
+2056,härifrån,sv,adverb,,,from here,en
+2057,därifrån,sv,adverb,,,from there,en
+2058,hit,sv,adverb,,,here (to here),en
+2059,dit,sv,adverb,,,there (to there),en
+2060,överallt,sv,adverb,,,everywhere,en
+2061,ingenstans,sv,adverb,,,nowhere,en
+2062,någonstans,sv,adverb,,,somewhere,en
+2063,annanstans,sv,adverb,,,elsewhere,en
+2064,någonsin,sv,adverb,,,ever,en
+2065,jämt,sv,adverb,,,"always, constantly",en
+2066,ständigt,sv,adverb,,,constantly,en
+2067,dagligen,sv,adverb,,,daily,en
+2068,årligen,sv,adverb,,,annually,en
+2069,emellanåt,sv,adverb,,,now and then,en
+2070,omedelbart,sv,adverb,,,immediately,en
+2071,strax,sv,adverb,,,"shortly, soon",en
+2072,fort,sv,adverb,,,"fast, quickly",en
+2073,snabbt,sv,adverb,,,quickly,en
+2074,långsamt,sv,adverb,,,slowly,en
+2075,sakta,sv,adverb,,,slowly,en
+2076,tyst,sv,adverb,,,quietly,en
+2077,högt,sv,adverb,,,"loudly, high",en
+2078,lågt,sv,adverb,,,low,en
+2079,noggrant,sv,adverb,,,"carefully, thoroughly",en
+2080,försiktigt,sv,adverb,,,carefully,en
+2081,igenom,sv,adverb,,,through,en
+2082,emot,sv,adverb,,,against,en
+2083,framåt,sv,adverb,,,forward,en
+2084,bakåt,sv,adverb,,,backward,en
+2085,uppåt,sv,adverb,,,upward,en
+2086,nedåt,sv,adverb,,,downward,en
+2087,utomlands,sv,adverb,,,abroad,en
+2088,inomhus,sv,adverb,,,indoors,en
+2089,utomhus,sv,adverb,,,outdoors,en
+2090,vardagsmat,sv,noun,en,,everyday food,en
+2091,ålderdom,sv,noun,en,,old age,en
+2092,barndom,sv,noun,en,,childhood,en
+2093,ungdom,sv,noun,en,,youth,en
+2094,generation,sv,noun,en,,generation,en
+2095,kvinnlighet,sv,noun,en,,femininity,en
+2096,manlighet,sv,noun,en,,masculinity,en
+2097,jämställdhet,sv,noun,en,,gender equality,en
+2098,integration,sv,noun,en,,integration,en
+2099,migration,sv,noun,en,,migration,en
+2100,asyl,sv,noun,en,,asylum,en
+2101,gräns,sv,noun,en,,"border, limit",en
+2102,tull,sv,noun,en,,customs,en
+2103,ambassad,sv,noun,en,,embassy,en
+2104,myndighet,sv,noun,en,,"authority, agency",en
+2105,förvaltning,sv,noun,en,,administration,en
+2106,landsting,sv,noun,ett,,county council,en
+2107,nation,sv,noun,en,,nation,en
+2108,union,sv,noun,en,,union,en
+2109,kommunikation,sv,noun,en,,communication,en
+2110,media,sv,noun,en,,media,en
+2111,reklam,sv,noun,en,,advertising,en
+2112,annons,sv,noun,en,,advertisement,en
+2113,varumärke,sv,noun,ett,,"brand, trademark",en
+2114,kampanj,sv,noun,en,,campaign,en
+2115,statistik,sv,noun,en,,statistics,en
+2116,analys,sv,noun,en,,analysis,en
+2117,teori,sv,noun,en,,theory,en
+2118,princip,sv,noun,en,,principle,en
+2119,begrepp,sv,noun,ett,,concept,en
+2120,definition,sv,noun,en,,definition,en
+2121,innehåll,sv,noun,ett,,content,en
+2122,ämne,sv,noun,ett,,"subject, substance",en
+2123,tema,sv,noun,ett,,theme,en
+2124,kapitel,sv,noun,ett,,chapter,en
+2125,avsnitt,sv,noun,ett,,"section, episode",en
+2126,serie,sv,noun,en,,series,en
+2127,säsong,sv,noun,en,,season,en
+2128,upplaga,sv,noun,en,,edition,en
+2129,tidskrift,sv,noun,en,,"magazine, journal",en
+2130,blogg,sv,noun,en,,blog,en
+2131,inlägg,sv,noun,ett,,post (written),en
+2132,kommentar,sv,noun,en,,comment,en
+2133,recension,sv,noun,en,,review,en
+2134,betyg,sv,noun,ett,,"grade, mark",en
+2135,kvalitet,sv,noun,en,,quality,en
+2136,kvantitet,sv,noun,en,,quantity,en
+2137,värde,sv,noun,ett,,value,en
+2138,betydelse,sv,noun,en,,"meaning, significance",en
+2139,fördel,sv,noun,en,,advantage,en
+2140,nackdel,sv,noun,en,,disadvantage,en
+2141,styrka,sv,noun,en,,strength,en
+2142,svaghet,sv,noun,en,,weakness,en
+2143,förmåga,sv,noun,en,,ability,en
+2144,talang,sv,noun,en,,talent,en
+2145,färdighet,sv,noun,en,,skill,en
+2146,kompetens,sv,noun,en,,competence,en
+2147,behov,sv,noun,ett,,need,en
+2148,önskan,sv,noun,en,,wish,en
+2149,vilja,sv,noun,en,,will,en
+2150,lust,sv,noun,en,,"desire, urge",en
+2151,avsikt,sv,noun,en,,intention,en
+2152,alternativ,sv,noun,ett,,alternative,en
+2153,villkor,sv,noun,ett,,"condition, term",en
+2154,förutsättning,sv,noun,en,,precondition,en
+2155,grund,sv,noun,en,,"basis, foundation",en
+2156,bas,sv,noun,en,,base,en
+2157,struktur,sv,noun,en,,structure,en
+2158,ram,sv,noun,en,,frame,en
+2159,helhet,sv,noun,en,,"whole, entirety",en
+2160,detalj,sv,noun,en,,detail,en
+2161,bit,sv,noun,en,,"piece, bit",en
+2162,stycke,sv,noun,ett,,piece,en
+2163,skiva,sv,noun,en,,slice,en
+2164,droppe,sv,noun,en,,drop,en
+2165,klump,sv,noun,en,,lump,en
+2166,hög,sv,noun,en,,"pile, heap",en
+2167,rad,sv,noun,en,,"row, line",en
+2168,kö,sv,noun,en,,"queue, line",en
+2169,oordning,sv,noun,en,,disorder,en
+2170,röra,sv,noun,en,,mess,en
+2171,kaos,sv,noun,ett,,chaos,en
+2172,lugn,sv,noun,ett,,calm,en
+2173,stress,sv,noun,en,,stress,en
+2174,tempo,sv,noun,ett,,"pace, tempo",en
+2175,paus,sv,noun,en,,"break, pause",en
+2176,rast,sv,noun,en,,"break, recess",en
+2177,vila,sv,noun,en,,rest,en
+2178,sömn,sv,noun,en,,sleep,en
+2179,mardröm,sv,noun,en,,nightmare,en
+2180,trötthet,sv,noun,en,,tiredness,en
+2181,humör,sv,noun,ett,,mood,en
+2182,stämning,sv,noun,en,,"mood, atmosphere",en
+2183,atmosfär,sv,noun,en,,atmosphere,en
+2184,omgivning,sv,noun,en,,surroundings,en
+2185,grannskap,sv,noun,ett,,neighbourhood,en
+2186,landsbygd,sv,noun,en,,countryside,en
+2187,stadsdel,sv,noun,en,,district (of a city),en
+2188,huvudstad,sv,noun,en,,capital city,en
+2189,storstad,sv,noun,en,,big city,en
+2190,småstad,sv,noun,en,,small town,en
+2191,gränd,sv,noun,en,,alley,en
+2192,motorväg,sv,noun,en,,"motorway, highway",en
+2193,korsning,sv,noun,en,,intersection,en
+2194,rondell,sv,noun,en,,roundabout,en
+2195,trottoar,sv,noun,en,,"pavement, sidewalk",en
+2196,cykelbana,sv,noun,en,,cycle path,en
+2197,övergångsställe,sv,noun,ett,,pedestrian crossing,en
+2198,trafikljus,sv,noun,ett,,traffic light,en
+2199,skylt,sv,noun,en,,sign,en
+2200,hörna,sv,noun,en,,corner,en
+2201,kiosk,sv,noun,en,,"kiosk, newsstand",en
+2202,bageri,sv,noun,ett,,bakery,en
+2203,konditori,sv,noun,ett,,pastry shop,en
+2204,frisör,sv,noun,en,,hairdresser,en
+2205,tvättstuga,sv,noun,en,,laundry room,en
+2206,garage,sv,noun,ett,,garage,en
+2207,förråd,sv,noun,ett,,storage room,en
+2208,stuga,sv,noun,en,,"cottage, cabin",en
+2209,villa,sv,noun,en,,detached house,en
+2210,radhus,sv,noun,ett,,terraced house,en
+2211,hyresrätt,sv,noun,en,,rental apartment,en
+2212,bostadsrätt,sv,noun,en,,owner-occupied flat,en
+2213,hyresvärd,sv,noun,en,,landlord,en
+2214,hyresgäst,sv,noun,en,,tenant,en
+2215,flytt,sv,noun,en,,move (relocation),en
+2216,möbel,sv,noun,en,,piece of furniture,en
+2217,inredning,sv,noun,en,,interior decoration,en
+2218,ägare,sv,noun,en,,owner,en
+2219,egendom,sv,noun,en,,property,en
+2220,bygge,sv,noun,ett,,"construction, building site",en
+2221,renovering,sv,noun,en,,renovation,en
+2222,reparation,sv,noun,en,,repair,en
+2223,underhåll,sv,noun,ett,,maintenance,en
+2224,städning,sv,noun,en,,cleaning,en
+2225,disk,sv,noun,en,,"dishes, counter",en
+2226,tvätt,sv,noun,en,,laundry,en
+2227,sopor,sv,noun,,,"rubbish, garbage",en
+2228,avfall,sv,noun,ett,,waste,en
+2229,återvinning,sv,noun,en,,recycling,en
+2230,förorening,sv,noun,en,,pollution,en
+2231,utsläpp,sv,noun,ett,,emission,en
+2232,uppvärmning,sv,noun,en,,"warming, heating",en
+2233,naturresurs,sv,noun,en,,natural resource,en
+2234,skogsbrand,sv,noun,en,,forest fire,en
+2235,översvämning,sv,noun,en,,flood,en
+2236,torka,sv,noun,en,,drought,en
+2237,jordbävning,sv,noun,en,,earthquake,en
+2238,katastrof,sv,noun,en,,disaster,en
+2239,nödläge,sv,noun,ett,,emergency,en
+2240,larm,sv,noun,ett,,alarm,en
+2241,brandkår,sv,noun,en,,fire brigade,en
+2242,brandman,sv,noun,en,,firefighter,en
+2243,räddning,sv,noun,en,,rescue,en
+2244,offer,sv,noun,ett,,"victim, sacrifice",en
+2245,vittne,sv,noun,ett,,witness,en
+2246,tjuv,sv,noun,en,,thief,en
+2247,mördare,sv,noun,en,,murderer,en
+2248,mord,sv,noun,ett,,murder,en
+2249,stöld,sv,noun,en,,theft,en
+2250,inbrott,sv,noun,ett,,burglary,en
+2251,våld,sv,noun,ett,,violence,en
+2252,hot,sv,noun,ett,,threat,en
+2253,straff,sv,noun,ett,,punishment,en
+2254,böter,sv,noun,,,fine (penalty),en
+2255,rättegång,sv,noun,en,,trial,en
+2256,advokat,sv,noun,en,,lawyer,en
+2257,domare,sv,noun,en,,"judge, referee",en
+2258,åklagare,sv,noun,en,,prosecutor,en
+2259,dom,sv,noun,en,,"verdict, sentence",en
+2260,bevis,sv,noun,ett,,"evidence, proof",en
+2261,lagstiftning,sv,noun,en,,legislation,en
+2262,ingenjör,sv,noun,en,,engineer,en
+2263,programmerare,sv,noun,en,,programmer,en
+2264,utvecklare,sv,noun,en,,developer,en
+2265,designer,sv,noun,en,,designer,en
+2266,arkitekt,sv,noun,en,,architect,en
+2267,ekonom,sv,noun,en,,economist,en
+2268,revisor,sv,noun,en,,"auditor, accountant",en
+2269,journalist,sv,noun,en,,journalist,en
+2270,författare,sv,noun,en,,"author, writer",en
+2271,konstnär,sv,noun,en,,artist,en
+2272,musiker,sv,noun,en,,musician,en
+2273,sångare,sv,noun,en,,singer,en
+2274,skådespelare,sv,noun,en,,actor,en
+2275,regissör,sv,noun,en,,director (film),en
+2276,fotograf,sv,noun,en,,photographer,en
+2277,forskare,sv,noun,en,,researcher,en
+2278,professor,sv,noun,en,,professor,en
+2279,rektor,sv,noun,en,,"headmaster, principal",en
+2280,förskollärare,sv,noun,en,,preschool teacher,en
+2281,undersköterska,sv,noun,en,,assistant nurse,en
+2282,psykolog,sv,noun,en,,psychologist,en
+2283,veterinär,sv,noun,en,,veterinarian,en
+2284,apotekare,sv,noun,en,,pharmacist,en
+2285,farmaceut,sv,noun,en,,pharmacist,en
+2286,elektriker,sv,noun,en,,electrician,en
+2287,snickare,sv,noun,en,,carpenter,en
+2288,rörmokare,sv,noun,en,,plumber,en
+2289,målare,sv,noun,en,,painter,en
+2290,mekaniker,sv,noun,en,,mechanic,en
+2291,städare,sv,noun,en,,cleaner,en
+2292,lokalvårdare,sv,noun,en,,cleaner (professional),en
+2293,vaktmästare,sv,noun,en,,"caretaker, janitor",en
+2294,bagare,sv,noun,en,,baker,en
+2295,slaktare,sv,noun,en,,butcher,en
+2296,fiskare,sv,noun,en,,fisherman,en
+2297,säljare,sv,noun,en,,salesperson,en
+2298,kassör,sv,noun,en,,"cashier, treasurer",en
+2299,expedit,sv,noun,en,,shop assistant,en
+2300,försäljare,sv,noun,en,,salesperson,en
+2301,mäklare,sv,noun,en,,"broker, agent",en
+2302,tolk,sv,noun,en,,interpreter,en
+2303,översättare,sv,noun,en,,translator,en
+2304,pilot,sv,noun,en,,pilot,en
+2305,lokförare,sv,noun,en,,train driver,en
+2306,busschaufför,sv,noun,en,,bus driver,en
+2307,brevbärare,sv,noun,en,,"postman, mail carrier",en
+2308,väktare,sv,noun,en,,security guard,en
+2309,vakt,sv,noun,en,,guard,en
+2310,sekreterare,sv,noun,en,,secretary,en
+2311,assistent,sv,noun,en,,assistant,en
+2312,receptionist,sv,noun,en,,receptionist,en
+2313,konsult,sv,noun,en,,consultant,en
+2314,entreprenör,sv,noun,en,,entrepreneur,en
+2315,företagare,sv,noun,en,,business owner,en
+2316,direktör,sv,noun,en,,director,en
+2317,vd,sv,noun,en,,CEO,en
+2318,styrelse,sv,noun,en,,board (of directors),en
+2319,ordförande,sv,noun,en,,chairperson,en
+2320,medlem,sv,noun,en,,member,en
+2321,deltagare,sv,noun,en,,participant,en
+2322,publik,sv,noun,en,,"audience, public",en
+2323,åskådare,sv,noun,en,,spectator,en
+2324,lyssnare,sv,noun,en,,listener,en
+2325,läsare,sv,noun,en,,reader,en
+2326,tittare,sv,noun,en,,viewer,en
+2327,användare,sv,noun,en,,user,en
+2328,konsument,sv,noun,en,,consumer,en
+2329,medarbetare,sv,noun,en,,co-worker,en
+2330,praktikant,sv,noun,en,,"intern, trainee",en
+2331,volontär,sv,noun,en,,volunteer,en
+2332,expert,sv,noun,en,,expert,en
+2333,specialist,sv,noun,en,,specialist,en
+2334,nybörjare,sv,noun,en,,beginner,en
+2335,främling,sv,noun,en,,stranger,en
+2336,fiende,sv,noun,en,,enemy,en
+2337,hjälte,sv,noun,en,,hero,en
+2338,idol,sv,noun,en,,idol,en
+2339,kändis,sv,noun,en,,celebrity,en
+2340,älskling,sv,noun,en,,"darling, sweetheart",en
+2341,gubbe,sv,noun,en,,old man,en
+2342,gumma,sv,noun,en,,old woman,en
+2343,tant,sv,noun,en,,"auntie, lady",en
+2344,mänsklighet,sv,noun,en,,"humanity, mankind",en
+2345,individ,sv,noun,en,,individual,en
+2346,karaktär,sv,noun,en,,character,en
+2347,personlighet,sv,noun,en,,personality,en
+2348,egenskap,sv,noun,en,,"quality, characteristic",en
+2349,vana,sv,noun,en,,habit,en
+2350,beteende,sv,noun,ett,,behaviour,en
+2351,attityd,sv,noun,en,,attitude,en
+2352,humor,sv,noun,en,,humour,en
+2353,tålamod,sv,noun,ett,,patience,en
+2354,mod,sv,noun,ett,,courage,en
+2355,respekt,sv,noun,en,,respect,en
+2356,förtroende,sv,noun,ett,,"trust, confidence",en
+2357,tillit,sv,noun,en,,trust,en
+2358,tvivel,sv,noun,ett,,doubt,en
+2359,oro,sv,noun,en,,"worry, anxiety",en
+2360,ångest,sv,noun,en,,anxiety,en
+2361,depression,sv,noun,en,,depression,en
+2362,ensamhet,sv,noun,en,,loneliness,en
+2363,tristess,sv,noun,en,,boredom,en
+2364,avund,sv,noun,en,,envy,en
+2365,svartsjuka,sv,noun,en,,jealousy,en
+2366,nyfikenhet,sv,noun,en,,curiosity,en
+2367,förvåning,sv,noun,en,,"surprise, astonishment",en
+2368,besvikelse,sv,noun,en,,disappointment,en
+2369,tacksamhet,sv,noun,en,,gratitude,en
+2370,medkänsla,sv,noun,en,,compassion,en
+2371,omtanke,sv,noun,en,,"consideration, care",en
+2372,vänskap,sv,noun,en,,friendship,en
+2373,äktenskap,sv,noun,ett,,marriage,en
+2374,skilsmässa,sv,noun,en,,divorce,en
+2375,förlovning,sv,noun,en,,engagement,en
+2376,dejt,sv,noun,en,,date (romantic),en
+2377,kyss,sv,noun,en,,kiss,en
+2378,kram,sv,noun,en,,hug,en
+2379,leende,sv,noun,ett,,smile,en
+2380,skratt,sv,noun,ett,,laughter,en
+2381,tår,sv,noun,en,,tear,en
+2382,gråt,sv,noun,en,,crying,en
+2383,skrik,sv,noun,ett,,"scream, shout",en
+2384,suck,sv,noun,en,,sigh,en
+2385,blick,sv,noun,en,,"glance, look",en
+2386,gest,sv,noun,en,,gesture,en
+2387,tal,sv,noun,ett,number,"number, speech",en
+2388,samtal,sv,noun,ett,,"conversation, call",en
+2389,konversation,sv,noun,en,,conversation,en
+2390,dialog,sv,noun,en,,dialogue,en
+2391,uttal,sv,noun,ett,,pronunciation,en
+2392,accent,sv,noun,en,,accent,en
+2393,dialekt,sv,noun,en,,dialect,en
+2394,grammatik,sv,noun,en,,grammar,en
+2395,ordförråd,sv,noun,ett,,vocabulary,en
+2396,ordbok,sv,noun,en,,dictionary,en
+2397,lexikon,sv,noun,ett,,"dictionary, encyclopedia",en
+2398,översättning,sv,noun,en,,translation,en
+2399,uttryck,sv,noun,ett,,expression,en
+2400,substantiv,sv,noun,ett,,noun,en
+2401,verb,sv,noun,ett,,verb,en
+2402,adjektiv,sv,noun,ett,,adjective,en
+2403,adverb,sv,noun,ett,,adverb,en
+2404,pronomen,sv,noun,ett,,pronoun,en
+2405,preposition,sv,noun,en,,preposition,en
+2406,konjunktion,sv,noun,en,,conjunction,en
+2407,stavelse,sv,noun,en,,syllable,en
+2408,matematik,sv,noun,en,,mathematics,en
+2409,fysik,sv,noun,en,,physics,en
+2410,kemi,sv,noun,en,,chemistry,en
+2411,biologi,sv,noun,en,,biology,en
+2412,geografi,sv,noun,en,,geography,en
+2413,samhällskunskap,sv,noun,en,,social studies,en
+2414,idrott,sv,noun,en,,"sport, physical education",en
+2415,slöjd,sv,noun,en,,handicraft (school subject),en
+2416,filosofi,sv,noun,en,,philosophy,en
+2417,psykologi,sv,noun,en,,psychology,en
+2418,juridik,sv,noun,en,,law (discipline),en
+2419,datavetenskap,sv,noun,en,,computer science,en
+2420,data,sv,noun,en,,data,en
+2421,algoritm,sv,noun,en,,algorithm,en
+2422,kod,sv,noun,en,,code,en
+2423,fil,sv,noun,en,,file,en
+2424,mapp,sv,noun,en,,folder,en
+2425,lösenord,sv,noun,ett,,password,en
+2426,inloggning,sv,noun,en,,login,en
+2427,nätverk,sv,noun,ett,,network,en
+2428,server,sv,noun,en,,server,en
+2429,databas,sv,noun,en,,database,en
+2430,uppdatering,sv,noun,en,,update,en
+2431,version,sv,noun,en,,version,en
+2432,funktion,sv,noun,en,,function,en
+2433,länk,sv,noun,en,,link,en
+2434,sökning,sv,noun,en,,search,en
+2435,sökmotor,sv,noun,en,,search engine,en
+2436,skärmdump,sv,noun,en,,screenshot,en
+2437,nedladdning,sv,noun,en,,download,en
+2438,uppladdning,sv,noun,en,,upload,en
+2439,virus,sv,noun,ett,,virus,en
+2440,robot,sv,noun,en,,robot,en
+2441,teknologi,sv,noun,en,,technology,en
+2442,innovation,sv,noun,en,,innovation,en
+2443,uppfinning,sv,noun,en,,invention,en
+2444,upptäckt,sv,noun,en,,discovery,en
+2445,experiment,sv,noun,ett,,experiment,en
+2446,labb,sv,noun,ett,,lab,en
+2447,laboratorium,sv,noun,ett,,laboratory,en
+2448,rymd,sv,noun,en,,space (outer space),en
+2449,planet,sv,noun,en,,planet,en
+2450,universum,sv,noun,ett,,universe,en
+2451,atom,sv,noun,en,,atom,en
+2452,molekyl,sv,noun,en,,molecule,en
+2453,cell,sv,noun,en,,cell,en
+2454,gen,sv,noun,en,,gene,en
+2455,evolution,sv,noun,en,,evolution,en
+2456,art,sv,noun,en,,species,en
+2457,ras,sv,noun,en,,"breed, race",en
+2458,skapelse,sv,noun,en,,creation,en
+2459,svänga,sv,verb,,,"to turn, to swing",en
+2460,sväva,sv,verb,,,"to float, to hover",en
+2461,anlända,sv,verb,,,to arrive,en
+2462,avgå,sv,verb,,,"to depart, to resign",en
+2463,ankomma,sv,verb,,,to arrive,en
+2464,avresa,sv,verb,,,to depart,en
+2465,checka,sv,verb,,,to check (in/out),en
+2466,parkera,sv,verb,,,to park,en
+2467,tanka,sv,verb,,,to refuel,en
+2468,krocka,sv,verb,,,to crash,en
+2469,bromsa,sv,verb,,,to brake,en
+2470,accelerera,sv,verb,,,to accelerate,en
+2471,korsa,sv,verb,,,to cross,en
+2472,passera,sv,verb,,,to pass,en
+2473,utforska,sv,verb,,,to explore,en
+2474,campa,sv,verb,,,to camp,en
+2475,paddla,sv,verb,,,to paddle,en
+2476,plocka,sv,verb,,,to pick,en
+2477,odla,sv,verb,,,"to grow, to cultivate",en
+2478,plantera,sv,verb,,,to plant,en
+2479,skörda,sv,verb,,,to harvest,en
+2480,så,sv,verb,,,to sow,en
+2481,gödsla,sv,verb,,,to fertilize,en
+2482,kratta,sv,verb,,,to rake,en
+2483,skotta,sv,verb,,,to shovel,en
+2484,sopa,sv,verb,,,to sweep,en
+2485,dammsuga,sv,verb,,,to vacuum,en
+2486,diska,sv,verb,,,to do the dishes,en
+2487,bädda,sv,verb,,,to make the bed,en
+2488,duka,sv,verb,,,to set the table,en
+2489,servera,sv,verb,,,to serve,en
+2490,grilla,sv,verb,,,"to grill, to barbecue",en
+2491,baka,sv,verb,,,to bake,en
+2492,hacka,sv,verb,,,"to chop, to hack",en
+2493,skala,sv,verb,,,to peel,en
+2494,skiva,sv,verb,,,to slice,en
+2495,vispa,sv,verb,,,to whisk,en
+2496,krydda,sv,verb,,,"to season, to spice",en
+2497,salta,sv,verb,,,to salt,en
+2498,frukostera,sv,verb,,,to have breakfast,en
+2499,tugga,sv,verb,,,to chew,en
+2500,bita,sv,verb,,,to bite,en
+2501,smutta,sv,verb,,,to sip,en
+2502,skåla,sv,verb,,,"to toast, to raise a glass",en
+2503,beräkna,sv,verb,,,to calculate,en
+2504,multiplicera,sv,verb,,,to multiply,en
+2505,dividera,sv,verb,,,to divide,en
+2506,addera,sv,verb,,,to add,en
+2507,subtrahera,sv,verb,,,to subtract,en
+2508,summera,sv,verb,,,to sum up,en
+2509,avrunda,sv,verb,,,to round off,en
+2510,lista,sv,verb,,,to list,en
+2511,sortera,sv,verb,,,to sort,en
+2512,arrangera,sv,verb,,,to arrange,en
+2513,testa,sv,verb,,,to test,en
+2514,analysera,sv,verb,,,to analyse,en
+2515,utvärdera,sv,verb,,,to evaluate,en
+2516,granska,sv,verb,,,"to review, to scrutinize",en
+2517,recensera,sv,verb,,,to review,en
+2518,kommentera,sv,verb,,,to comment,en
+2519,kritisera,sv,verb,,,to criticize,en
+2520,berömma,sv,verb,,,to praise,en
+2521,uppmuntra,sv,verb,,,to encourage,en
+2522,motivera,sv,verb,,,"to motivate, to justify",en
+2523,inspirera,sv,verb,,,to inspire,en
+2524,övertala,sv,verb,,,to persuade,en
+2525,manipulera,sv,verb,,,to manipulate,en
+2526,lura,sv,verb,,,"to trick, to fool",en
+2527,fuska,sv,verb,,,to cheat,en
+2528,råna,sv,verb,,,to rob,en
+2529,mörda,sv,verb,,,to murder,en
+2530,anklaga,sv,verb,,,to accuse,en
+2531,erkänna,sv,verb,,,"to admit, to acknowledge",en
+2532,förneka,sv,verb,,,to deny,en
+2533,straffa,sv,verb,,,to punish,en
+2534,fängsla,sv,verb,,,"to imprison, to captivate",en
+2535,släppa,sv,verb,,,"to let go, to release",en
+2536,befria,sv,verb,,,"to free, to liberate",en
+2537,fly,sv,verb,,,to flee,en
+2538,avslöja,sv,verb,,,to reveal,en
+2539,täcka,sv,verb,,,to cover,en
+2540,attackera,sv,verb,,,to attack,en
+2541,anfalla,sv,verb,,,"to attack, to assault",en
+2542,kriga,sv,verb,,,to wage war,en
+2543,segra,sv,verb,,,to be victorious,en
+2544,besegra,sv,verb,,,to defeat,en
+2545,överge,sv,verb,,,to abandon,en
+2546,kapitulera,sv,verb,,,"to capitulate, to surrender",en
+2547,förhandla,sv,verb,,,to negotiate,en
+2548,kompromissa,sv,verb,,,to compromise,en
+2549,samarbeta,sv,verb,,,to cooperate,en
+2550,fördela,sv,verb,,,to distribute,en
+2551,donera,sv,verb,,,to donate,en
+2552,skänka,sv,verb,,,"to donate, to give away",en
+2553,ärva,sv,verb,,,to inherit,en
+2554,investera,sv,verb,,,to invest,en
+2555,förbruka,sv,verb,,,"to consume, to use up",en
+2556,konsumera,sv,verb,,,to consume,en
+2557,exportera,sv,verb,,,to export,en
+2558,importera,sv,verb,,,to import,en
+2559,transportera,sv,verb,,,to transport,en
+2560,frakta,sv,verb,,,"to ship, to freight",en
+2561,posta,sv,verb,,,"to post, to mail",en
+2562,motta,sv,verb,,,to receive,en
+2563,underteckna,sv,verb,,,to sign,en
+2564,signera,sv,verb,,,to sign,en
+2565,avboka,sv,verb,,,to cancel (a booking),en
+2566,reservera,sv,verb,,,to reserve,en
+2567,avbeställa,sv,verb,,,to cancel (an order),en
+2568,returnera,sv,verb,,,to return,en
+2569,ersätta,sv,verb,,,"to replace, to compensate",en
+2570,reklamera,sv,verb,,,to make a complaint (about goods),en
+2571,protestera,sv,verb,,,to protest,en
+2572,demonstrera,sv,verb,,,to demonstrate,en
+2573,strejka,sv,verb,,,to strike (go on strike),en
+2574,utse,sv,verb,,,"to appoint, to select",en
+2575,nominera,sv,verb,,,to nominate,en
+2576,regera,sv,verb,,,"to govern, to reign",en
+2577,styra,sv,verb,,,"to steer, to control",en
+2578,lyda,sv,verb,,,to obey,en
+2579,efterlikna,sv,verb,,,"to emulate, to imitate",en
+2580,imitera,sv,verb,,,to imitate,en
+2581,härma,sv,verb,,,to mimic,en
+2582,memorera,sv,verb,,,to memorize,en
+2583,repetera,sv,verb,,,"to repeat, to rehearse",en
+2584,behållare,sv,noun,en,,container,en
+2585,vas,sv,noun,en,,vase,en
+2586,ljusstake,sv,noun,en,,candlestick,en
+2587,tavla,sv,noun,en,,"picture, painting",en
+2588,poster,sv,noun,en,,poster,en
+2589,klistermärke,sv,noun,ett,,sticker,en
+2590,pussel,sv,noun,ett,,puzzle,en
+2591,bollplan,sv,noun,en,,ball field,en
+2592,lekplats,sv,noun,en,,playground,en
+2593,gunga,sv,noun,en,,swing,en
+2594,rutschkana,sv,noun,en,,slide (playground),en
+2595,sandlåda,sv,noun,en,,sandbox,en
+2596,barnvagn,sv,noun,en,,"pram, stroller",en
+2597,blöja,sv,noun,en,,"nappy, diaper",en
+2598,napp,sv,noun,en,,"pacifier, dummy",en
+2599,nappflaska,sv,noun,en,,baby bottle,en
+2600,tröst,sv,noun,en,,"comfort, consolation",en
+2601,omsorg,sv,noun,en,,care,en
+2602,uppfostran,sv,noun,en,,upbringing,en
+2603,näring,sv,noun,en,,nutrition,en
+2604,vitamin,sv,noun,ett,,vitamin,en
+2605,protein,sv,noun,ett,,protein,en
+2606,fett,sv,noun,ett,,fat,en
+2607,kalori,sv,noun,en,,calorie,en
+2608,diet,sv,noun,en,,diet,en
+2609,motion,sv,noun,en,,exercise,en
+2610,promenad,sv,noun,en,,walk,en
+2611,löpning,sv,noun,en,,running,en
+2612,yoga,sv,noun,en,,yoga,en
+2613,dans,sv,noun,en,,dance,en
+2614,balett,sv,noun,en,,ballet,en
+2615,opera,sv,noun,en,,opera,en
+2616,utställning,sv,noun,en,,exhibition,en
+2617,galleri,sv,noun,ett,,gallery,en
+2618,målning,sv,noun,en,,painting,en
+2619,skulptur,sv,noun,en,,sculpture,en
+2620,staty,sv,noun,en,,statue,en
+2621,monument,sv,noun,ett,,monument,en
+2622,ruin,sv,noun,en,,ruin,en
+2623,tempel,sv,noun,ett,,temple,en
+2624,moské,sv,noun,en,,mosque,en
+2625,synagoga,sv,noun,en,,synagogue,en
+2626,kapell,sv,noun,ett,,chapel,en
+2627,kloster,sv,noun,ett,,monastery,en
+2628,borg,sv,noun,en,,"fortress, castle",en
+2629,torn,sv,noun,ett,,tower,en
+2630,mur,sv,noun,en,,wall (outer),en
+2631,port,sv,noun,en,,gate,en
+2632,staket,sv,noun,ett,,fence,en
+2633,häck,sv,noun,en,,hedge,en
+2634,brunn,sv,noun,en,,well,en
+2635,damm,sv,noun,en,,"pond, dam",en
+2636,pool,sv,noun,en,,pool,en
+2637,fontän,sv,noun,en,,fountain,en
+2638,bänk,sv,noun,en,,bench,en
+2639,gatlykta,sv,noun,en,,street lamp,en
+2640,brevlåda,sv,noun,en,,"letterbox, mailbox",en
+2641,soptunna,sv,noun,en,,rubbish bin,en
+2642,container,sv,noun,en,,container,en
+2643,lastkaj,sv,noun,en,,loading dock,en
+2644,lager,sv,noun,ett,,"warehouse, layer",en
+2645,varuhus,sv,noun,ett,,department store,en
+2646,köpcentrum,sv,noun,ett,,shopping centre,en
+2647,galleria,sv,noun,en,,shopping mall,en
+2648,kassa,sv,noun,en,,"checkout, till",en
+2649,vagn,sv,noun,en,,"cart, carriage",en
+2650,kundvagn,sv,noun,en,,shopping trolley,en
+2651,rea,sv,noun,en,,sale (clearance),en
+2652,rabatt,sv,noun,en,,discount,en
+2653,erbjudande,sv,noun,ett,,offer,en
+2654,reklamblad,sv,noun,ett,,advertising leaflet,en
+2655,provhytt,sv,noun,en,,fitting room,en
+2656,mode,sv,noun,ett,,fashion,en
+2657,stil,sv,noun,en,,style,en
+2658,trend,sv,noun,en,,trend,en
+2659,smycke,sv,noun,ett,,piece of jewellery,en
+2660,örhänge,sv,noun,ett,,earring,en
+2661,armband,sv,noun,ett,,bracelet,en
+2662,parfym,sv,noun,en,,perfume,en
+2663,smink,sv,noun,ett,,make-up,en
+2664,läppstift,sv,noun,ett,,lipstick,en
+2665,kam,sv,noun,en,,comb,en
+2666,borste,sv,noun,en,,brush,en
+2667,rakhyvel,sv,noun,en,,razor,en
+2668,deodorant,sv,noun,en,,deodorant,en
+2669,plåster,sv,noun,ett,,"plaster, band-aid",en
+2670,bandage,sv,noun,ett,,bandage,en
+2671,termometer,sv,noun,en,,thermometer,en
+2672,spruta,sv,noun,en,,"syringe, injection",en
+2673,vaccin,sv,noun,ett,,vaccine,en
+2674,operation,sv,noun,en,,"operation, surgery",en
+2675,diagnos,sv,noun,en,,diagnosis,en
+2676,symptom,sv,noun,ett,,symptom,en
+2677,allergi,sv,noun,en,,allergy,en
+2678,infektion,sv,noun,en,,infection,en
+2679,inflammation,sv,noun,en,,inflammation,en
+2680,cancer,sv,noun,en,,cancer,en
+2681,diabetes,sv,noun,en,,diabetes,en
+2682,stroke,sv,noun,en,,stroke,en
+2683,hjärtattack,sv,noun,en,,heart attack,en
+2684,graviditet,sv,noun,en,,pregnancy,en
+2685,förlossning,sv,noun,en,,"childbirth, delivery",en
+2686,födelse,sv,noun,en,,birth,en
+2687,död,sv,noun,en,,death,en
+2688,grav,sv,noun,en,,grave,en
+2689,kyrkogård,sv,noun,en,,cemetery,en
+2690,arv,sv,noun,ett,,"inheritance, heritage",en
+2691,testamente,sv,noun,ett,,"will, testament",en
+2692,minnesstund,sv,noun,en,,memorial gathering,en
+2693,tradition,sv,noun,en,,tradition,en
+2694,sed,sv,noun,en,,custom,en
+2695,högtid,sv,noun,en,,"festival, holiday",en
+2696,helgdag,sv,noun,en,date,public holiday,en
+2697,firande,sv,noun,ett,,celebration,en
+2698,ceremoni,sv,noun,en,,ceremony,en
+2699,gudstjänst,sv,noun,en,,church service,en
+2700,bön,sv,noun,en,,prayer,en
+2701,bibel,sv,noun,en,,bible,en
+2702,koran,sv,noun,en,,Quran,en
+2703,ängel,sv,noun,en,,angel,en
+2704,djävul,sv,noun,en,,devil,en
+2705,spöke,sv,noun,ett,,ghost,en
+2706,troll,sv,noun,ett,,troll,en
+2707,häxa,sv,noun,en,,witch,en
+2708,drake,sv,noun,en,,"dragon, kite",en
+2709,monster,sv,noun,ett,,monster,en
+2710,hjältinna,sv,noun,en,,heroine,en
+2711,äventyr,sv,noun,ett,,adventure,en
+2712,upptäcktsresa,sv,noun,en,,voyage of discovery,en
+2713,expedition,sv,noun,en,,expedition,en
+2714,uppdrag,sv,noun,ett,,"assignment, mission",en
+2715,utmaning,sv,noun,en,,challenge,en
+2716,svårighet,sv,noun,en,,difficulty,en
+2717,hinder,sv,noun,ett,,obstacle,en
+2718,framgång,sv,noun,en,,success,en
+2719,misslyckande,sv,noun,ett,,failure,en
+2720,prestation,sv,noun,en,,"achievement, performance",en
+2721,belöning,sv,noun,en,,reward,en
+2722,medalj,sv,noun,en,,medal,en
+2723,pokal,sv,noun,en,,"trophy, cup",en
+2724,mästerskap,sv,noun,ett,,championship,en
+2725,turnering,sv,noun,en,,tournament,en
+2726,klubb,sv,noun,en,,club,en
+2727,supporter,sv,noun,en,,"supporter, fan",en
+2728,offside,sv,noun,en,,offside,en
+2729,halvlek,sv,noun,en,,half (of a match),en
+2730,vinnare,sv,noun,en,,winner,en
+2731,förlorare,sv,noun,en,,loser,en
+2732,rekord,sv,noun,ett,,record,en
+2733,kondition,sv,noun,en,,"fitness, stamina",en
+2734,overall,sv,noun,en,,"overalls, jumpsuit",en
+2735,pyjamas,sv,noun,en,,pyjamas,en
+2736,underkläder,sv,noun,,,underwear,en
+2737,trosa,sv,noun,en,,"knickers, panties",en
+2738,kalsong,sv,noun,en,,underpants,en
+2739,bh,sv,noun,en,,bra,en
+2740,baddräkt,sv,noun,en,,swimsuit,en
+2741,badbyxor,sv,noun,,,swimming trunks,en
+2742,sandal,sv,noun,en,,sandal,en
+2743,gymnastiksko,sv,noun,en,,"trainer, sneaker",en
+2744,toffel,sv,noun,en,,slipper,en
+2745,regnjacka,sv,noun,en,,rain jacket,en
+2746,vinterjacka,sv,noun,en,,winter jacket,en
+2747,hästsvans,sv,noun,en,,ponytail,en
+2748,fläta,sv,noun,en,,"braid, plait",en
+2749,skägg,sv,noun,ett,,beard,en
+2750,mustasch,sv,noun,en,,moustache,en
+2751,rynka,sv,noun,en,,wrinkle,en
+2752,fräkne,sv,noun,en,,freckle,en
+2753,finne,sv,noun,en,,pimple,en
+2754,ärr,sv,noun,ett,,scar,en
+2755,tatuering,sv,noun,en,,tattoo,en
+2756,lins,sv,noun,en,,lens,en
+2757,hörapparat,sv,noun,en,,hearing aid,en
+2758,rullstol,sv,noun,en,,wheelchair,en
+2759,krycka,sv,noun,en,,crutch,en
+2760,käpp,sv,noun,en,,"cane, walking stick",en
+2761,enkelhet,sv,noun,en,,simplicity,en
+2762,ärlighet,sv,noun,en,,honesty,en
+2763,lojalitet,sv,noun,en,,loyalty,en
+2764,ödmjukhet,sv,noun,en,,humility,en
+2765,generositet,sv,noun,en,,generosity,en
+2766,rättvisa,sv,noun,en,,"justice, fairness",en
+2767,orättvisa,sv,noun,en,,injustice,en
+2768,jämlikhet,sv,noun,en,,equality,en
+2769,mångfald,sv,noun,en,,diversity,en
+2770,tolerans,sv,noun,en,,tolerance,en
+2771,fördom,sv,noun,en,,prejudice,en
+2772,rasism,sv,noun,en,,racism,en
+2773,diskriminering,sv,noun,en,,discrimination,en
+2774,mobbning,sv,noun,en,,bullying,en
+2775,trakasseri,sv,noun,ett,,harassment,en
+2776,fattigdom,sv,noun,en,,poverty,en
+2777,rikedom,sv,noun,en,,wealth,en
+2778,välfärd,sv,noun,en,,welfare,en
+2779,hunger,sv,noun,en,,hunger,en
+2780,törst,sv,noun,en,,thirst,en
+2781,kyla,sv,noun,en,,cold (low temperature),en
+2782,hetta,sv,noun,en,,heat,en
+2783,dagsljus,sv,noun,ett,,daylight,en
+2784,soluppgång,sv,noun,en,,sunrise,en
+2785,solnedgång,sv,noun,en,,sunset,en
+2786,gryning,sv,noun,en,,dawn,en
+2787,skymning,sv,noun,en,,"dusk, twilight",en
+2788,midnatt,sv,noun,en,,midnight,en
+2789,halv,sv,adjective,,number,half,en
+2790,ensidig,sv,adjective,,,one-sided,en
+2791,tvåspråkig,sv,adjective,,,bilingual,en
+2792,flerspråkig,sv,adjective,,,multilingual,en
+2793,barnslig,sv,adjective,,,childish,en
+2794,omogen,sv,adjective,,,immature,en
+2795,erfaren,sv,adjective,,,experienced,en
+2796,oerfaren,sv,adjective,,,inexperienced,en
+2797,anonym,sv,adjective,,,anonymous,en
+2798,begagnad,sv,adjective,,,"second-hand, used",en
+2799,använd,sv,adjective,,,used,en
+2800,oanvänd,sv,adjective,,,unused,en
+2801,lagad,sv,adjective,,,"repaired, cooked",en
+2802,inställd,sv,adjective,,,cancelled,en
+2803,försenad,sv,adjective,,,delayed,en
+2804,punktlig,sv,adjective,,,punctual,en
+2805,fullbokad,sv,adjective,,,fully booked,en
+2806,semla,sv,noun,en,,semla (Lenten cream bun),en
+2807,kanelbulle,sv,noun,en,,cinnamon bun,en
+2808,allemansrätt,sv,noun,en,,right of public access,en
+2809,noll,sv,numeral,,number,zero,en
+2810,två,sv,numeral,,number,two,en
+2811,tre,sv,numeral,,number,three,en
+2812,fyra,sv,numeral,,number,four,en
+2813,fem,sv,numeral,,number,five,en
+2814,sex,sv,numeral,,number,six,en
+2815,sju,sv,numeral,,number,seven,en
+2816,åtta,sv,numeral,,number,eight,en
+2817,nio,sv,numeral,,number,nine,en
+2818,tio,sv,numeral,,number,ten,en
+2819,elva,sv,numeral,,number,eleven,en
+2820,tolv,sv,numeral,,number,twelve,en
+2821,tretton,sv,numeral,,number,thirteen,en
+2822,fjorton,sv,numeral,,number,fourteen,en
+2823,femton,sv,numeral,,number,fifteen,en
+2824,sexton,sv,numeral,,number,sixteen,en
+2825,sjutton,sv,numeral,,number,seventeen,en
+2826,arton,sv,numeral,,number,eighteen,en
+2827,nitton,sv,numeral,,number,nineteen,en
+2828,tjugo,sv,numeral,,number,twenty,en
+2829,tjugoett,sv,numeral,,number,twenty-one,en
+2830,tjugotvå,sv,numeral,,number,twenty-two,en
+2831,trettio,sv,numeral,,number,thirty,en
+2832,fyrtio,sv,numeral,,number,forty,en
+2833,femtio,sv,numeral,,number,fifty,en
+2834,sextio,sv,numeral,,number,sixty,en
+2835,sjuttio,sv,numeral,,number,seventy,en
+2836,åttio,sv,numeral,,number,eighty,en
+2837,nittio,sv,numeral,,number,ninety,en
+2838,hundra,sv,numeral,,number,hundred,en
+2839,etthundra,sv,numeral,,number,one hundred,en
+2840,hundraett,sv,numeral,,number,one hundred and one,en
+2841,tvåhundra,sv,numeral,,number,two hundred,en
+2842,femhundra,sv,numeral,,number,five hundred,en
+2843,tusen,sv,numeral,,number,thousand,en
+2844,ettusen,sv,numeral,,number,one thousand,en
+2845,tvåtusen,sv,numeral,,number,two thousand,en
+2846,tiotusen,sv,numeral,,number,ten thousand,en
+2847,hundratusen,sv,numeral,,number,hundred thousand,en
+2848,miljon,sv,numeral,en,number,million,en
+2849,miljard,sv,numeral,en,number,billion,en
+2850,andra,sv,numeral,,number,second,en
+2851,tredje,sv,numeral,,number,third,en
+2852,fjärde,sv,numeral,,number,fourth,en
+2853,femte,sv,numeral,,number,fifth,en
+2854,sjätte,sv,numeral,,number,sixth,en
+2855,sjunde,sv,numeral,,number,seventh,en
+2856,åttonde,sv,numeral,,number,eighth,en
+2857,nionde,sv,numeral,,number,ninth,en
+2858,tionde,sv,numeral,,number,tenth,en
+2859,elfte,sv,numeral,,number,eleventh,en
+2860,tolfte,sv,numeral,,number,twelfth,en
+2861,trettonde,sv,numeral,,number,thirteenth,en
+2862,fjortonde,sv,numeral,,number,fourteenth,en
+2863,femtonde,sv,numeral,,number,fifteenth,en
+2864,sextonde,sv,numeral,,number,sixteenth,en
+2865,sjuttonde,sv,numeral,,number,seventeenth,en
+2866,artonde,sv,numeral,,number,eighteenth,en
+2867,nittonde,sv,numeral,,number,nineteenth,en
+2868,tjugonde,sv,numeral,,number,twentieth,en
+2869,tjugoförsta,sv,numeral,,number,twenty-first,en
+2870,trettionde,sv,numeral,,number,thirtieth,en
+2871,trettioförsta,sv,numeral,,number,thirty-first,en
+2872,hundrade,sv,numeral,,number,hundredth,en
+2873,tusende,sv,numeral,,number,thousandth,en
+2874,miljonte,sv,numeral,,number,millionth,en
+2875,tredjedel,sv,noun,en,number,third (fraction),en
+2876,fjärdedel,sv,noun,en,number,quarter (fraction),en
+2877,dussin,sv,noun,ett,number,dozen,en
+2878,par,sv,noun,ett,number,pair,en
+2879,måndag,sv,noun,en,weekday,Monday,en
+2880,tisdag,sv,noun,en,weekday,Tuesday,en
+2881,onsdag,sv,noun,en,weekday,Wednesday,en
+2882,torsdag,sv,noun,en,weekday,Thursday,en
+2883,fredag,sv,noun,en,weekday,Friday,en
+2884,lördag,sv,noun,en,weekday,Saturday,en
+2885,söndag,sv,noun,en,weekday,Sunday,en
+2886,januari,sv,noun,en,month,January,en
+2887,februari,sv,noun,en,month,February,en
+2888,mars,sv,noun,en,month,March,en
+2889,april,sv,noun,en,month,April,en
+2890,maj,sv,noun,en,month,May,en
+2891,juni,sv,noun,en,month,June,en
+2892,juli,sv,noun,en,month,July,en
+2893,augusti,sv,noun,en,month,August,en
+2894,september,sv,noun,en,month,September,en
+2895,oktober,sv,noun,en,month,October,en
+2896,november,sv,noun,en,month,November,en
+2897,december,sv,noun,en,month,December,en
+2898,dygn,sv,noun,ett,date,"24-hour period, day and night",en
+2899,veckodag,sv,noun,en,date,day of the week,en
+2900,skottår,sv,noun,ett,date,leap year,en
+2901,årtal,sv,noun,ett,date,year number,en
+2902,förrgår,sv,adverb,,date,the day before yesterday,en
+2903,övermorgon,sv,adverb,,date,the day after tomorrow,en
+2904,Sverige,sv,noun,,country,Sweden,en
+2905,Norge,sv,noun,,country,Norway,en
+2906,Danmark,sv,noun,,country,Denmark,en
+2907,Finland,sv,noun,,country,Finland,en
+2908,Island,sv,noun,,country,Iceland,en
+2909,Estland,sv,noun,,country,Estonia,en
+2910,Lettland,sv,noun,,country,Latvia,en
+2911,Litauen,sv,noun,,country,Lithuania,en
+2912,Polen,sv,noun,,country,Poland,en
+2913,Tyskland,sv,noun,,country,Germany,en
+2914,Nederländerna,sv,noun,,country,the Netherlands,en
+2915,Belgien,sv,noun,,country,Belgium,en
+2916,Frankrike,sv,noun,,country,France,en
+2917,Spanien,sv,noun,,country,Spain,en
+2918,Portugal,sv,noun,,country,Portugal,en
+2919,Italien,sv,noun,,country,Italy,en
+2920,Grekland,sv,noun,,country,Greece,en
+2921,Schweiz,sv,noun,,country,Switzerland,en
+2922,Österrike,sv,noun,,country,Austria,en
+2923,Storbritannien,sv,noun,,country,the United Kingdom,en
+2924,England,sv,noun,,country,England,en
+2925,Irland,sv,noun,,country,Ireland,en
+2926,Tjeckien,sv,noun,,country,the Czech Republic,en
+2927,Ungern,sv,noun,,country,Hungary,en
+2928,Rumänien,sv,noun,,country,Romania,en
+2929,Ukraina,sv,noun,,country,Ukraine,en
+2930,Ryssland,sv,noun,,country,Russia,en
+2931,Turkiet,sv,noun,,country,Turkey,en
+2932,USA,sv,noun,,country,the USA,en
+2933,Kanada,sv,noun,,country,Canada,en
+2934,Mexiko,sv,noun,,country,Mexico,en
+2935,Brasilien,sv,noun,,country,Brazil,en
+2936,Argentina,sv,noun,,country,Argentina,en
+2937,Kina,sv,noun,,country,China,en
+2938,Japan,sv,noun,,country,Japan,en
+2939,Indien,sv,noun,,country,India,en
+2940,Australien,sv,noun,,country,Australia,en
+2941,Egypten,sv,noun,,country,Egypt,en
+2942,Iran,sv,noun,,country,Iran,en
+2943,Syrien,sv,noun,,country,Syria,en
+2944,svenska,sv,noun,en,language,Swedish (language),en
+2945,engelska,sv,noun,en,language,English (language),en
+2946,norska,sv,noun,en,language,Norwegian (language),en
+2947,danska,sv,noun,en,language,Danish (language),en
+2948,finska,sv,noun,en,language,Finnish (language),en
+2949,isländska,sv,noun,en,language,Icelandic (language),en
+2950,tyska,sv,noun,en,language,German (language),en
+2951,franska,sv,noun,en,language,French (language),en
+2952,spanska,sv,noun,en,language,Spanish (language),en
+2953,portugisiska,sv,noun,en,language,Portuguese (language),en
+2954,italienska,sv,noun,en,language,Italian (language),en
+2955,nederländska,sv,noun,en,language,Dutch (language),en
+2956,polska,sv,noun,en,language,Polish (language),en
+2957,ukrainska,sv,noun,en,language,Ukrainian (language),en
+2958,ryska,sv,noun,en,language,Russian (language),en
+2959,grekiska,sv,noun,en,language,Greek (language),en
+2960,turkiska,sv,noun,en,language,Turkish (language),en
+2961,arabiska,sv,noun,en,language,Arabic (language),en
+2962,kinesiska,sv,noun,en,language,Chinese (language),en
+2963,japanska,sv,noun,en,language,Japanese (language),en
+2964,röd,sv,adjective,,color,red,en
+2965,orange,sv,adjective,,color,orange,en
+2966,blå,sv,adjective,,color,blue,en
+2967,lila,sv,adjective,,color,purple,en
+2968,rosa,sv,adjective,,color,pink,en
+2969,brun,sv,adjective,,color,brown,en
+2970,svart,sv,adjective,,color,black,en
+2971,vit,sv,adjective,,color,white,en
+2972,grå,sv,adjective,,color,grey,en
+2973,beige,sv,adjective,,color,beige,en
+2974,turkos,sv,adjective,,color,turquoise,en
+2975,violett,sv,adjective,,color,violet,en
+2976,guldig,sv,adjective,,color,golden,en
+2977,silverfärgad,sv,adjective,,color,silver-coloured,en
+2978,färgglad,sv,adjective,,color,colourful,en
+2979,ljusblå,sv,adjective,,color,light blue,en
+2980,mörkblå,sv,adjective,,color,dark blue,en
+2981,marinblå,sv,adjective,,color,navy blue,en
+2982,himmelsblå,sv,adjective,,color,sky blue,en
+2983,ljusgrön,sv,adjective,,color,light green,en
+2984,mörkgrön,sv,adjective,,color,dark green,en
+2985,olivgrön,sv,adjective,,color,olive green,en
+2986,ljusröd,sv,adjective,,color,light red,en
+2987,mörkröd,sv,adjective,,color,dark red,en
+2988,vinröd,sv,adjective,,color,"wine red, burgundy",en
+2989,ljusbrun,sv,adjective,,color,light brown,en
+2990,mörkbrun,sv,adjective,,color,dark brown,en
+2991,ljusgrå,sv,adjective,,color,light grey,en
+2992,mörkgrå,sv,adjective,,color,dark grey,en
+2993,ljusrosa,sv,adjective,,color,light pink,en
+2994,ljuslila,sv,adjective,,color,light purple,en
+2995,mörklila,sv,adjective,,color,dark purple,en
+2996,ljusgul,sv,adjective,,color,light yellow,en
+2997,blågrön,sv,adjective,,color,blue-green,en
+2998,gulgrön,sv,adjective,,color,yellow-green,en
+2999,gråblå,sv,adjective,,color,grey-blue,en
+3000,rödbrun,sv,adjective,,color,reddish brown,en
+3001,gråsvart,sv,adjective,,color,greyish black,en
