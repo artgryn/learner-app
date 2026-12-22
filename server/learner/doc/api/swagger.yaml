@@ -297,12 +297,40 @@ paths:
                 type: array
                 items: { $ref: '#/components/schemas/ListSummary' }
 
+  /exercise-kinds:
+    get:
+      tags: [Catalog]
+      summary: Discover the exercise kinds this server can generate
+      description: >
+        The exercise vocabulary is open - kinds live in a server-side registry,
+        not in this spec's enum. Fetch this to learn which codes exist and how
+        to draw each one. Safe to cache for a session; treat an unknown code
+        arriving in a session item as renderable via its `renderAs` rather than
+        as an error.
+      responses:
+        '200':
+          description: Registered kinds, in presentation order.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ExerciseKind' }
+
   /lists/{listId}:
     get:
       tags: [Catalog]
       summary: List detail
       parameters:
         - $ref: '#/components/parameters/ListId'
+        - name: base
+          in: query
+          required: true
+          schema: { $ref: '#/components/schemas/LanguageCode' }
+          description: >
+            The learner's base language. Required because practisedExercises
+            depends on the language PAIR: translate and assemble need a
+            translation partner in the base language, so the same list
+            practises a different set of kinds for different base languages.
       responses:
         '200':
           description: List detail
@@ -470,13 +498,17 @@ paths:
       summary: Close the session and submit results
       description: >
         Carries the results array. Server writes, in one transaction:
-        per result an attempt row + a list_progress upsert, then one
-        sessions row. NOT idempotent - `sessionId` is consumed on first call;
-        retrying the same `sessionId` gets 404, it does not replay the same
-        result. Clients must not call this twice for one derived session.
-        Afterward, auto-checks completion: if every word in the list has now
-        reached the mastery threshold, the enrollment flips to
-        status=completed (list_progress is left as-is). The response here
+        per result an attempt row plus a list_progress and a
+        list_progress_kind upsert, then one sessions row. NOT idempotent -
+        `sessionId` is consumed on first call; retrying the same `sessionId`
+        gets 404, it does not replay the same result. Clients must not call
+        this twice for one derived session.
+        Afterward it stamps mastery for each word touched - every exercise kind
+        applicable to that word answered correctly, across at least 3 distinct
+        sessions - and then auto-checks completion: if every word in the list is
+        now mastered, the enrollment flips to status=completed (list_progress is
+        left as-is). Mastery is stamped once and never recomputed, so later
+        content changes cannot revoke it. The response here
         does not surface that flag - the client discovers it via the next
         GET /enrollments/{listId} or GET /me/home.
       parameters:
@@ -697,6 +729,19 @@ components:
       properties:
         listId: { type: integer, format: int64 }
         name: { type: string, example: Swedish Basics }
+        topicGroup:
+          type: string
+          nullable: true
+          description: >
+            Catalog grouping for browse ("Essentials", "Food & drink"). Flat
+            text, authored in the catalog - group the cards by it rather than
+            inferring groups from the name.
+          example: Food & drink
+        description:
+          type: string
+          nullable: true
+          description: One-line summary for the catalog card.
+          example: "apple, pear, banana, orange, lemon, grape, strawberry."
         targetLang: { $ref: '#/components/schemas/LanguageCode' }
         totalWords: { type: integer, example: 2000 }
     ListDetail:
@@ -704,10 +749,22 @@ components:
         - $ref: '#/components/schemas/ListSummary'
         - type: object
           properties:
-            allowedExercises:
+            practisedExercises:
               type: array
-              nullable: true
-              description: Null = all types permitted.
+              description: >
+                The kinds this list will ACTUALLY generate - the union over its
+                words of (what the word's data supports, intersected with the
+                target language's registered kinds, intersected with the
+                curator's restriction). Never null; an empty array means the
+                list cannot currently generate any exercise, which is a content
+                fault worth surfacing.
+
+                Replaces the old `allowedExercises`, which published editorial
+                INTENT as though it were capability and defaulted to all six -
+                it told clients that a list of numbers practises gender choice
+                and inflection, four kinds no word in it can support. Depends on
+                the `base` query parameter, because translate and assemble need
+                a translation partner in the learner's base language.
               items: { $ref: '#/components/schemas/ExerciseType' }
     ListWord:
       type: object
@@ -759,18 +816,30 @@ components:
             the list is actually learned.
         exercisesNeeded:
           type: integer
-          example: 9
+          example: 27
           description: >
-            totalWords × the server's mastery-threshold config. That
-            threshold is NOT exposed as its own field and must not be
-            hardcoded client-side (MVP default is 3, production may differ) -
+            The sum, over the words in this list, of how many exercise kinds
+            each word can be asked - so it varies per word (2 for an
+            uninflected conjunction, 6 for a gendered noun) rather than being
+            totalWords × a constant. There is no mastery-threshold config any
+            more; a word's target comes from its own data. Do not assume two
+            words in a list share a target, and do not assume a fixed set of
+            kinds -
             always compute the fraction as exercisesCompleted/exercisesNeeded,
             never assume the per-word target.
         sessions:
           type: object
           properties:
             done: { type: integer, example: 1 }
-            estimatedTotal: { type: integer, example: 8 }
+            estimatedTotal:
+              type: integer
+              example: 3
+              description: >
+                Server-derived from the session-composition config, not a
+                stored value: sessions needed to introduce every word, plus
+                the tail each word still needs to reach mastery. It is an
+                ESTIMATE and may shift if the server is retuned - never cache
+                it or treat it as a contract on session count.
         lastActiveAt: { type: string, format: date-time }
     WordProgress:
       type: object
@@ -793,7 +862,46 @@ components:
     # ---- exercise type enum ----
     ExerciseType:
       type: string
-      enum: [en_ett, assemble, translate, base_form, produce_form, multi_select]
+      description: >
+        An exercise KIND code. This is an OPEN vocabulary, not a closed enum:
+        kinds are rows in the server's exercise_kind registry, so a new target
+        language can add one (a gender choice for German, a counter drill for
+        Japanese) without an API version bump. Clients MUST NOT switch
+        exhaustively on this value or reject an unknown one - read `renderAs`
+        on the exercise item to draw it, and GET /exercise-kinds to discover
+        what exists. The six below are what ships today, listed as examples
+        rather than as the permitted set.
+      example: translate
+      x-known-values: [translate, assemble, en_ett, base_form, produce_form, multi_select]
+
+    RenderShape:
+      type: string
+      enum: [single_choice, multi_choice, assemble]
+      description: >
+        How to DRAW an exercise, independent of what it tests. Every kind maps
+        onto one of these three, which is what lets a client render a kind it
+        was not built against: single_choice = pick one option, multi_choice =
+        pick several, assemble = build the answer from supplied letters.
+
+    ExerciseKind:
+      type: object
+      required: [code, renderAs, needsPartner]
+      properties:
+        code: { $ref: '#/components/schemas/ExerciseType' }
+        renderAs: { $ref: '#/components/schemas/RenderShape' }
+        requiresFeature:
+          type: string
+          nullable: true
+          description: >
+            Grammatical property the target language must have for this kind to
+            apply, e.g. "gender". Null = no feature gate.
+          example: gender
+        needsPartner:
+          type: boolean
+          description: >
+            True = the kind also needs a translation partner in the learner's
+            base language, so availability depends on the language PAIR rather
+            than on the target language alone.
 
     # ---- session response ----
     SessionResponse:
@@ -867,11 +975,18 @@ components:
         lang: { type: string, example: sv }
     ExerciseItem:
       type: object
-      required: [itemId, itemType, exerciseType, lexemeId, prompt, exercise]
+      required: [itemId, itemType, exerciseType, renderAs, lexemeId, prompt, exercise]
       properties:
         itemId: { type: string }
         itemType: { type: string, enum: [exercise] }
         exerciseType: { $ref: '#/components/schemas/ExerciseType' }
+        renderAs:
+          allOf:
+            - $ref: '#/components/schemas/RenderShape'
+          description: >
+            Draw the exercise from THIS, not from exerciseType. A client that
+            renders the three shapes handles every kind the server will ever
+            add, including ones released after the client shipped.
         lexemeId: { type: integer, format: int64 }
         formType:
           type: string

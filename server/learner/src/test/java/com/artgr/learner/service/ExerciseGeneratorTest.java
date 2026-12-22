@@ -6,7 +6,10 @@ import com.artgr.learner.data.entity.Translation;
 import com.artgr.learner.data.entity.TranslationId;
 import com.artgr.learner.data.entity.WordForm;
 import com.artgr.learner.data.entity.WordFormId;
-import com.artgr.learner.data.enums.ExerciseType;
+import com.artgr.learner.data.entity.CitationForm;
+import com.artgr.learner.data.entity.CitationFormId;
+import com.artgr.learner.data.entity.ExerciseKind;
+import com.artgr.learner.data.enums.ExerciseKinds;
 import com.artgr.learner.data.enums.LanguageCode;
 import com.artgr.learner.data.presentation.AssemblePayload;
 import com.artgr.learner.data.presentation.EnEttPayload;
@@ -14,7 +17,20 @@ import com.artgr.learner.data.presentation.MultiSelectPayload;
 import com.artgr.learner.data.presentation.OptionsPayload;
 import com.artgr.learner.data.presentation.TranslatePayload;
 import com.artgr.learner.data.repository.LexemeRepository;
+import com.artgr.learner.data.repository.CitationFormRepository;
+import com.artgr.learner.data.repository.ExerciseKindRepository;
+import com.artgr.learner.data.repository.LexemeEligibilityRepository;
 import com.artgr.learner.data.repository.WordFormRepository;
+import com.artgr.learner.service.exercise.AssembleBuilder;
+import com.artgr.learner.service.exercise.BaseFormBuilder;
+import com.artgr.learner.service.exercise.EnEttBuilder;
+import com.artgr.learner.service.exercise.ExerciseBuilder;
+import com.artgr.learner.service.exercise.ExerciseSupport;
+import com.artgr.learner.service.exercise.MultiSelectBuilder;
+import com.artgr.learner.service.exercise.ProduceFormBuilder;
+import com.artgr.learner.service.exercise.TranslateBuilder;
+import com.artgr.learner.service.exercise.WordContext;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -37,23 +53,113 @@ class ExerciseGeneratorTest {
 
     private final LexemeRepository lexemeRepository = mock(LexemeRepository.class);
     private final WordFormRepository wordFormRepository = mock(WordFormRepository.class);
-    private final CitationFormResolver citationFormResolver = new CitationFormResolver();
+    // Citation conventions now come from the citation_form table rather than a
+    // hardcoded map, so the unit test seeds the same nine rows the changeset does.
+    private static final List<CitationForm> CITATION_FORMS = List.of(
+            citationForm("sv", "noun", "indef_sg"),
+            citationForm("sv", "verb", "infinitive"),
+            citationForm("sv", "pronoun", "subject"),
+            citationForm("sv", "number", "base"),
+            citationForm("sv", "adjective", "utrum"),
+            citationForm("en", "noun", "sg"),
+            citationForm("en", "verb", "infinitive"),
+            citationForm("en", "pronoun", "subject"),
+            citationForm("en", "adjective", "base"));
 
-    private ExerciseGenerator generator(long seed) {
-        return new ExerciseGenerator(lexemeRepository, wordFormRepository, citationFormResolver, new Random(seed));
+    static final List<String> ALL_KINDS = List.of(
+            ExerciseKinds.TRANSLATE, ExerciseKinds.ASSEMBLE, ExerciseKinds.EN_ETT,
+            ExerciseKinds.BASE_FORM, ExerciseKinds.PRODUCE_FORM, ExerciseKinds.MULTI_SELECT);
+
+    private final CitationFormRepository citationFormRepository = mock(CitationFormRepository.class);
+    private final ExerciseKindRepository exerciseKindRepository = mock(ExerciseKindRepository.class);
+    // Returns nothing by default, so these unit tests exercise pure CAPABILITY.
+    // The curated set is intersected only when present - an uncurated word falls
+    // back to what its data supports, which is what the empty stub represents.
+    private final LexemeEligibilityRepository lexemeEligibilityRepository =
+            mock(LexemeEligibilityRepository.class);
+    private final CitationFormResolver citationFormResolver = new CitationFormResolver(citationFormRepository);
+
+    // Adapts the registry-based generator to the call shapes these tests were
+    // written against, so the assertions below still read as before-and-after
+    // comparable behaviour rather than a rewrite.
+    // Stubbed here, not inside Gen: several tests exercise CitationFormResolver
+    // directly without building a generator, and the resolver caches on first
+    // use - an unstubbed findAll() would cache an empty map for those.
+    @BeforeEach
+    void stubReferenceData() {
+        when(citationFormRepository.findAll()).thenReturn(CITATION_FORMS);
+        when(exerciseKindRepository.findRegisteredFor(org.mockito.ArgumentMatchers.anyString()))
+                .thenReturn(registeredKinds());
+    }
+
+    private Gen generator(long seed) {
+        return new Gen(seed);
+    }
+
+    private final class Gen {
+
+        private final ExerciseGenerator delegate;
+
+        private Gen(long seed) {
+            ExerciseSupport support = new ExerciseSupport(
+                    lexemeRepository, wordFormRepository, citationFormResolver, new Random(seed));
+            List<ExerciseBuilder> builders = List.of(
+                    new TranslateBuilder(support),
+                    new AssembleBuilder(support),
+                    new EnEttBuilder(support),
+                    new BaseFormBuilder(support),
+                    new ProduceFormBuilder(support),
+                    new MultiSelectBuilder(support));
+            this.delegate = new ExerciseGenerator(builders, exerciseKindRepository, lexemeEligibilityRepository);
+        }
+
+        private Set<String> eligibleTypes(Lexeme lexeme, List<WordForm> forms,
+                                          List<Translation> translations, LanguageCode baseLang) {
+            return delegate.eligibleKinds(new WordContext(lexeme, forms, translations, LanguageCode.sv, baseLang));
+        }
+
+        private List<ExerciseBuilder.GeneratedExercise> buildExerciseQueue(
+                Lexeme lexeme, List<WordForm> forms, List<Translation> translations,
+                Set<String> allowed, LanguageCode targetLang, LanguageCode baseLang,
+                int maxCount, boolean isNew) {
+            return delegate.buildExerciseQueue(
+                    new WordContext(lexeme, forms, translations, targetLang, baseLang),
+                    allowed, List.of(), maxCount, isNew);
+        }
+    }
+
+    private static List<ExerciseKind> registeredKinds() {
+        List<ExerciseKind> kinds = new java.util.ArrayList<>();
+        int order = 10;
+        for (String code : ALL_KINDS) {
+            ExerciseKind kind = new ExerciseKind();
+            kind.setCode(code);
+            kind.setRenderShape(ExerciseKinds.SHAPE_SINGLE_CHOICE);
+            kind.setSortOrder(order);
+            order += 10;
+            kinds.add(kind);
+        }
+        return kinds;
+    }
+
+    private static CitationForm citationForm(String lang, String pos, String formType) {
+        CitationForm cf = new CitationForm();
+        cf.setId(new CitationFormId(lang, pos));
+        cf.setFormType(formType);
+        return cf;
     }
 
     @Test
     void enEttEligibleOnlyForGenderedNoun() {
         Lexeme hus = lexeme(1L, SV, "hus", "noun", "ett", 600);
         List<WordForm> husForms = List.of(form(1L, "indef_sg", "hus"));
-        Set<ExerciseType> husEligible = generator(1).eligibleTypes(hus, husForms, List.of(), LanguageCode.en);
-        assertTrue(husEligible.contains(ExerciseType.en_ett));
+        Set<String> husEligible = generator(1).eligibleTypes(hus, husForms, List.of(), LanguageCode.en);
+        assertTrue(husEligible.contains(ExerciseKinds.EN_ETT));
 
         Lexeme jag = lexeme(5L, SV, "jag", "pronoun", null, 5);
         List<WordForm> jagForms = List.of(form(5L, "subject", "jag"));
-        Set<ExerciseType> jagEligible = generator(1).eligibleTypes(jag, jagForms, List.of(), LanguageCode.en);
-        assertFalse(jagEligible.contains(ExerciseType.en_ett));
+        Set<String> jagEligible = generator(1).eligibleTypes(jag, jagForms, List.of(), LanguageCode.en);
+        assertFalse(jagEligible.contains(ExerciseKinds.EN_ETT));
     }
 
     @Test
@@ -61,7 +167,7 @@ class ExerciseGeneratorTest {
         Lexeme hus = lexeme(1L, SV, "hus", "noun", "ett", 600);
         List<WordForm> forms = List.of(form(1L, "indef_sg", "hus"));
 
-        assertFalse(generator(1).eligibleTypes(hus, forms, List.of(), LanguageCode.en).contains(ExerciseType.translate));
+        assertFalse(generator(1).eligibleTypes(hus, forms, List.of(), LanguageCode.en).contains(ExerciseKinds.TRANSLATE));
 
         Lexeme house = lexeme(2L, EN, "house", "noun", null, 500);
         Translation translation = translation(hus, house);
@@ -69,7 +175,7 @@ class ExerciseGeneratorTest {
         // sibling to draw distractors from - see translateRequiresSamePosDistractors.
         Lexeme car = lexeme(8L, EN, "car", "noun", null, 250);
         when(lexemeRepository.findDistractorCandidates("en", "noun", 2L, 500)).thenReturn(List.of(car));
-        assertTrue(generator(1).eligibleTypes(hus, forms, List.of(translation), LanguageCode.en).contains(ExerciseType.translate));
+        assertTrue(generator(1).eligibleTypes(hus, forms, List.of(translation), LanguageCode.en).contains(ExerciseKinds.TRANSLATE));
     }
 
     @Test
@@ -83,7 +189,7 @@ class ExerciseGeneratorTest {
         Translation translation = translation(hus, house);
 
         when(lexemeRepository.findDistractorCandidates("en", "noun", 2L, 500)).thenReturn(List.of());
-        assertFalse(generator(1).eligibleTypes(hus, forms, List.of(translation), LanguageCode.en).contains(ExerciseType.translate),
+        assertFalse(generator(1).eligibleTypes(hus, forms, List.of(translation), LanguageCode.en).contains(ExerciseKinds.TRANSLATE),
                 "no same-pos sibling for 'house' in English -> translate must not be offered");
     }
 
@@ -96,12 +202,12 @@ class ExerciseGeneratorTest {
         List<WordForm> forms = List.of(form(1L, "indef_sg", "hus"), form(1L, "def_sg", "huset"));
 
         when(lexemeRepository.findDistractorCandidates("sv", "noun", 1L, 600)).thenReturn(List.of());
-        assertFalse(generator(1).eligibleTypes(hus, forms, List.of(), LanguageCode.en).contains(ExerciseType.base_form),
+        assertFalse(generator(1).eligibleTypes(hus, forms, List.of(), LanguageCode.en).contains(ExerciseKinds.BASE_FORM),
                 "no same-pos sibling for 'hus' in Swedish -> base_form must not be offered");
 
         Lexeme bil = lexeme(7L, SV, "bil", "noun", "en", 300);
         when(lexemeRepository.findDistractorCandidates("sv", "noun", 1L, 600)).thenReturn(List.of(bil));
-        assertTrue(generator(1).eligibleTypes(hus, forms, List.of(), LanguageCode.en).contains(ExerciseType.base_form));
+        assertTrue(generator(1).eligibleTypes(hus, forms, List.of(), LanguageCode.en).contains(ExerciseKinds.BASE_FORM));
     }
 
     @Test
@@ -112,8 +218,8 @@ class ExerciseGeneratorTest {
         Lexeme jag = lexeme(5L, SV, "jag", "pronoun", null, 5);
         List<WordForm> forms = List.of(form(5L, "subject", "jag"), form(5L, "object", "mig"));
 
-        List<ExerciseGenerator.GeneratedExercise> queue = generator(1)
-                .buildExerciseQueue(jag, forms, List.of(), Set.of(ExerciseType.en_ett), LanguageCode.sv, LanguageCode.en, 2, false);
+        List<ExerciseBuilder.GeneratedExercise> queue = generator(1)
+                .buildExerciseQueue(jag, forms, List.of(), Set.of(ExerciseKinds.EN_ETT), LanguageCode.sv, LanguageCode.en, 2, false);
 
         assertTrue(queue.isEmpty());
     }
@@ -123,16 +229,16 @@ class ExerciseGeneratorTest {
         Lexeme ga = lexeme(3L, SV, "gå", "verb", null, 80);
         List<WordForm> singleForm = List.of(form(3L, "infinitive", "gå"));
         // Only one form - not enough to multi-select from.
-        assertFalse(generator(1).eligibleTypes(ga, singleForm, List.of(), LanguageCode.en).contains(ExerciseType.multi_select));
+        assertFalse(generator(1).eligibleTypes(ga, singleForm, List.of(), LanguageCode.en).contains(ExerciseKinds.MULTI_SELECT));
 
         List<WordForm> twoForms = List.of(form(3L, "infinitive", "gå"), form(3L, "present", "går"));
         // Two forms, but no same-pos sibling lexeme exists yet.
         when(lexemeRepository.findDistractorCandidates("sv", "verb", 3L, 80)).thenReturn(List.of());
-        assertFalse(generator(1).eligibleTypes(ga, twoForms, List.of(), LanguageCode.en).contains(ExerciseType.multi_select));
+        assertFalse(generator(1).eligibleTypes(ga, twoForms, List.of(), LanguageCode.en).contains(ExerciseKinds.MULTI_SELECT));
 
         Lexeme springa = lexeme(7L, SV, "springa", "verb", null, 200);
         when(lexemeRepository.findDistractorCandidates("sv", "verb", 3L, 80)).thenReturn(List.of(springa));
-        assertTrue(generator(1).eligibleTypes(ga, twoForms, List.of(), LanguageCode.en).contains(ExerciseType.multi_select));
+        assertTrue(generator(1).eligibleTypes(ga, twoForms, List.of(), LanguageCode.en).contains(ExerciseKinds.MULTI_SELECT));
     }
 
     @Test
@@ -150,8 +256,8 @@ class ExerciseGeneratorTest {
         when(wordFormRepository.findByLexemeId(10L)).thenReturn(List.of());
         when(wordFormRepository.findByLexemeId(11L)).thenReturn(List.of());
 
-        ExerciseGenerator.GeneratedExercise exercise = generator(1)
-                .buildExerciseQueue(hus, husForms, List.of(translation), Set.of(ExerciseType.translate), LanguageCode.sv, LanguageCode.en, 1, false)
+        ExerciseBuilder.GeneratedExercise exercise = generator(1)
+                .buildExerciseQueue(hus, husForms, List.of(translation), Set.of(ExerciseKinds.TRANSLATE), LanguageCode.sv, LanguageCode.en, 1, false)
                 .get(0);
 
         TranslatePayload payload = (TranslatePayload) exercise.exercise();
@@ -165,8 +271,8 @@ class ExerciseGeneratorTest {
         Lexeme hus = lexeme(1L, SV, "hus", "noun", "ett", 600);
         List<WordForm> forms = List.of(form(1L, "indef_sg", "hus"));
 
-        ExerciseGenerator.GeneratedExercise ex1 = generator(1)
-                .buildExerciseQueue(hus, forms, List.of(), Set.of(ExerciseType.en_ett), LanguageCode.sv, LanguageCode.en, 1, false)
+        ExerciseBuilder.GeneratedExercise ex1 = generator(1)
+                .buildExerciseQueue(hus, forms, List.of(), Set.of(ExerciseKinds.EN_ETT), LanguageCode.sv, LanguageCode.en, 1, false)
                 .get(0);
         EnEttPayload payload = (EnEttPayload) ex1.exercise();
         assertEquals(Set.of("en", "ett"), Set.copyOf(payload.options()));
@@ -186,8 +292,8 @@ class ExerciseGeneratorTest {
                 form(3L, "supine", "gått")
         );
 
-        var a = generator(42).buildExerciseQueue(ga, forms, List.of(), Set.of(ExerciseType.produce_form), LanguageCode.sv, LanguageCode.en, 1, false).get(0);
-        var b = generator(42).buildExerciseQueue(ga, forms, List.of(), Set.of(ExerciseType.produce_form), LanguageCode.sv, LanguageCode.en, 1, false).get(0);
+        var a = generator(42).buildExerciseQueue(ga, forms, List.of(), Set.of(ExerciseKinds.PRODUCE_FORM), LanguageCode.sv, LanguageCode.en, 1, false).get(0);
+        var b = generator(42).buildExerciseQueue(ga, forms, List.of(), Set.of(ExerciseKinds.PRODUCE_FORM), LanguageCode.sv, LanguageCode.en, 1, false).get(0);
 
         OptionsPayload pa = (OptionsPayload) a.exercise();
         OptionsPayload pb = (OptionsPayload) b.exercise();
@@ -197,24 +303,50 @@ class ExerciseGeneratorTest {
 
     @Test
     void assembleLettersIncludeAllAnswerCharactersAndAreShuffled() {
-        Lexeme ga = lexeme(3L, SV, "gå", "verb", null, 80);
-        Lexeme go = lexeme(4L, EN, "go", "verb", null, 40);
-        Translation translation = translation(ga, go);
-        List<WordForm> forms = List.of(form(3L, "preteritum", "gick"));
+        // "skrev" not "gick": the floor measures the CITATION form, and a verb
+        // whose infinitive is 2 letters ("gå") is excluded outright now.
+        Lexeme skriva = lexeme(3L, SV, "skriva", "verb", null, 80);
+        Lexeme write = lexeme(4L, EN, "write", "verb", null, 40);
+        Translation translation = translation(skriva, write);
+        List<WordForm> forms = List.of(form(3L, "infinitive", "skriva"));
 
-        ExerciseGenerator.GeneratedExercise ex = generator(1)
-                .buildExerciseQueue(ga, forms, List.of(translation), Set.of(ExerciseType.assemble), LanguageCode.sv, LanguageCode.en, 1, false)
+        ExerciseBuilder.GeneratedExercise ex = generator(1)
+                .buildExerciseQueue(skriva, forms, List.of(translation), Set.of(ExerciseKinds.ASSEMBLE), LanguageCode.sv, LanguageCode.en, 1, false)
                 .get(0);
         AssemblePayload payload = (AssemblePayload) ex.exercise();
 
-        assertEquals("gick", payload.correctAnswer());
-        assertEquals(4, payload.answerLength());
-        assertTrue(payload.letters().size() > 4, "letters must include decoys beyond the answer length");
+        assertEquals("skriva", payload.correctAnswer());
+        assertEquals(6, payload.answerLength());
+        assertTrue(payload.letters().size() > 6, "letters must include decoys beyond the answer length");
         // Every character of the answer must be present in the letter pool.
         List<String> lettersCopy = new java.util.ArrayList<>(payload.letters());
         for (char c : payload.correctAnswer().toCharArray()) {
             assertTrue(lettersCopy.remove(String.valueOf(c)), "missing answer letter: " + c);
         }
+    }
+
+    @Test
+    void curatedEligibilityRemovesAnExerciseThatTheDataWouldOtherwiseSupport() {
+        // "och" CAN be assembled - it has a translation and a form - but doing so
+        // teaches nothing, so curation drops it. The generator must honour that;
+        // otherwise cleaning the table changes what progress counts but not what
+        // a session actually serves.
+        Lexeme och = lexeme(1L, SV, "och", "conjunction", null, 1);
+        Lexeme and = lexeme(2L, EN, "and", "conjunction", null, 1);
+        Lexeme but = lexeme(7L, EN, "but", "conjunction", null, 2);
+        Translation translation = translation(och, and);
+        List<WordForm> forms = List.of(form(1L, "base", "och"));
+        when(lexemeRepository.findDistractorCandidates("en", "conjunction", 2L, 1)).thenReturn(List.of(but));
+
+        assertTrue(generator(1).eligibleTypes(och, forms, List.of(translation), LanguageCode.en)
+                        .contains(ExerciseKinds.ASSEMBLE),
+                "uncurated, the data alone does support assemble");
+
+        when(lexemeEligibilityRepository.findEligible(1L, "en"))
+                .thenReturn(List.of(ExerciseKinds.TRANSLATE));
+        Set<String> curated = generator(1).eligibleTypes(och, forms, List.of(translation), LanguageCode.en);
+        assertFalse(curated.contains(ExerciseKinds.ASSEMBLE), "curation must remove assemble for a grammar word");
+        assertTrue(curated.contains(ExerciseKinds.TRANSLATE), "and must leave the word something to practise");
     }
 
     @Test
@@ -224,35 +356,38 @@ class ExerciseGeneratorTest {
         // inflection - a non-citation target would show a mismatched clue.
         // Over many draws, only the citation form may ever be the answer -
         // for every pos, not just pronouns (see buildAssemble).
-        Lexeme jag = lexeme(5L, SV, "jag", "pronoun", null, 5);
-        Lexeme i = lexeme(6L, EN, "I", "pronoun", null, 3);
-        Translation translation = translation(jag, i);
+        // 'hennes' not 'jag': assemble now requires >= 4 letters, because
+        // building a 2- or 3-letter word from its own letters plus a decoy or
+        // two is not an exercise.
+        Lexeme hon = lexeme(5L, SV, "hennes", "pronoun", null, 5);
+        Lexeme her = lexeme(6L, EN, "her", "pronoun", null, 3);
+        Translation translation = translation(hon, her);
         List<WordForm> forms = List.of(
-                form(5L, "subject", "jag"), form(5L, "object", "mig"),
-                form(5L, "possessive_c", "min"), form(5L, "possessive_n", "mitt"), form(5L, "possessive_pl", "mina")
+                form(5L, "subject", "hennes"), form(5L, "object", "henne"),
+                form(5L, "possessive_c", "hennes"), form(5L, "possessive_n", "hennes"), form(5L, "possessive_pl", "hennes")
         );
 
         for (long seed = 0; seed < 20; seed++) {
-            ExerciseGenerator.GeneratedExercise ex = generator(seed)
-                    .buildExerciseQueue(jag, forms, List.of(translation), Set.of(ExerciseType.assemble), LanguageCode.sv, LanguageCode.en, 1, false)
+            ExerciseBuilder.GeneratedExercise ex = generator(seed)
+                    .buildExerciseQueue(hon, forms, List.of(translation), Set.of(ExerciseKinds.ASSEMBLE), LanguageCode.sv, LanguageCode.en, 1, false)
                     .get(0);
             AssemblePayload payload = (AssemblePayload) ex.exercise();
-            assertEquals("jag", payload.correctAnswer(), "pronoun assemble must always target the citation form");
+            assertEquals("hennes", payload.correctAnswer(), "pronoun assemble must always target the citation form");
         }
 
         // Verbs must ALSO always target the citation form (infinitive) now -
         // no more form variety for assemble, unlike produce_form/multi_select.
-        Lexeme ga = lexeme(3L, SV, "gå", "verb", null, 80);
-        Lexeme go = lexeme(4L, EN, "go", "verb", null, 40);
-        Translation gaTranslation = translation(ga, go);
-        List<WordForm> gaForms = List.of(
-                form(3L, "infinitive", "gå"), form(3L, "present", "går"), form(3L, "preteritum", "gick")
+        Lexeme skriva = lexeme(3L, SV, "skriva", "verb", null, 80);
+        Lexeme write = lexeme(4L, EN, "write", "verb", null, 40);
+        Translation skrivaTranslation = translation(skriva, write);
+        List<WordForm> skrivaForms = List.of(
+                form(3L, "infinitive", "skriva"), form(3L, "present", "skriver"), form(3L, "preteritum", "skrev")
         );
         for (long seed = 0; seed < 20; seed++) {
-            ExerciseGenerator.GeneratedExercise ex = generator(seed)
-                    .buildExerciseQueue(ga, gaForms, List.of(gaTranslation), Set.of(ExerciseType.assemble), LanguageCode.sv, LanguageCode.en, 1, false)
+            ExerciseBuilder.GeneratedExercise ex = generator(seed)
+                    .buildExerciseQueue(skriva, skrivaForms, List.of(skrivaTranslation), Set.of(ExerciseKinds.ASSEMBLE), LanguageCode.sv, LanguageCode.en, 1, false)
                     .get(0);
-            assertEquals("gå", ((AssemblePayload) ex.exercise()).correctAnswer(),
+            assertEquals("skriva", ((AssemblePayload) ex.exercise()).correctAnswer(),
                     "verb assemble must always target the citation form (infinitive)");
         }
     }
@@ -265,24 +400,28 @@ class ExerciseGeneratorTest {
         // slot 0 - every produce_form exercise this session would have its
         // whole answer key sitting a few items above it in the same
         // response). It's fine once the word already has history (isNew=false).
-        Lexeme ga = lexeme(3L, SV, "gå", "verb", null, 80);
-        Lexeme go = lexeme(4L, EN, "go", "verb", null, 40);
-        Translation translation = translation(ga, go);
+        // "skriva", not "gå": assemble needs >= 4 letters now, and without it
+        // produce_form would be the word's ONLY eligible kind - at which point
+        // the deliberate size()>1 fallback hands it over rather than leaving
+        // the word with nothing, and this test would be asserting the fallback
+        // instead of the exclusion.
+        Lexeme skriva = lexeme(3L, SV, "skriva", "verb", null, 80);
+        Lexeme write = lexeme(4L, EN, "write", "verb", null, 40);
+        Translation translation = translation(skriva, write);
         List<WordForm> forms = List.of(
-                form(3L, "infinitive", "gå"), form(3L, "present", "går"), form(3L, "preteritum", "gick")
+                form(3L, "infinitive", "skriva"), form(3L, "present", "skriver"), form(3L, "preteritum", "skrev")
         );
-        // assemble and produce_form are both eligible for gå without any
-        // distractor stubbing (assemble needs a translation, produce_form
-        // needs sibling forms) - two eligible types is enough to prove the
-        // exclusion.
-        Set<ExerciseType> allTypes = Set.of(ExerciseType.assemble, ExerciseType.produce_form);
+        // assemble and produce_form are both eligible without any distractor
+        // stubbing (assemble needs a translation, produce_form needs sibling
+        // forms) - two eligible kinds is enough to prove the exclusion.
+        Set<String> allTypes = Set.of(ExerciseKinds.ASSEMBLE, ExerciseKinds.PRODUCE_FORM);
 
         for (long seed = 0; seed < 30; seed++) {
-            List<ExerciseGenerator.GeneratedExercise> queue = generator(seed)
-                    .buildExerciseQueue(ga, forms, List.of(translation), allTypes, LanguageCode.sv, LanguageCode.en, 2, true);
-            assertTrue(queue.stream().noneMatch(e -> e.exerciseType() == ExerciseType.produce_form),
+            List<ExerciseBuilder.GeneratedExercise> queue = generator(seed)
+                    .buildExerciseQueue(skriva, forms, List.of(translation), allTypes, LanguageCode.sv, LanguageCode.en, 2, true);
+            assertTrue(queue.stream().noneMatch(e -> ExerciseKinds.PRODUCE_FORM.equals(e.kind())),
                     "produce_form must not appear anywhere in a new word's queue (seed " + seed + ")");
-            assertTrue(queue.stream().anyMatch(e -> e.exerciseType() == ExerciseType.assemble),
+            assertTrue(queue.stream().anyMatch(e -> ExerciseKinds.ASSEMBLE.equals(e.kind())),
                     "assemble should still be queued as the fallback (seed " + seed + ")");
         }
     }
@@ -301,11 +440,11 @@ class ExerciseGeneratorTest {
         // No translation supplied -> assemble/translate ineligible; no
         // distractor stub -> base_form/multi_select ineligible. produce_form
         // (sibling-form-based) is the only type left standing.
-        List<ExerciseGenerator.GeneratedExercise> queue = generator(1)
-                .buildExerciseQueue(ga, forms, List.of(), Set.of(ExerciseType.produce_form), LanguageCode.sv, LanguageCode.en, 1, true);
+        List<ExerciseBuilder.GeneratedExercise> queue = generator(1)
+                .buildExerciseQueue(ga, forms, List.of(), Set.of(ExerciseKinds.PRODUCE_FORM), LanguageCode.sv, LanguageCode.en, 1, true);
 
         assertEquals(1, queue.size());
-        assertEquals(ExerciseType.produce_form, queue.get(0).exerciseType());
+        assertEquals(ExerciseKinds.PRODUCE_FORM, queue.get(0).kind());
     }
 
     @Test
@@ -318,8 +457,8 @@ class ExerciseGeneratorTest {
         when(lexemeRepository.findDistractorCandidates("sv", "noun", 1L, 600)).thenReturn(List.of(bil));
         when(wordFormRepository.findByLexemeId(7L)).thenReturn(List.of(form(7L, "indef_sg", "bil")));
 
-        ExerciseGenerator.GeneratedExercise ex = generator(1)
-                .buildExerciseQueue(hus, husForms, List.of(), Set.of(ExerciseType.base_form), LanguageCode.sv, LanguageCode.en, 1, false)
+        ExerciseBuilder.GeneratedExercise ex = generator(1)
+                .buildExerciseQueue(hus, husForms, List.of(), Set.of(ExerciseKinds.BASE_FORM), LanguageCode.sv, LanguageCode.en, 1, false)
                 .get(0);
         OptionsPayload payload = (OptionsPayload) ex.exercise();
         assertEquals("ett hus", payload.correctAnswer());
@@ -347,8 +486,8 @@ class ExerciseGeneratorTest {
         when(lexemeRepository.findDistractorCandidates("sv", "verb", 3L, 80)).thenReturn(List.of(springa));
         when(wordFormRepository.findByLexemeId(7L)).thenReturn(List.of(form(7L, "infinitive", "springa"), form(7L, "present", "springer")));
 
-        ExerciseGenerator.GeneratedExercise ex = generator(1)
-                .buildExerciseQueue(ga, forms, List.of(), Set.of(ExerciseType.multi_select), LanguageCode.sv, LanguageCode.en, 1, false)
+        ExerciseBuilder.GeneratedExercise ex = generator(1)
+                .buildExerciseQueue(ga, forms, List.of(), Set.of(ExerciseKinds.MULTI_SELECT), LanguageCode.sv, LanguageCode.en, 1, false)
                 .get(0);
         MultiSelectPayload payload = (MultiSelectPayload) ex.exercise();
 
@@ -391,11 +530,11 @@ class ExerciseGeneratorTest {
         // .nextInt(2) returns 1 for every small n, so the "random" pick would
         // be pinned to the same index on every seed and never exercise the
         // citation form at all.
-        ExerciseGenerator generator = generator(1);
+        Gen generator = generator(1);
         Set<String> promptsSeen = new java.util.HashSet<>();
         for (int draw = 0; draw < 40; draw++) {
-            ExerciseGenerator.GeneratedExercise exercise = generator.buildExerciseQueue(
-                    house, forms, List.of(), Set.of(ExerciseType.base_form),
+            ExerciseBuilder.GeneratedExercise exercise = generator.buildExerciseQueue(
+                    house, forms, List.of(), Set.of(ExerciseKinds.BASE_FORM),
                     LanguageCode.en, LanguageCode.sv, 1, false).get(0);
 
             OptionsPayload payload = (OptionsPayload) exercise.exercise();
@@ -417,10 +556,10 @@ class ExerciseGeneratorTest {
         List<WordForm> forms = List.of(form(20L, "base", "snabbt"), form(20L, "comparative", "snabbare"));
         when(lexemeRepository.findDistractorCandidates("sv", "adverb", 20L, 400)).thenReturn(List.of(ofta));
 
-        Set<ExerciseType> eligible = generator(1).eligibleTypes(snabbt, forms, List.of(), LanguageCode.en);
+        Set<String> eligible = generator(1).eligibleTypes(snabbt, forms, List.of(), LanguageCode.en);
 
-        assertFalse(eligible.contains(ExerciseType.base_form), "no citation convention -> no base_form");
-        assertFalse(eligible.contains(ExerciseType.produce_form), "no citation convention -> no produce_form");
+        assertFalse(eligible.contains(ExerciseKinds.BASE_FORM), "no citation convention -> no base_form");
+        assertFalse(eligible.contains(ExerciseKinds.PRODUCE_FORM), "no citation convention -> no produce_form");
         assertFalse(citationFormResolver.hasCitationConvention(snabbt));
     }
 

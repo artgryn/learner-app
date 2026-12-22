@@ -1,0 +1,44 @@
+# =============================================================
+#  Baseline: the schema as it stood when Liquibase was introduced.
+#
+#  Delegates to db/01_schema.sql rather than copying it, so the DDL and its
+#  rationale comments stay in ONE file. 01_schema.sql is self-cleaning
+#  (DROP ... IF EXISTS, then CREATE), which is safe on a fresh database and is
+#  exactly why the precondition below has to exist for every other case.
+#
+#  PRECONDITION, load-bearing: learner_db already carried this schema plus
+#  ingested data (5,792 lexemes, 16,270 word forms, 3,001 translations) before
+#  Liquibase existed. Running the baseline there would DROP all of it.
+#  `onFail: MARK_RAN` + `not tableExists(language)` makes an existing database
+#  record the baseline as applied WITHOUT executing it, so the first Liquibase
+#  run against any pre-Liquibase database is a no-op instead of a wipe.
+#  DO NOT REMOVE. The test profile relies on the other branch: dropFirst clears
+#  the database, the precondition then passes, and the baseline really runs.
+# =============================================================
+databaseChangeLog:
+  - changeSet:
+      id: 001-baseline-schema
+      author: artgr
+      comment: Schema at the point Liquibase was adopted; no-op on databases that already have it.
+      preConditions:
+        - onFail: MARK_RAN
+        - onFailMessage: >-
+            Table "language" already exists - this database predates Liquibase.
+            Baseline recorded as applied without executing it.
+        - not:
+            - tableExists:
+                tableName: language
+      changes:
+        - sqlFile:
+            path: db/01_schema.sql
+            relativeToChangelogFile: false
+            splitStatements: true
+            stripComments: false
+            endDelimiter: ;
+      rollback:
+        - sql:
+            sql: >-
+              DROP TABLE IF EXISTS attempt, sessions, list_progress, user_list,
+              account, list_item, list, translation, word_form, lexeme, language CASCADE
+        - sql:
+            sql: DROP TYPE IF EXISTS exercise_type CASCADE

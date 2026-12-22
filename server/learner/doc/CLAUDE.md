@@ -42,9 +42,13 @@ eventually; pairwise (not a concept hub) is correct at that scale.
 word in two lists is learned twice, independently. This is deliberate.
 
 **Sessions are derived on demand, never precomputed.** A session = "what's due +
-new words, sliced to a 6–10 min budget", computed fresh each time. Only COMPLETED
+new words, sliced to a 7–10 min budget", computed fresh each time. Only COMPLETED
 sessions are logged (`sessions` table). "N sessions total" is an estimate
-(`ceil(list_size / words_per_session)`); "M done" counts logged sessions.
+(`ceil(list_size / new-words-per-session) + 2` — introduce every word, then
+drain the tail, where 2 is the ≥3-spaced-sessions floor minus the session that
+introduced the word); "M done" counts logged sessions. A FLOOR, not an exact
+figure: a word with more applicable kinds than `exercises-per-word-per-session`
+needs extra sessions to cover them all.
 
 **Grading is client-side.** Exercises are generated fully-built on the server
 (question + options + correct answer) and shipped to the client. The client
@@ -96,8 +100,29 @@ account/email/reset as unbuilt — only the JWT/password-verification core is.
 
 Language data: `language`, `lexeme`, `word_form`, `translation`, `list`,
 `list_item`.
-User data: `account`, `user_list` (enrollment), `list_progress`, `sessions`,
-`attempt`.
+**Liquibase owns two tables that are not application data:** `databasechangelog`
+(which changesets ran, with checksums) and `databasechangeloglock` (a one-row
+mutex). Never query or join them from app code, never truncate them, and back up
+`databasechangelog` WITH the data — it is the only record of what has been
+applied, and losing it makes Liquibase re-run every changeset against a database
+that already has them. Two operational notes: editing an already-applied
+changeset file breaks checksum validation on every database that ran it (make a
+NEW changeset instead), and a crash mid-migration can leave `locked = true`,
+after which every start fails with "Could not acquire change log lock" until the
+row is cleared.
+
+Reference data is changelog-owned too: `language` (002), `exercise_kind` +
+`language_exercise_kind` (002), `citation_form` (004). Do NOT truncate these —
+Liquibase will not restore them, since those changesets are already recorded as
+run. `db/wipe_all.sql` deliberately leaves them alone for this reason; a genuine
+from-scratch reset means dropping the database and letting Liquibase rebuild it.
+
+User data: `account`, `user_list` (enrollment), `list_progress`,
+`list_progress_kind` (per-word-per-kind progress — what mastery and
+failure-aware ordering read), `sessions`, `attempt`.
+Derived: `lexeme_exercise_eligibility` (curated per-word exercise sets; a
+snapshot of `lexeme_eligibility_v`, rebuilt by
+`ai_scripts/analyze_eligibility.py`).
 `learning_plan` is computed on demand — NOT a table.
 
 Key relationships and rules:
@@ -256,10 +281,23 @@ delegates to `SessionService`:
   a second call for the same session 404s rather than replaying), writes one
   `attempt` row + upserts `list_progress` per result, writes one `sessions` row,
   then runs `EnrollmentService.completeIfMastered`.
-- Mastery/session-size knobs all live in `SessionProperties`
-  (`app.session.*` in `application.yml`) — `wordsPerSession`,
-  `newWordsPerSession`, `exercisesPerWordPerSession`, `reviewWordsPerSession`,
-  `masteryThreshold` — tunable placeholders, not fixed product decisions.
+- Session-size knobs live in `SessionProperties` (`app.session.*` in
+  `application.yml`) — `newWordsPerSession`, `reviewWordsPerSession`, and
+  `exercisesPerWordPerSession`, which is an UPPER BOUND on how many of a word's
+  remaining kinds one sitting serves, not a quota.
+- **There is no mastery threshold.** A word is mastered when every exercise kind
+  applicable to it has been answered CORRECTLY at least once, across ≥3 distinct
+  sessions. Applicability comes from the word's own data, so the target is 2 for
+  an uninflected conjunction and 6 for a gendered noun.
+- **Exercise kinds are an open vocabulary**, registered in `exercise_kind` and
+  scoped per target language by `language_exercise_kind`. Adding a kind is a row
+  plus one `ExerciseBuilder` bean — no enum, no `ALTER TYPE`, no client release
+  (clients draw from `renderAs`). Never add dispatch that enumerates kinds.
+- **Containment:** `language_exercise_kind(target)` ⊇ union over a list's words
+  of `applicable(word)` ⊇ `applicable(word) ∩ list.allowed_exercises`. The middle
+  term is a UNION, not a subset of any one word — a list can practise gender
+  choice for its nouns while several of its words cannot.
+  `allowed_exercises` is editorial intent and says nothing about capability.
 
 Enrollment specifics: `/lists/{listId}/enroll` is idempotent by
 (userId, listId) — `EnrollmentService.enroll` returns `EnrollResult(enrollment,

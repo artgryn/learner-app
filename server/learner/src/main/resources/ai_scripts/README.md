@@ -14,6 +14,19 @@ Per staging row it writes:
 | `word_form` | paradigms on **both** sides — English is a full target language |
 | `list_item` | membership of list 1 "Swedish base 3000", `position` = frequency rank |
 
+## Two scripts, one cursor
+
+Both `run_chunks.py` and `analyze_eligibility.py` resume from `current_position`
+in `../dbs.yml`. Both are idempotent (one `ON CONFLICT DO NOTHING`, the other
+`DO UPDATE`), so sharing it cannot corrupt data — but **do not interleave them**,
+or each will skip work the other has "already passed". Run one to completion,
+then `--restart` the other.
+
+`analyze_eligibility.py` must run **after** ingestion finishes, never alongside
+it: applicability depends on the same-pos distractor pool as well as the word, so
+a language analysed mid-ingestion records early words as ineligible for
+`translate`, `base_form` and `multi_select` and never revisits them.
+
 ## Running
 
 ```sh
@@ -40,6 +53,7 @@ To re-ingest from scratch, empty the content tables and set
 | file | purpose |
 | ---- | ------- |
 | `run_chunks.py` | the chunk loop: read position, build SQL, commit, advance position |
+| `analyze_eligibility.py` | curates `lexeme_exercise_eligibility`: reads each word's data capability from `lexeme_eligibility_v`, drops exercises that make no sense for that word, writes the result. 50 per chunk, same `current_position` cursor. `--status` reports coverage, `--restart` rewinds to 0 |
 | `morph_sv.py` | Swedish inflection — curated irregulars first, rules second |
 | `morph_en.py` | English inflection — irregular tables plus regular `-s/-ed/-ing` rules |
 | `chunk1.py` | ranks 1–30, hand-authored (see below); emits `chunk1.sql` |

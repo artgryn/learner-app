@@ -12,17 +12,18 @@
 #  `ensureTestDatabase` Gradle task, which `test` depends on - no manual
 #  setup. Opt out with -PskipTestDb to point the suite at an external DB.
 #
-#  sql.init rebuilds it from scratch before every Spring context start:
-#  01_schema.sql drops and recreates every table, db/test_fixture.sql
-#  (src/test/resources) reloads the fixture. Spring Boot orders script
-#  init BEFORE the EntityManagerFactory, so Hibernate's ddl-auto: validate
-#  still sees the freshly created schema.
+#  Liquibase rebuilds it from scratch before every Spring context start:
+#  drop-first clears the schema AND databasechangelog, so the baseline and
+#  the fixture both re-run. This replaced spring.sql.init - the two must not
+#  both be used, since Spring Boot's ordering between script init and
+#  Liquibase is not something to rely on for "schema then data".
+#
+#  drop-first is safe ONLY because this profile points at learner_test_db.
+#  Never activate the test profile against a database holding real data.
 # =============================================================
 spring:
   datasource:
     url: jdbc:postgresql://localhost:15432/learner_test_db
-  sql:
-    init:
-      mode: always
-      schema-locations: classpath:db/01_schema.sql
-      data-locations: classpath:db/test_fixture.sql
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-test.yaml
+    drop-first: true

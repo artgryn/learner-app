@@ -15,14 +15,18 @@ curl http://localhost:8080/v1/languages
 
 curl "http://localhost:8080/v1/lists?target=sv&base=en"
 
-curl http://localhost:8080/v1/lists/1
+curl 'http://localhost:8080/v1/lists/1?base=en'   # base is required - practisedExercises is pair-dependent
+
+# What exercise kinds this server can generate, and how a client should draw each.
+# exerciseType is an OPEN vocabulary - switch on renderAs, never on the code.
+curl http://localhost:8080/v1/exercise-kinds
 ```
 
 Try these too, to exercise the translation-coverage filter and the 404 path:
 
 ```bash
 curl "http://localhost:8080/v1/lists?target=sv&base=ru"   # -> []
-curl http://localhost:8080/v1/lists/9999                  # -> 404 NOT_FOUND
+curl 'http://localhost:8080/v1/lists/9999?base=en'        # -> 404 NOT_FOUND
 ```
 
 ## Progress — real, DB-backed

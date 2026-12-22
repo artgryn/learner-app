@@ -40,17 +40,31 @@ Intro card (itemType: introduce)
 No API — rendered from the item's `card` already in the session response.
 
 
-## Exercise (itemType: exercise) — polymorphic by exerciseType
+## Exercise (itemType: exercise) — polymorphic by **renderAs**
 
 **Purpose:** one graded task.  
 **Components (shared shell):** prompt area (`prompt.text`), instruction label (client-localized from `exerciseType`), answer area (varies), feedback flash (correct/wrong, shown after local grading), auto-advance or Next.  
-**Answer-area variants** (one component per type):
 
-- `en_ett` — two buttons (en / ett),
-- `translate` — option buttons (`options`, in `optionsLang`),
-- `assemble` — letter tiles (`letters`, positional) + answer slots (`answerLength`),
-- `base_form` / `produce_form` — option buttons,
-- `multi_select` — multi-toggle options + confirm.  
+**Switch on `renderAs`, NOT on `exerciseType`.** `exerciseType` is an open
+vocabulary — kinds live in a server-side registry, so a new target language can
+add one (German der/die/das, a Japanese counter drill) without a client release.
+A client that switches exhaustively on `exerciseType` breaks the first time that
+happens; one that switches on `renderAs` renders the new kind correctly on day
+one. Use `exerciseType` only for the instruction label, and fall back to a
+generic label for a code you don't recognize — never refuse to render.
+
+**Answer-area variants — three, not six:**
+
+- `single_choice` — option buttons from `options`, answer is `correctAnswer`.
+  Covers `translate` (options in `optionsLang`), `en_ett` (two buttons, en/ett),
+  `base_form` and `produce_form`, and any future single-answer kind.
+- `multi_choice` — multi-toggle options + confirm, answer is `correctAnswers`.
+  Covers `multi_select`.
+- `assemble` — letter tiles (`letters`, positional) + answer slots
+  (`answerLength`).
+
+`GET /exercise-kinds` lists every registered kind with its `renderAs`, so a
+client can cache labels and verify it handles each shape.  
     **Data:** rendered from the item's `exercise` payload; **graded locally** against `correctAnswer`/`correctAnswers`; result appended to the local buffer.  
     **States:** `presented · answered(correct|wrong, flash) · advancing`. No network.
 

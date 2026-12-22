@@ -1,0 +1,60 @@
+# =============================================================
+#  Liquibase master changelog — the only sanctioned way to change the schema
+#  from here on. Hand-run DDL against a deployed database puts that database
+#  permanently out of step with DATABASECHANGELOG and with every later
+#  changeset that assumes it ran.
+#
+#  Layout
+#    db.changelog-master.yaml      this file - an ordered include list, nothing else
+#    changes/NNN-<slug>.{sql,yaml} one file per change
+#
+#  Conventions
+#    * NEVER edit a changeset that has already run. Liquibase checksums each
+#      one, so editing an applied file fails validation on every database that
+#      applied it. A change means a NEW changeset.
+#    * One logical change per changeset, so a failure rolls back cleanly.
+#    * Keep the numeric prefix sequential - it is how a reviewer reads the
+#      order without resolving includes.
+#    * Prefer Liquibase formatted SQL (.sql) for new changes: this schema
+#      carries extensive rationale comments and SQL keeps them beside the DDL
+#      they explain. 001 is YAML only because it wraps an existing .sql file.
+#    * Always write a rollback. Liquibase cannot infer one for raw SQL.
+#
+#  Test data lives in src/test/resources/db/changelog/db.changelog-test.yaml,
+#  which includes this file and then loads the fixture - fixtures must never
+#  enter the production changelog.
+# =============================================================
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-baseline-schema.yaml
+      relativeToChangelogFile: false
+  - include:
+      file: db/changelog/changes/002-language-reference-data.sql
+      relativeToChangelogFile: false
+  - include:
+      file: db/changelog/changes/002-exercise-kind-registry.sql
+      relativeToChangelogFile: false
+  - include:
+      file: db/changelog/changes/003-exercise-type-to-text.sql
+      relativeToChangelogFile: false
+  - include:
+      file: db/changelog/changes/004-citation-form.sql
+      relativeToChangelogFile: false
+  - include:
+      file: db/changelog/changes/005-lexeme-eligibility.sql
+      relativeToChangelogFile: false
+  - include:
+      file: db/changelog/changes/006-progress-per-kind.sql
+      relativeToChangelogFile: false
+  - include:
+      file: db/changelog/changes/007-mastery-snapshot.sql
+      relativeToChangelogFile: false
+  - include:
+      file: db/changelog/changes/008-assemble-minimum-length.sql
+      relativeToChangelogFile: false
+  - include:
+      file: db/changelog/changes/009-revert-assemble-length-rule.sql
+      relativeToChangelogFile: false
+  - include:
+      file: db/changelog/changes/010-list-description-and-group.sql
+      relativeToChangelogFile: false

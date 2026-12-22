@@ -16,7 +16,8 @@ cannot exist without the enrollment it belongs to.
 - Sessions are **derived on demand** ("what's due + new words"), NOT precomputed.
   This table records only what actually happened.
 - "3 of 8 done": *done* = COUNT rows here for (user, list); *total* =
-  `ceil(list_size / words_per_session)` (estimate, self-corrects).
+  `ceil(list_size / new-words-per-session) + 2` (estimate, self-corrects; 2 = the
+  ≥3-spaced-sessions floor minus the introducing session).
 - Words that were in a session come from [[attempt]] rows referencing `session_id`.
 - Optional for MVP: drop this table and log [[attempt]] with `session_id` NULL if
   session history isn't yet a feature.

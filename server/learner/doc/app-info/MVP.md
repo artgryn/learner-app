@@ -1,10 +1,27 @@
 1. Swedish vocab from English
 2. No AI
 3. Pre-defined lists on the back-end
-4. List split to the 6-10min sessions (sessions **derived on demand**, not precomputed — see [[sessions]] / [[learning_plan]])
+4. List split to short sessions, **derived on demand**, not precomputed — see
+   [[sessions]] / [[learning_plan]].
+   *Session LENGTH is no longer pinned by config. A word is served up to
+   `exercises-per-word-per-session` of its remaining applicable kinds, and words differ
+   (2 for an uninflected conjunction, 6 for a gendered noun), so duration follows the
+   content rather than a target. The earlier 7–10 min tuning assumed a flat
+   `mastery-threshold: 9`, which no longer exists — see item 7.
+   Known shape, measured on the catalog: the FIRST session of a list is always short (no
+   review backlog yet), and grammar-heavy lists run shorter than noun-heavy ones. The ~9s
+   per exercise behind any duration estimate is unmeasured — take it from [[attempt]]
+   timestamps before re-tuning. Letting a session draw review words from OTHER enrolled
+   lists is the structural lever if duration needs to grow; `SessionScheduler` scopes
+   review to a single list today.*
 5. Track progress for each word — keyed **(user, list, word)** in [[list_progress]]; progress not shared across lists. Overall "words known" = `COUNT(DISTINCT lexeme)`.
 6. Track mistakes — via append-only [[attempt]] log (1 INSERT + 1 progress UPDATE per exercise)
 7. Ensure that each word will get some amount of exercises — floor = **≥3 spaced encounters across different sessions**, ideally different exercise types (NOT 3 reps in one session)
+   *Now enforced directly rather than approximated by a rep count: mastery requires every
+   exercise kind applicable to the word to be answered CORRECTLY, across ≥3 distinct sessions,
+   and a kind is never repeated within one word's queue. "Ideally different exercise types" is
+   therefore the definition of mastery, not an aspiration. The ≥3-session clause is a separate
+   gate on purpose — without it a translation-only list would master a word in one sitting.*
 8. Basic exercises to practice [[Exercises]]
 9. Email send functionality: to create account with confirmation code and password reset.
 
@@ -86,7 +103,7 @@ _MVP: base/target are effectively fixed (en→sv), so the pair selector can be d
 #### 6. List detail
 
 **Purpose:** decide whether to enroll.  
-**Components:** list name, size, `allowedExercises` (what kinds of practice), enroll button (or "Continue" if already enrolled), sample words (optional).  
+**Components:** list name, size, `practisedExercises` (the kinds this list will actually generate — not the curator's `allowed_exercises`), enroll button (or "Continue" if already enrolled), sample words (optional).  
 **Data:** `GET /lists/{listId}` → `ListDetail`; enroll via `POST /lists/{listId}/enroll` (body: `baseLang`).  
 **States:**
 

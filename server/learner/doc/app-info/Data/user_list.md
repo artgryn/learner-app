@@ -24,7 +24,7 @@ Carries `base_lang`: the language the user is taught FROM for this enrollment.
 - Per-word progress rows in [[list_progress]] are created lazily as words are studied.
 - **Completion is automatic, server-computed, not a client action.** Checked at the
   end of `POST /sessions/{sessionId}/complete` (`EnrollmentService.completeIfMastered`):
-  when every word's `list_progress.times_practiced` has reached the mastery threshold
+  when every word in the list has `list_progress.mastered_at` set (every applicable exercise kind answered correctly across ≥3 distinct sessions) — there is no mastery threshold any more
   (i.e. `wordsMastered == totalWords`), the row flips `status` -> `completed` and sets
   `completed_at`. **`list_progress` is deliberately left untouched** — only raw
   [[attempt]] rows may ever be pruned on completion, never the progress summary.

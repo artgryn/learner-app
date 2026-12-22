@@ -20,8 +20,14 @@
 BEGIN;
 
 TRUNCATE TABLE
-  attempt, sessions, list_progress, user_list,
+  attempt, sessions, list_progress, list_progress_kind, user_list,
   list_item, list, translation, word_form, lexeme
   RESTART IDENTITY CASCADE;
 
 COMMIT;
+
+-- AFTERWARDS: truncating `lexeme` cascades into lexeme_exercise_eligibility, so
+-- the curated per-word exercise snapshot is gone. Re-ingest, then re-run
+--   python3 ai_scripts/analyze_eligibility.py --restart
+-- or every word falls back to raw data capability (which still works, but
+-- re-offers the exercises curation removed, e.g. assembling "och").

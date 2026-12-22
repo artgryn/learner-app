@@ -12,9 +12,26 @@
 -- =============================================================
 BEGIN;
 
+-- NOTE: `language` is deliberately NOT truncated any more, and neither are the
+-- registry tables (exercise_kind, language_exercise_kind, citation_form).
+-- They are CHANGELOG-OWNED reference data, seeded by changesets 002 and 004.
+-- Truncating language CASCADE would also clear citation_form,
+-- language_exercise_kind and lexeme_exercise_eligibility - and Liquibase would
+-- NOT put them back, because those changesets are already recorded as run in
+-- databasechangelog. The app would start with no registered exercise kinds and
+-- no citation conventions, so every word would generate zero exercises.
+--
+-- For a genuine from-scratch reset, drop the database and let Liquibase rebuild
+-- it, rather than emptying tables it believes it has already populated.
 TRUNCATE TABLE
-  attempt, sessions, list_progress, user_list, account,
-  list_item, list, translation, word_form, lexeme, language
+  attempt, sessions, list_progress, list_progress_kind, user_list, account,
+  list_item, list, translation, word_form, lexeme
   RESTART IDENTITY CASCADE;
 
 COMMIT;
+
+-- AFTERWARDS: truncating `lexeme` cascades into lexeme_exercise_eligibility, so
+-- the curated per-word exercise snapshot is gone. Re-ingest, then re-run
+--   python3 ai_scripts/analyze_eligibility.py --restart
+-- or every word falls back to raw data capability (which still works, but
+-- re-offers the exercises curation removed, e.g. assembling "och").

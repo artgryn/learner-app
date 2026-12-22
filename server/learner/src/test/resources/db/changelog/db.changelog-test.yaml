@@ -1,0 +1,32 @@
+# =============================================================
+#  Test-profile changelog: the production changelog, then the fixture.
+#
+#  Kept separate (and in src/test/resources, off the main classpath) so test
+#  data can never reach a real database - a `context: test` tag on a changeset
+#  inside the production changelog would still ship the INSERTs in the jar.
+#
+#  The fixture reloads on every Spring context start because
+#  application-test.yml sets spring.liquibase.drop-first: true - dropAll clears
+#  the schema AND databasechangelog, so both changesets re-run from scratch.
+#  That reproduces exactly what spring.sql.init used to do for this profile.
+# =============================================================
+databaseChangeLog:
+  - include:
+      file: db/changelog/db.changelog-master.yaml
+      relativeToChangelogFile: false
+  - changeSet:
+      id: 900-test-fixture
+      author: artgr
+      comment: The dataset every @SpringBootTest asserts against. Test databases only.
+      changes:
+        - sqlFile:
+            path: db/test_fixture.sql
+            relativeToChangelogFile: false
+            splitStatements: true
+            stripComments: false
+            endDelimiter: ;
+      rollback:
+        - sql:
+            sql: >-
+              TRUNCATE attempt, sessions, list_progress, user_list, account,
+              list_item, list, translation, word_form, lexeme, language RESTART IDENTITY CASCADE

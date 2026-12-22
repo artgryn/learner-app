@@ -18,22 +18,17 @@ public interface ListProgressRepository extends JpaRepository<ListProgress, List
     @Query("select lp from ListProgress lp where lp.id.userId = :userId and lp.id.listId = :listId")
     List<ListProgress> findByUserIdAndListId(@Param("userId") Long userId, @Param("listId") Long listId);
 
+    // Mastery is stamped at session-complete (ListProgress.masteredAt), not
+    // recomputed here: the test is "every applicable kind answered correctly
+    // across >= 3 spaced sessions", which needs per-kind rows and per-word
+    // applicability and cannot be expressed as a count over this table.
     @Query("select count(lp) from ListProgress lp "
-            + "where lp.id.userId = :userId and lp.id.listId = :listId and lp.timesPracticed >= :threshold")
-    long countMastered(@Param("userId") Long userId, @Param("listId") Long listId, @Param("threshold") int threshold);
-
-    // Sum of each word's practice count, capped at masteryThreshold per word -
-    // "exercises completed toward mastering this list" (extra reps past
-    // mastery don't push progress past 100%). threshold is always passed in
-    // from app config (SessionProperties.masteryThreshold, currently 3 for
-    // MVP but expected to differ in production) - never hardcode it here.
-    @Query("select coalesce(sum(case when lp.timesPracticed > :threshold then :threshold else lp.timesPracticed end), 0) "
-            + "from ListProgress lp where lp.id.userId = :userId and lp.id.listId = :listId")
-    long sumCappedTimesPracticed(@Param("userId") Long userId, @Param("listId") Long listId, @Param("threshold") int threshold);
+            + "where lp.id.userId = :userId and lp.id.listId = :listId and lp.masteredAt is not null")
+    long countMastered(@Param("userId") Long userId, @Param("listId") Long listId);
 
     // Distinct lexeme across ALL lists for this user ("words known" is not
     // list-scoped even though progress itself is - doc/app-info/MVP.md).
     @Query("select count(distinct lp.lexeme.id) from ListProgress lp "
-            + "where lp.id.userId = :userId and lp.timesPracticed >= :threshold")
-    long countDistinctMasteredLexemes(@Param("userId") Long userId, @Param("threshold") int threshold);
+            + "where lp.id.userId = :userId and lp.masteredAt is not null")
+    long countDistinctMasteredLexemes(@Param("userId") Long userId);
 }

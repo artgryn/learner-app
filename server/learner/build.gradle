@@ -29,6 +29,14 @@ dependencies {
 	// this does not add an auth filter chain or enable Spring Security (auth stays
 	// stubbed, see doc/CLAUDE.md).
 	implementation 'org.springframework.security:spring-security-crypto'
+	// Schema migrations. Version is managed by the Spring Boot BOM.
+	// db/changelog/db.changelog-master.yaml is the entry point; see its header
+	// for the rules. ddl-auto stays `validate`, so Hibernate now checks the
+	// entities against whatever Liquibase built.
+	// spring-boot-liquibase carries the autoconfiguration (Spring Boot 4 split
+	// autoconfig out of spring-boot-autoconfigure into per-technology modules,
+	// so liquibase-core ALONE is silently inert - it resolves, and nothing runs).
+	implementation 'org.springframework.boot:spring-boot-liquibase'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
 	runtimeOnly 'org.postgresql:postgresql'

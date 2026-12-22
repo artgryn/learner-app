@@ -1,10 +1,7 @@
 package com.artgr.learner.data.entity;
 
-import com.artgr.learner.data.enums.ExerciseType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -38,11 +35,24 @@ public class WordList {
     @Column(name = "user_id")
     private Long userId;
 
-    // NULL = all exercise types permitted for this list.
-    @Enumerated(EnumType.STRING)
+    // Editorial restriction, NOT capability: what a curator PERMITS here.
+    // NULL = every registered kind. It says nothing about whether any word in
+    // the list can support a named kind, so a value naming kinds no word
+    // supports yields an unteachable list - which is why the catalog publishes
+    // the achievable set instead of this, and why writes should be validated.
+    // Authored catalog content from topic_list_catalog.csv, not generated.
+    @Column(name = "description")
+    private String description;
+
+    // Catalog grouping for browse ("Essentials", "Food & drink"). Flat text
+    // rather than an FK - the groups are an editorial arrangement of the
+    // catalog, not an entity with its own identity.
+    @Column(name = "topic_group")
+    private String topicGroup;
+
     @JdbcTypeCode(SqlTypes.ARRAY)
-    @Column(name = "allowed_exercises", columnDefinition = "exercise_type[]")
-    private Set<ExerciseType> allowedExercises;
+    @Column(name = "allowed_exercises", columnDefinition = "text[]")
+    private Set<String> allowedExercises;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -52,6 +62,11 @@ public class WordList {
     public void setTargetLang(Language targetLang) { this.targetLang = targetLang; }
     public Long getUserId() { return userId; }
     public void setUserId(Long userId) { this.userId = userId; }
-    public Set<ExerciseType> getAllowedExercises() { return allowedExercises; }
-    public void setAllowedExercises(Set<ExerciseType> allowedExercises) { this.allowedExercises = allowedExercises; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    public String getTopicGroup() { return topicGroup; }
+    public void setTopicGroup(String topicGroup) { this.topicGroup = topicGroup; }
+
+    public Set<String> getAllowedExercises() { return allowedExercises; }
+    public void setAllowedExercises(Set<String> allowedExercises) { this.allowedExercises = allowedExercises; }
 }

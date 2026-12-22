@@ -32,7 +32,17 @@ class ProgressControllerTest {
                 .andExpect(jsonPath("$.enrollments[0].totalWords").value(3))
                 .andExpect(jsonPath("$.enrollments[0].wordsMastered").value(0))
                 .andExpect(jsonPath("$.enrollments[0].exercisesCompleted").value(0))
-                .andExpect(jsonPath("$.enrollments[0].exercisesNeeded").value(9))
+                // Sum of each word's APPLICABLE kinds, not totalWords x a flat
+                // threshold: hus (a gendered noun) supports all six, gå and jag
+                // five each - no en_ett, since neither is a gendered noun.
+                // 6 + 5 + 5 = 16.
+                //
+                // The fixture writes no lexeme_exercise_eligibility rows, so
+                // this is the uncurated FALLBACK path: capability only. In the
+                // dev database these words would be curated and `jag` would
+                // lose assemble as a grammar word - deliberately not fixtured
+                // here, so this assertion stays about the fallback.
+                .andExpect(jsonPath("$.enrollments[0].exercisesNeeded").value(16))
                 .andExpect(jsonPath("$.enrollments[0].sessions.done").value(0))
                 .andExpect(jsonPath("$.resume.listId").value(1));
     }

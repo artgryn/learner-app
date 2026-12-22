@@ -1,120 +1,108 @@
 package com.artgr.learner.service;
 
-import com.artgr.learner.data.entity.Lexeme;
-import com.artgr.learner.data.entity.Translation;
-import com.artgr.learner.data.entity.WordForm;
-import com.artgr.learner.data.enums.ExerciseType;
-import com.artgr.learner.data.enums.LanguageCode;
-import com.artgr.learner.data.presentation.AssemblePayload;
-import com.artgr.learner.data.presentation.EnEttPayload;
-import com.artgr.learner.data.presentation.ExercisePayload;
-import com.artgr.learner.data.presentation.MultiSelectPayload;
-import com.artgr.learner.data.presentation.OptionsPayload;
-import com.artgr.learner.data.presentation.Prompt;
-import com.artgr.learner.data.presentation.TranslatePayload;
-import com.artgr.learner.data.repository.LexemeRepository;
-import com.artgr.learner.data.repository.WordFormRepository;
+import com.artgr.learner.data.entity.ExerciseKind;
+import com.artgr.learner.data.entity.ListProgressKind;
+import com.artgr.learner.data.enums.ExerciseKinds;
+import com.artgr.learner.data.repository.ExerciseKindRepository;
+import com.artgr.learner.data.repository.LexemeEligibilityRepository;
+import com.artgr.learner.service.exercise.ExerciseBuilder;
+import com.artgr.learner.service.exercise.WordContext;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.EnumSet;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Optional;
-import java.util.Random;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
-// Owns exercise-type capability rules, exercise building, and distractor
-// selection. Kept separate from SessionScheduler (word selection) and
-// IntroCardBuilder so each is unit-testable on its own.
+// Resolves which exercise kinds a word can be asked and builds its queue for a
+// session. Word SELECTION lives in SessionScheduler; card building in
+// IntroCardBuilder; the per-kind rules in the ExerciseBuilder beans.
+//
+// This class deliberately contains no knowledge of individual kinds. Dispatch
+// is by registry lookup, so adding a kind touches an exercise_kind row and one
+// new @Component and nothing here.
 @Component
 public class ExerciseGenerator {
 
-    // Swedish-only for now (the only MVP target language) - decoy letters
-    // for assemble. Ties into the LanguageCode business-logic seam; extend
-    // per-language when a second target language is added.
-    private static final String SWEDISH_ALPHABET = "abcdefghijklmnopqrstuvwxyzåäö";
+    private final Map<String, ExerciseBuilder> buildersByKind;
+    private final ExerciseKindRepository exerciseKindRepository;
+    private final LexemeEligibilityRepository lexemeEligibilityRepository;
 
-    private final LexemeRepository lexemeRepository;
-    private final WordFormRepository wordFormRepository;
-    private final CitationFormResolver citationFormResolver;
-    private final Random random;
-
-    public ExerciseGenerator(
-            LexemeRepository lexemeRepository,
-            WordFormRepository wordFormRepository,
-            CitationFormResolver citationFormResolver,
-            Random random
-    ) {
-        this.lexemeRepository = lexemeRepository;
-        this.wordFormRepository = wordFormRepository;
-        this.citationFormResolver = citationFormResolver;
-        this.random = random;
+    public ExerciseGenerator(List<ExerciseBuilder> builders,
+                             ExerciseKindRepository exerciseKindRepository,
+                             LexemeEligibilityRepository lexemeEligibilityRepository) {
+        this.buildersByKind = builders.stream()
+                .collect(Collectors.toMap(ExerciseBuilder::kind, Function.identity(),
+                        (a, b) -> { throw new IllegalStateException("Two builders claim kind " + a.kind()); },
+                        LinkedHashMap::new));
+        this.exerciseKindRepository = exerciseKindRepository;
+        this.lexemeEligibilityRepository = lexemeEligibilityRepository;
     }
 
-    // Which types a word supports is a data precondition (doc/CLAUDE.md).
-    // assemble additionally requires a translation, since its prompt cue IS
-    // the base-language translation (no fallback). multi_select additionally
-    // requires same-pos distractor lexemes to exist, matching the explicit
-    // "enough same-pos distractor words exist" rule.
-    public Set<ExerciseType> eligibleTypes(Lexeme lexeme, List<WordForm> forms, List<Translation> translations, LanguageCode baseLang) {
-        Set<ExerciseType> types = EnumSet.noneOf(ExerciseType.class);
-        Optional<Lexeme> translationPartner = findTranslationPartner(lexeme.getId(), translations, baseLang.name());
-
-        if ("noun".equals(lexeme.getPos()) && lexeme.getGender() != null) {
-            types.add(ExerciseType.en_ett);
+    // The middle term of the containment chain: kinds registered for the target
+    // language, that this word's data supports, AND that are worth asking for
+    // this particular word.
+    //
+    // Three gates, each answering a different question:
+    //   registry   - does this language offer the kind at all?
+    //   builder    - can this word's data produce the exercise?
+    //   curated    - is it worth asking? (lexeme_exercise_eligibility)
+    //
+    // The curated set is what makes "assemble `och`" disappear while "assemble
+    // `ko`" stays: both are data-supported, only one teaches anything. It is
+    // intersected rather than trusted outright, so a stale curated row can
+    // never ask for an exercise the word's data cannot build.
+    //
+    // A word with no curated row falls back to capability alone - see
+    // LexemeEligibilityRepository; that keeps newly ingested words teachable
+    // before curation has run.
+    public Set<String> eligibleKinds(WordContext ctx) {
+        Set<String> eligible = new LinkedHashSet<>();
+        for (ExerciseKind registered : exerciseKindRepository.findRegisteredFor(ctx.targetLang().name())) {
+            ExerciseBuilder builder = buildersByKind.get(registered.getCode());
+            // A registered kind with no builder is a deployment skew (row added,
+            // bean not shipped). Skipping keeps sessions working rather than
+            // failing the whole derivation for one unknown code.
+            if (builder != null && builder.supports(ctx)) {
+                eligible.add(registered.getCode());
+            }
         }
-        // translate's distractors are the PARTNER's (base-language) same-pos
-        // pool (buildDistractorCitations(partner,...)) - guard on the
-        // partner having same-pos siblings, same "no any-pos fallback" rule
-        // as LexemeRepository.findDistractorCandidates: a word without
-        // enough same-pos siblings isn't eligible for a choice exercise that
-        // needs them, rather than degrading to a 1-option "choice".
-        if (translationPartner.filter(this::hasSamePosDistractors).isPresent()) {
-            types.add(ExerciseType.translate);
+        List<String> curated = lexemeEligibilityRepository.findEligible(
+                ctx.lexeme().getId(), ctx.baseLang().name());
+        if (curated != null && !curated.isEmpty()) {
+            eligible.retainAll(curated);
         }
-        if (!forms.isEmpty() && translationPartner.isPresent()) {
-            types.add(ExerciseType.assemble);
-        }
-        // base_form and produce_form both single out the citation form - one
-        // asks for it, the other excludes it from what it asks for - so both
-        // need the word's (lang, pos) to HAVE a citation convention. Without
-        // one, nonCitationForms() returns the whole paradigm and the citation
-        // form becomes an askable target while the prompt already shows it
-        // (see CitationFormResolver.hasCitationConvention).
-        boolean hasCitationConvention = citationFormResolver.hasCitationConvention(lexeme);
-        // base_form's distractors are the lexeme's OWN same-pos pool
-        // (buildDistractorCitations(lexeme,...)) - same guard reasoning.
-        if (hasCitationConvention
-                && !citationFormResolver.nonCitationForms(lexeme, forms).isEmpty()
-                && hasSamePosDistractors(lexeme)) {
-            types.add(ExerciseType.base_form);
-        }
-        // produce_form's distractors are sibling forms of THIS word, not
-        // other lexemes (see buildProduceForm) - so its own guard is "enough
-        // distinct forms to offer a real distractor", not same-pos siblings.
-        if (hasCitationConvention
-                && !citationFormResolver.nonCitationForms(lexeme, forms).isEmpty()
-                && distinctFormStrings(forms).size() >= 2) {
-            types.add(ExerciseType.produce_form);
-        }
-        if (distinctFormStrings(forms).size() >= 2 && hasSamePosDistractors(lexeme)) {
-            types.add(ExerciseType.multi_select);
-        }
-        return types;
+        return eligible;
     }
 
-    // Up to maxCount exercises for one word, preferring variety (distinct
-    // types, no repeats) - the algorithm doesn't consult attempt history, so
-    // "variety" here means within this session's queue for the word.
-    public List<GeneratedExercise> buildExerciseQueue(
-            Lexeme lexeme, List<WordForm> forms, List<Translation> translations,
-            Set<ExerciseType> allowedTypes, LanguageCode targetLang, LanguageCode baseLang, int maxCount, boolean isNew
+    // Up to maxCount exercises for one word, ONE PER KIND - a kind is never
+    // repeated within a word's queue. That is why a word with only two
+    // applicable kinds yields two exercises however high maxCount is, and why
+    // mastery is now defined by kind coverage rather than a rep count: a fixed
+    // numeric threshold could never be reached exactly by such a word.
+    //
+    // ORDERING IS DELIBERATE, not random (it used to be a shuffle):
+    //   1. kinds answered WRONG most recently - the point of tracking failures
+    //   2. kinds never attempted - progress toward covering the word
+    //   3. kinds already passed - only to fill the remaining budget
+    // Within a tier, registry sort_order keeps it deterministic, which also
+    // makes sessions reproducible in tests.
+    public List<ExerciseBuilder.GeneratedExercise> buildExerciseQueue(
+            WordContext ctx,
+            Set<String> allowedKinds,
+            Collection<ListProgressKind> history,
+            int maxCount,
+            boolean isNew
     ) {
-        Set<ExerciseType> eligible = eligibleTypes(lexeme, forms, translations, baseLang);
-        if (allowedTypes != null) {
-            eligible = eligible.stream().filter(allowedTypes::contains).collect(Collectors.toSet());
+        Set<String> eligible = eligibleKinds(ctx);
+        if (allowedKinds != null && !allowedKinds.isEmpty()) {
+            eligible.retainAll(allowedKinds);
         }
         if (eligible.isEmpty()) {
             return List.of();
@@ -122,198 +110,49 @@ public class ExerciseGenerator {
 
         // A newly-introduced word's intro card displays its FULL paradigm;
         // produce_form's distractors are always sibling forms of that same
-        // paradigm (see buildProduceForm). Reordering isn't enough - ANY
-        // produce_form exercise this session, anywhere in the queue, has its
-        // whole answer key sitting a few items above it in the same
-        // response. Exclude it entirely for this session; it's fair game
-        // from the word's next session onward, once the card is no longer
-        // part of what's on screen. `translate` is a guaranteed fallback for
-        // every word (data invariant - every lexeme has a translation whose
-        // partner has a same-pos sibling, see 02_seed.sql), so this should
-        // never empty the pool; the size()>1 check is a defensive fallback
-        // only, not the primary mechanism - it's better to give a word its
-        // one remaining exercise type than none at all.
-        Set<ExerciseType> queueable = eligible;
-        if (isNew && eligible.size() > 1 && eligible.contains(ExerciseType.produce_form)) {
-            queueable = EnumSet.copyOf(eligible);
-            queueable.remove(ExerciseType.produce_form);
+        // paradigm. Reordering isn't enough - ANY produce_form exercise this
+        // session, anywhere in the queue, has its whole answer key sitting a few
+        // items above it in the same response. Exclude it entirely for this
+        // session; it's fair game from the word's next session onward, once the
+        // card is no longer on screen. `translate` is a guaranteed fallback for
+        // every word (data invariant: every lexeme has a translation whose
+        // partner has a same-pos sibling), so this should never empty the pool;
+        // the size()>1 check is a defensive fallback only - better to give a
+        // word its one remaining kind than none at all.
+        if (isNew && eligible.size() > 1) {
+            eligible.remove(ExerciseKinds.PRODUCE_FORM);
         }
 
-        List<ExerciseType> pool = new ArrayList<>(queueable);
-        Collections.shuffle(pool, random);
+        Map<String, ListProgressKind> seen = history == null ? Map.of() : history.stream()
+                .collect(Collectors.toMap(h -> h.getId().getKindCode(), Function.identity(), (a, b) -> a));
 
-        List<GeneratedExercise> queue = new ArrayList<>();
-        for (ExerciseType type : pool) {
+        List<String> ordered = new ArrayList<>(eligible);
+        ordered.sort(Comparator.comparingInt(kind -> tier(seen.get(kind))));
+
+        List<ExerciseBuilder.GeneratedExercise> queue = new ArrayList<>();
+        for (String kind : ordered) {
             if (queue.size() >= maxCount) {
                 break;
             }
-            queue.add(build(type, lexeme, forms, translations, targetLang, baseLang));
+            queue.add(buildersByKind.get(kind).build(ctx));
         }
         return queue;
     }
 
-    private GeneratedExercise build(ExerciseType type, Lexeme lexeme, List<WordForm> forms, List<Translation> translations, LanguageCode targetLang, LanguageCode baseLang) {
-        return switch (type) {
-            case en_ett -> buildEnEtt(lexeme, forms, targetLang);
-            case translate -> buildTranslate(lexeme, forms, translations, targetLang, baseLang);
-            case assemble -> buildAssemble(lexeme, forms, translations, baseLang);
-            case base_form -> buildBaseForm(lexeme, forms, targetLang);
-            case produce_form -> buildProduceForm(lexeme, forms, targetLang);
-            case multi_select -> buildMultiSelect(lexeme, forms, targetLang);
-        };
-    }
-
-    private GeneratedExercise buildEnEtt(Lexeme lexeme, List<WordForm> forms, LanguageCode targetLang) {
-        // Bare citation form only - composing the article here would give
-        // away the answer to the exercise that's testing the article itself.
-        List<String> options = new ArrayList<>(List.of("en", "ett"));
-        Collections.shuffle(options, random);
-        return new GeneratedExercise(ExerciseType.en_ett, lexeme.getId(), null,
-                new Prompt(citationFormResolver.citationFormString(lexeme, forms), targetLang),
-                new EnEttPayload(options, lexeme.getGender()));
-    }
-
-    private GeneratedExercise buildTranslate(Lexeme lexeme, List<WordForm> forms, List<Translation> translations, LanguageCode targetLang, LanguageCode baseLang) {
-        Lexeme partner = findTranslationPartner(lexeme.getId(), translations, baseLang.name()).orElseThrow();
-        List<String> options = new ArrayList<>(buildDistractorCitations(partner, 3));
-        String correctAnswer = composedCitation(partner);
-        options.add(correctAnswer);
-        Collections.shuffle(options, random);
-        return new GeneratedExercise(ExerciseType.translate, lexeme.getId(), null,
-                new Prompt(citationFormResolver.citationFormString(lexeme, forms), targetLang),
-                new TranslatePayload(baseLang, options, correctAnswer));
-    }
-
-    private GeneratedExercise buildAssemble(Lexeme lexeme, List<WordForm> forms, List<Translation> translations, LanguageCode baseLang) {
-        // The prompt is always the LEXEME-level translation (e.g. "go"), which
-        // names the CITATION form, not any particular inflection - a
-        // non-citation target (e.g. "gick") would show a mismatched clue
-        // (this used to be pronoun-only, since case forms translate to
-        // genuinely different English words like I/my/me, but the same
-        // mismatch applies to every pos, just less jarringly). Assemble
-        // always targets the citation/base form; other exercise types
-        // (produce_form, multi_select) still provide form variety.
-        List<WordForm> pool = forms.stream().filter(f -> citationFormResolver.isCitationForm(f, lexeme)).toList();
-        if (pool.isEmpty()) {
-            pool = forms;
+    // 0 = most urgent. Stable sort keeps registry order inside each tier.
+    private int tier(ListProgressKind progress) {
+        if (progress == null) {
+            return 1;
         }
-        WordForm target = pool.get(random.nextInt(pool.size()));
-        Lexeme partner = findTranslationPartner(lexeme.getId(), translations, baseLang.name()).orElseThrow();
-        Prompt prompt = new Prompt(partner.getLemma(), baseLang);
-
-        String answer = target.getForm();
-        List<String> letters = new ArrayList<>();
-        answer.chars().forEach(c -> letters.add(String.valueOf((char) c)));
-        int decoyCount = Math.max(1, (int) Math.round(answer.length() * 0.5));
-        for (int i = 0; i < decoyCount; i++) {
-            letters.add(String.valueOf(SWEDISH_ALPHABET.charAt(random.nextInt(SWEDISH_ALPHABET.length()))));
+        if (Boolean.FALSE.equals(progress.getLastIsCorrect())) {
+            return 0;
         }
-        Collections.shuffle(letters, random);
-
-        return new GeneratedExercise(ExerciseType.assemble, lexeme.getId(), target.getId().getFormType(),
-                prompt, new AssemblePayload(letters, answer.length(), answer));
+        return progress.getCorrectCount() > 0 ? 2 : 1;
     }
 
-    private GeneratedExercise buildBaseForm(Lexeme lexeme, List<WordForm> forms, LanguageCode targetLang) {
-        WordForm target = pickRandom(citationFormResolver.nonCitationForms(lexeme, forms));
-        String correctAnswer = citationFormResolver.composedWord(lexeme, forms);
-        List<String> options = new ArrayList<>(buildDistractorCitations(lexeme, 3));
-        options.add(correctAnswer);
-        Collections.shuffle(options, random);
-        return new GeneratedExercise(ExerciseType.base_form, lexeme.getId(), target.getId().getFormType(),
-                new Prompt(target.getForm(), targetLang),
-                new OptionsPayload(options, correctAnswer));
-    }
-
-    private GeneratedExercise buildProduceForm(Lexeme lexeme, List<WordForm> forms, LanguageCode targetLang) {
-        WordForm target = pickRandom(citationFormResolver.nonCitationForms(lexeme, forms));
-        // Distractors are sibling forms of the SAME word (not other
-        // lexemes) - testing confusion within one paradigm, per the
-        // produce_form example in doc/api/swagger.yaml.
-        List<String> options = forms.stream()
-                .map(WordForm::getForm)
-                .filter(f -> !f.equals(target.getForm()))
-                .distinct()
-                .limit(3)
-                .collect(Collectors.toCollection(ArrayList::new));
-        options.add(target.getForm());
-        Collections.shuffle(options, random);
-        // The bare citation form alone ("flicka") doesn't say which sibling form is wanted -
-        // every option is a grammatically valid inflection of it, so without naming the target
-        // (e.g. "definite singular") more than one option reads as defensibly correct.
-        String promptText = citationFormResolver.citationFormString(lexeme, forms)
-                + " (" + citationFormResolver.formTypeLabel(target.getId().getFormType()) + ")";
-        return new GeneratedExercise(ExerciseType.produce_form, lexeme.getId(), target.getId().getFormType(),
-                new Prompt(promptText, targetLang),
-                new OptionsPayload(options, target.getForm()));
-    }
-
-    private GeneratedExercise buildMultiSelect(Lexeme lexeme, List<WordForm> forms, LanguageCode targetLang) {
-        List<String> correctAnswers = new ArrayList<>(distinctFormStrings(forms));
-        List<String> decoys = samePosDistractorLexemes(lexeme).stream()
-                .flatMap(other -> wordFormRepository.findByLexemeId(other.getId()).stream())
-                .map(WordForm::getForm)
-                .filter(f -> !correctAnswers.contains(f))
-                .distinct()
-                .limit(2)
-                .toList();
-        List<String> options = new ArrayList<>(correctAnswers);
-        options.addAll(decoys);
-        Collections.shuffle(options, random);
-        return new GeneratedExercise(ExerciseType.multi_select, lexeme.getId(), null,
-                new Prompt(citationFormResolver.citationFormString(lexeme, forms), targetLang),
-                new MultiSelectPayload(options, correctAnswers));
-    }
-
-    private Set<String> distinctFormStrings(List<WordForm> forms) {
-        return forms.stream().map(WordForm::getForm).collect(Collectors.toSet());
-    }
-
-    // ---- distractors ----
-
-    private List<Lexeme> samePosDistractorLexemes(Lexeme lexeme) {
-        int freqRank = lexeme.getFreqRank() == null ? 0 : lexeme.getFreqRank();
-        return lexemeRepository.findDistractorCandidates(lexeme.getLanguage().getCode(), lexeme.getPos(), lexeme.getId(), freqRank);
-    }
-
-    private boolean hasSamePosDistractors(Lexeme lexeme) {
-        return !samePosDistractorLexemes(lexeme).isEmpty();
-    }
-
-    private String composedCitation(Lexeme lexeme) {
-        return citationFormResolver.composedWord(lexeme, wordFormRepository.findByLexemeId(lexeme.getId()));
-    }
-
-    // Each distractor's OWN citation form, composed with its own article if
-    // applicable - otherwise only the correct answer would carry an
-    // article, giving the answer away.
-    private List<String> buildDistractorCitations(Lexeme answerLexeme, int desiredCount) {
-        String answerCitation = composedCitation(answerLexeme);
-        return samePosDistractorLexemes(answerLexeme).stream()
-                .map(this::composedCitation)
-                .filter(c -> !c.equals(answerCitation))
-                .distinct()
-                .limit(desiredCount)
-                .toList();
-    }
-
-    private Optional<Lexeme> findTranslationPartner(Long lexemeId, List<Translation> translations, String desiredLangCode) {
-        for (Translation t : translations) {
-            Lexeme other = t.getLexemeA().getId().equals(lexemeId) ? t.getLexemeB() : t.getLexemeA();
-            if (other.getLanguage().getCode().equals(desiredLangCode)) {
-                return Optional.of(other);
-            }
-        }
-        return Optional.empty();
-    }
-
-    private WordForm pickRandom(List<WordForm> forms) {
-        return forms.get(random.nextInt(forms.size()));
-    }
-
-    // itemId is deliberately not part of this record - assigned by the
-    // caller (SessionService) once it knows the final interleaved position
-    // in the session's items array.
-    public record GeneratedExercise(ExerciseType exerciseType, Long lexemeId, String formType, Prompt prompt, ExercisePayload exercise) {
+    public String renderShapeOf(String kind) {
+        return exerciseKindRepository.findById(kind)
+                .map(ExerciseKind::getRenderShape)
+                .orElse(ExerciseKinds.SHAPE_SINGLE_CHOICE);
     }
 }

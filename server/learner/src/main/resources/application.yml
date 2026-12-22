@@ -23,8 +23,21 @@ spring:
 #      mode: always
 #      schema-locations: classpath:db/01_schema.sql
 #      data-locations: classpath:db/seed_base.sql
+  liquibase:
+    # Liquibase owns the schema from here on - never hand-run DDL against a
+    # deployed database, or DATABASECHANGELOG stops describing it. See
+    # db/changelog/db.changelog-master.yaml for the changeset rules.
+    #
+    # Safe against the existing learner_db: changeset 001 carries a
+    # `not tableExists(language)` precondition with onFail: MARK_RAN, so a
+    # database that already has the schema records the baseline as applied
+    # instead of running its DROP/CREATE. First run here is a no-op.
+    change-log: classpath:db/changelog/db.changelog-master.yaml
   jpa:
     hibernate:
+      # Liquibase builds the schema; Hibernate only checks the entities match
+      # it. Never switch this to create/update - that would let two different
+      # tools define the same tables.
       ddl-auto: validate
     open-in-view: false
   mail:
@@ -41,11 +54,46 @@ spring:
 
 app:
   session:
-    words-per-session: 5
-    new-words-per-session: 3
-    exercises-per-word-per-session: 2
-    review-words-per-session: 8
-    mastery-threshold: 3
+    # Session SIZE only. These three decide how many words a sitting touches and
+    # how many of each word's exercises it serves - they do not decide what
+    # "mastered" means, and there is no mastery threshold any more.
+    #
+    # MASTERY is per word and comes from data, not config: every exercise kind
+    # applicable to that word, answered correctly, across >= 3 distinct sessions.
+    # A word's target is therefore its own kind count - 1 for a function word
+    # like `och`, 6 for a gendered noun like `bil`. See
+    # doc/app-info/Data/lexeme_exercise_eligibility.md.
+    #
+    # exercises-per-word-per-session is an UPPER BOUND, not a quota. A kind is
+    # never repeated within a word's queue, so a word with fewer applicable
+    # kinds simply yields fewer exercises. Raising it above 3 changes nothing
+    # for most words; measured, 4/5/6 produce identical sessions to 3.
+    #
+    # review-words-per-session should stay at new x 2, the steady-state review
+    # demand: each word introduced needs 2 further sessions to clear the
+    # >= 3-spaced-sessions gate. Below that the tail starves and
+    # ProgressService.estimatedTotalSessions under-counts, so sessions.done/total
+    # pins at 100% while sessions keep coming.
+    #
+    # MEASURED on the real catalog with real curated eligibility (204 lists):
+    # 6.4 min mean, 3.7 p10, 9.0 p90, 13.1 max; 31% of sessions inside 7-10 min,
+    # 37% under 5. The spread is NOT a tuning problem - 61% of it is list
+    # composition (a 6-kind noun list costs 6x a 1-kind grammar list per word)
+    # and 39% is lifecycle (session 1 has no review backlog, the tail drains).
+    # No value of these three narrows it; raising them to 12/3/24 lifts the mean
+    # to 7.2 but pushes the peak to 17.4. Budgeting the session by EXERCISE count
+    # instead of word count is what collapses the peak (13.1 -> 8.4) and that is
+    # a SessionScheduler change, not a config one.
+    #
+    # The ~9s per exercise behind every figure above is an ESTIMATE. `attempt`
+    # carries elapsed_ms - measure the real average before re-tuning anything.
+    #
+    # Removed here over time, both silently ignored by Spring once their fields
+    # went: `words-per-session` (named a session size the scheduler never
+    # produces) and `mastery-threshold` (replaced by per-word kind coverage).
+    new-words-per-session: 9
+    exercises-per-word-per-session: 3
+    review-words-per-session: 18
   # TEMPORARY stand-in for coverage-derived pairs (doc/api/swagger.yaml
   # GET /language-pairs) - the real long-term constraint is translation
   # coverage in the data, not this list. Keep in sync with

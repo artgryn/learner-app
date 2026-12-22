@@ -1,12 +1,15 @@
 package com.artgr.learner.service;
 
+import com.artgr.learner.data.entity.CitationForm;
 import com.artgr.learner.data.entity.Lexeme;
 import com.artgr.learner.data.entity.WordForm;
+import com.artgr.learner.data.repository.CitationFormRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 // Shared by ExerciseGenerator (base_form answers, en_ett/translate/
 // produce_form/multi_select prompts) and IntroCardBuilder (card.word) - both
@@ -15,25 +18,24 @@ import java.util.Optional;
 @Component
 public class CitationFormResolver {
 
-    // (lang, pos) -> the form_type that serves as the citation form, from the
-    // PER-LANGUAGE catalogs in doc/app-info/Data/word_form.md. Keyed by
+    private final CitationFormRepository citationFormRepository;
+
+    public CitationFormResolver(CitationFormRepository citationFormRepository) {
+        this.citationFormRepository = citationFormRepository;
+    }
+
+    // (lang, pos) -> the citation form_type, loaded from the `citation_form`
+    // table rather than hardcoded, so adding a language is a row. Keyed by
     // language as well as pos because the inventories genuinely differ: a
     // Swedish noun cites indef_sg but an English noun cites sg, a Swedish
     // adjective cites utrum but an English one base. A pos-only key resolved
     // those English form_types to nothing, so isCitationForm() was false for
     // the word's ENTIRE paradigm and the citation form could be handed to
     // base_form/produce_form as the form to ask for.
-    private static final Map<String, String> CITATION_FORM_TYPE = Map.ofEntries(
-            Map.entry("sv:noun", "indef_sg"),
-            Map.entry("sv:verb", "infinitive"),
-            Map.entry("sv:pronoun", "subject"),
-            Map.entry("sv:number", "base"),
-            Map.entry("sv:adjective", "utrum"),
-            Map.entry("en:noun", "sg"),
-            Map.entry("en:verb", "infinitive"),
-            Map.entry("en:pronoun", "subject"),
-            Map.entry("en:adjective", "base")
-    );
+    //
+    // Cached on first use: reference data, written only by changesets, and
+    // read on every exercise built.
+    private volatile Map<String, String> citationFormTypes;
 
     // "full name" column of doc/app-info/Data/word_form.md's catalogs - the same
     // labels ingestion/docs already use for these codes. produce_form needs this: its prompt
@@ -72,8 +74,19 @@ public class CitationFormResolver {
             Map.entry("superlative", "superlative")
     );
 
-    private static String citationFormType(Lexeme lexeme) {
-        return CITATION_FORM_TYPE.get(lexeme.getLanguage().getCode() + ":" + lexeme.getPos());
+    private String citationFormType(Lexeme lexeme) {
+        return citationFormTypes().get(lexeme.getLanguage().getCode() + ":" + lexeme.getPos());
+    }
+
+    private Map<String, String> citationFormTypes() {
+        Map<String, String> cached = citationFormTypes;
+        if (cached == null) {
+            cached = citationFormRepository.findAll().stream().collect(Collectors.toMap(
+                    cf -> cf.getId().getLang().trim() + ":" + cf.getId().getPos(),
+                    CitationForm::getFormType));
+            citationFormTypes = cached;
+        }
+        return cached;
     }
 
     // Whether this (lang, pos) has a citation-form convention at all. The

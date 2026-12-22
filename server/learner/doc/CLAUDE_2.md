@@ -44,7 +44,7 @@ word in two lists is learned twice, independently. This is deliberate.
 **Sessions are derived on demand, never precomputed.** A session = "what's due +
 new words, sliced to a 6–10 min budget", computed fresh each time. Only COMPLETED
 sessions are logged (`sessions` table). "N sessions total" is an estimate
-(`ceil(list_size / words_per_session)`); "M done" counts logged sessions.
+(`ceil(list_size / new-words-per-session) + 2`, where 2 is the ≥3-spaced-sessions floor minus the introducing session); "M done" counts logged sessions.
 
 **Grading is client-side.** Exercises are generated fully-built on the server
 (question + options + correct answer) and shipped to the client. The client

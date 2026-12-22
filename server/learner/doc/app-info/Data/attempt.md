@@ -7,7 +7,7 @@ Append-only log. One row per answered exercise. Never updated.
 | `list_id` | `bigint` NOT NULL, FK → list.id | number |
 | `lexeme_id` | `bigint` NOT NULL, FK → lexeme.id | number |
 | `session_id` | `bigint` (nullable), FK → sessions.id | number |
-| `exercise_type` | `exercise_type` NOT NULL | enum |
+| `exercise_type` | `text` NOT NULL, FK → exercise_kind.code | string (open vocabulary) |
 | `form_type` | `text` (nullable) | string |
 | `is_correct` | `boolean` NOT NULL | boolean |
 | `elapsed_ms` | `int` (nullable) | number |

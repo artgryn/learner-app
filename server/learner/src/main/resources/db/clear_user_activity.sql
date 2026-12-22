@@ -18,7 +18,7 @@
 -- =============================================================
 BEGIN;
 
-TRUNCATE TABLE attempt, sessions, list_progress, user_list
+TRUNCATE TABLE attempt, sessions, list_progress, list_progress_kind, user_list
   RESTART IDENTITY CASCADE;
 
 COMMIT;

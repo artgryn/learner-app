@@ -3,32 +3,32 @@ package com.artgr.learner.properties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
-// No fixed session size/composition is documented anywhere beyond "6-10 min"
-// - these are tunable placeholders until real time-based budgeting exists.
-// wordsPerSession is used by ProgressService (estimatedTotal); the other
-// three drive SessionScheduler's actual word selection.
+// Session size/composition. Defaults here must stay in sync with
+// application.yml.
+//
+// There is no masteryThreshold any more: mastery is "every applicable exercise
+// kind answered correctly across >= 3 spaced sessions", so a word's target
+// comes from its own data rather than from a global constant. The old constant
+// was also the source of a real bug - 9 was not divisible by the 2 exercises a
+// kind-poor word can actually earn, so those words overshot to 10 and needed
+// five sessions instead of three.
+//
+// newWordsPerSession and reviewWordsPerSession drive SessionScheduler's word
+// selection; exercisesPerWordPerSession paces how many of a word's remaining
+// kinds are served per sitting.
 @Component
 @ConfigurationProperties(prefix = "app.session")
 public class SessionProperties {
 
-    private int wordsPerSession = 5;
-    private int newWordsPerSession = 3;
-    private int exercisesPerWordPerSession = 2;
-    private int reviewWordsPerSession = 8;
-    // "≥3 spaced encounters across different sessions" is the only mastery
-    // signal documented (doc/app-info/MVP.md); used by ProgressService to
-    // compute wordsMastered/wordsKnown. Not an explicit product decision -
-    // revisit if that changes.
-    private int masteryThreshold = 3;
-
-    public int getWordsPerSession() {
-        return wordsPerSession;
-    }
-
-    public void setWordsPerSession(int wordsPerSession) {
-        this.wordsPerSession = wordsPerSession;
-    }
-
+    private int newWordsPerSession = 9;
+    // How many of a word's remaining applicable kinds to serve in one sitting -
+    // an UPPER BOUND, not a quota. A word with fewer applicable kinds yields
+    // fewer exercises, since a kind is never repeated within a word's queue.
+    private int exercisesPerWordPerSession = 3;
+    // Steady-state review demand: newWordsPerSession x (spaced sessions - 1),
+    // i.e. 9 x 2 = 18. Below it the tail starves and estimatedTotalSessions
+    // under-counts. See application.yml.
+    private int reviewWordsPerSession = 18;
     public int getNewWordsPerSession() {
         return newWordsPerSession;
     }
@@ -53,11 +53,4 @@ public class SessionProperties {
         this.reviewWordsPerSession = reviewWordsPerSession;
     }
 
-    public int getMasteryThreshold() {
-        return masteryThreshold;
-    }
-
-    public void setMasteryThreshold(int masteryThreshold) {
-        this.masteryThreshold = masteryThreshold;
-    }
 }

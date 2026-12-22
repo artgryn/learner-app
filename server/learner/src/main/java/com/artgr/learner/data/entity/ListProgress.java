@@ -1,6 +1,8 @@
 package com.artgr.learner.data.entity;
 
 import jakarta.persistence.Column;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -38,6 +40,25 @@ public class ListProgress {
 
     private OffsetDateTime due;
 
+    // When every applicable kind had been answered correctly across >= 3
+    // distinct sessions. NULL = not yet mastered. Stamped once, at
+    // session-complete, so every later read is a cheap null check instead of a
+    // per-word eligibility query.
+    @Column(name = "mastered_at")
+    private OffsetDateTime masteredAt;
+
+    // The applicable kind set AS IT STOOD when mastery was granted.
+    //
+    // This is what stops a content update from revoking earned progress:
+    // filling the 586 withheld verb paradigms raises those words from 2
+    // applicable kinds to 5, and re-evaluating against today's applicability
+    // would un-master 15% of the catalog. Mastery is a historical statement
+    // about what the learner demonstrated; new data is new material to
+    // practise, not lost progress.
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = "mastered_kinds", columnDefinition = "text[]")
+    private String[] masteredKinds;
+
     public ListProgressId getId() { return id; }
     public void setId(ListProgressId id) { this.id = id; }
     public Lexeme getLexeme() { return lexeme; }
@@ -48,6 +69,11 @@ public class ListProgress {
     public void setCorrect(int correct) { this.correct = correct; }
     public int getWrong() { return wrong; }
     public void setWrong(int wrong) { this.wrong = wrong; }
+    public OffsetDateTime getMasteredAt() { return masteredAt; }
+    public void setMasteredAt(OffsetDateTime masteredAt) { this.masteredAt = masteredAt; }
+    public String[] getMasteredKinds() { return masteredKinds; }
+    public void setMasteredKinds(String[] masteredKinds) { this.masteredKinds = masteredKinds; }
+
     public OffsetDateTime getDue() { return due; }
     public void setDue(OffsetDateTime due) { this.due = due; }
 }

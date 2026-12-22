@@ -1,5 +1,12 @@
 db:
   application:
+    # Only `url` is consumed - host/port/database are parsed out of it. The
+    # username/password below DO NOT WORK and are aspirational: the role
+    # seeduser_learner has rolconnlimit = 0, so it can never connect (Postgres
+    # reports this misleadingly as "too many connections"). Both scripts
+    # therefore connect as myuser/secret - what application.yml and compose.yaml
+    # use - overridable via LEARNER_DB_USER / LEARNER_DB_PASSWORD. Point these
+    # at a real role, or delete them, once one exists.
     url: jdbc:postgresql://localhost:15432/learner_db
     username: seeduser_learner
     password: seedpas
@@ -8,3 +15,7 @@ db:
     username: seeduser
     password: seedpas
 current_position: 3001
+# Last topic_list_catalog.csv `no` loaded by load_catalog.py.
+catalog_position: 204
+# Last list `no` processed by set_allowed_exercises.py.
+allowed_position: 204

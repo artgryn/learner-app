@@ -20,7 +20,10 @@
 BEGIN;
 
 -- ---------- languages ----------
-INSERT INTO language (code, name) VALUES ('sv','Swedish'), ('en','English');
+-- language rows are reference data seeded by changeset 002-language-reference-data;
+-- kept here as a no-op so the fixture still reads as a complete dataset.
+INSERT INTO language (code, name) VALUES ('sv','Swedish'), ('en','English')
+ON CONFLICT (code) DO NOTHING;
 
 -- ---------- lexemes ----------
 INSERT INTO lexeme (id, lang, lemma, pos, gender, infl_class, tema, note, freq_rank) VALUES

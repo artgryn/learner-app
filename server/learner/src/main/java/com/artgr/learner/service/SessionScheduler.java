@@ -47,12 +47,10 @@ public class SessionScheduler {
     // that's still the point of spaced repetition, just not time-gated.
     public List<Candidate> selectCandidates(Long userId, Long listId) {
         List<ListProgress> progressRows = listProgressRepository.findByUserIdAndListId(userId, listId);
-        int masteryThreshold = sessionProperties.getMasteryThreshold();
-
         List<ListProgress> notMastered = new ArrayList<>();
         List<ListProgress> mastered = new ArrayList<>();
         for (ListProgress lp : progressRows) {
-            (lp.getTimesPracticed() >= masteryThreshold ? mastered : notMastered).add(lp);
+            (lp.getMasteredAt() != null ? mastered : notMastered).add(lp);
         }
 
         List<Candidate> candidates = new ArrayList<>();

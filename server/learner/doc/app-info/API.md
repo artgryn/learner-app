@@ -31,9 +31,16 @@ App-only REST API (React Native client, Spring Boot server). No public API. See 
 |---|---|---|
 |GET|`/languages`|supported languages|
 |GET|`/lists?target=sv&base=en`|curated lists for a language pair|
-|GET|`/lists/{listId}`|list detail (name, size, allowedExercises)|
+|GET|`/lists/{listId}`|list detail (name, size, `practisedExercises`); requires `?base=` — the achievable kind set depends on the language pair|
+|GET|`/exercise-kinds`|the exercise kinds this server can generate: `code`, `renderAs`, `requiresFeature`, `needsPartner`|
 
 `/lists` filters by (base, target); the server returns only pairs with translation coverage, so supported combos are emergent from data, not a declared list.
+
+**`exerciseType` is an open vocabulary, not an enum.** Kinds are rows in the server's
+registry, so a new target language can add one without an API version bump. Clients must
+not switch exhaustively on the code or reject an unknown one — read `renderAs`
+(`single_choice` | `multi_choice` | `assemble`) to draw it, and `/exercise-kinds` to
+discover what exists.
 
 ## Enrollment (user_list)
 
@@ -407,7 +414,7 @@ Server loops: per result → 1 INSERT [[attempt]] + 1 UPSERT [[list_progress]]; 
       "totalWords": 3,
       "sessions": {
         "done": 1,
-        "estimatedTotal": 8
+        "estimatedTotal": 3
       },
       "lastActiveAt": "2026-07-26T18:40:00Z"
     }

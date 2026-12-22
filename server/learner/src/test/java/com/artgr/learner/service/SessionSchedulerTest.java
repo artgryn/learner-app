@@ -29,11 +29,14 @@ class SessionSchedulerTest {
         return scheduler(newPerSession, reviewPerSession, 3);
     }
 
-    private SessionScheduler scheduler(int newPerSession, int reviewPerSession, int masteryThreshold) {
+    // masteryThreshold is gone: the scheduler now partitions review candidates
+    // on ListProgress.masteredAt, stamped at session-complete, rather than
+    // comparing a practice count against a global constant. The third argument
+    // is retained so the existing cases read unchanged; it is ignored.
+    private SessionScheduler scheduler(int newPerSession, int reviewPerSession, int ignoredMasteryThreshold) {
         SessionProperties properties = new SessionProperties();
         properties.setNewWordsPerSession(newPerSession);
         properties.setReviewWordsPerSession(reviewPerSession);
-        properties.setMasteryThreshold(masteryThreshold);
         return new SessionScheduler(listItemRepository, listProgressRepository, properties);
     }
 
@@ -62,10 +65,21 @@ class SessionSchedulerTest {
     }
 
     private static ListProgress progress(long userId, long listId, Lexeme lexeme, int timesPracticed) {
+        return progress(userId, listId, lexeme, timesPracticed, false);
+    }
+
+    // mastered is now a STAMP (masteredAt), set at session-complete once every
+    // applicable kind has been answered correctly across >= 3 spaced sessions -
+    // not a practice count compared against a config threshold.
+    private static ListProgress progress(long userId, long listId, Lexeme lexeme,
+                                         int timesPracticed, boolean mastered) {
         ListProgress progress = new ListProgress();
         progress.setId(new ListProgressId(userId, listId, lexeme.getId()));
         progress.setLexeme(lexeme);
         progress.setTimesPracticed(timesPracticed);
+        if (mastered) {
+            progress.setMasteredAt(java.time.OffsetDateTime.now());
+        }
         return progress;
     }
 
@@ -144,7 +158,7 @@ class SessionSchedulerTest {
         // mastered first in repository order, on purpose - the scheduler must
         // reorder, not just pass the DB order through.
         when(listProgressRepository.findByUserIdAndListId(1L, 10L)).thenReturn(
-                List.of(progress(1L, 10L, mastered, 3), progress(1L, 10L, learning, 1)));
+                List.of(progress(1L, 10L, mastered, 3, true), progress(1L, 10L, learning, 1, false)));
         when(listItemRepository.findByListIdOrderByPosition(10L)).thenReturn(List.of());
 
         List<SessionScheduler.Candidate> candidates = scheduler(0, 1, 3).selectCandidates(1L, 10L);

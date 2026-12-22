@@ -1,6 +1,8 @@
 package com.artgr.learner.service;
 
 import com.artgr.learner.data.entity.Attempt;
+import com.artgr.learner.data.entity.ListProgressKind;
+import com.artgr.learner.data.entity.ListProgressKindId;
 import com.artgr.learner.data.entity.LearningSession;
 import com.artgr.learner.data.entity.Lexeme;
 import com.artgr.learner.data.entity.ListProgress;
@@ -9,7 +11,6 @@ import com.artgr.learner.data.entity.Translation;
 import com.artgr.learner.data.entity.UserList;
 import com.artgr.learner.data.entity.WordForm;
 import com.artgr.learner.data.entity.WordList;
-import com.artgr.learner.data.enums.ExerciseType;
 import com.artgr.learner.data.enums.LanguageCode;
 import com.artgr.learner.data.presentation.CompleteResponse;
 import com.artgr.learner.data.presentation.ExerciseItem;
@@ -21,6 +22,7 @@ import com.artgr.learner.data.presentation.SessionResponse;
 import com.artgr.learner.data.presentation.WordProgress;
 import com.artgr.learner.data.repository.AccountRepository;
 import com.artgr.learner.data.repository.AttemptRepository;
+import com.artgr.learner.data.repository.ListProgressKindRepository;
 import com.artgr.learner.data.repository.LearningSessionRepository;
 import com.artgr.learner.data.repository.LexemeRepository;
 import com.artgr.learner.data.repository.ListProgressRepository;
@@ -29,6 +31,8 @@ import com.artgr.learner.data.repository.WordFormRepository;
 import com.artgr.learner.data.repository.WordListRepository;
 import com.artgr.learner.exceptions.NotFoundException;
 import com.artgr.learner.properties.SessionProperties;
+import com.artgr.learner.service.exercise.ExerciseBuilder;
+import com.artgr.learner.service.exercise.WordContext;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,6 +44,7 @@ import java.util.Deque;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -76,6 +81,8 @@ public class SessionService {
     private final AccountRepository accountRepository;
     private final WordListRepository wordListRepository;
     private final LexemeRepository lexemeRepository;
+    private final ListProgressKindRepository listProgressKindRepository;
+    private final ProgressService progressService;
     private final SessionProperties sessionProperties;
 
     private final Map<String, PendingSession> pendingSessions = new ConcurrentHashMap<>();
@@ -93,6 +100,8 @@ public class SessionService {
             AccountRepository accountRepository,
             WordListRepository wordListRepository,
             LexemeRepository lexemeRepository,
+            ListProgressKindRepository listProgressKindRepository,
+            ProgressService progressService,
             SessionProperties sessionProperties
     ) {
         this.enrollmentService = enrollmentService;
@@ -107,6 +116,8 @@ public class SessionService {
         this.accountRepository = accountRepository;
         this.wordListRepository = wordListRepository;
         this.lexemeRepository = lexemeRepository;
+        this.listProgressKindRepository = listProgressKindRepository;
+        this.progressService = progressService;
         this.sessionProperties = sessionProperties;
     }
 
@@ -118,7 +129,7 @@ public class SessionService {
         WordList list = enrollment.getList();
         LanguageCode targetLang = LanguageCode.valueOf(list.getTargetLang().getCode());
         LanguageCode baseLang = LanguageCode.valueOf(enrollment.getBaseLang().getCode());
-        Set<ExerciseType> allowedTypes = list.getAllowedExercises();
+        Set<String> allowedTypes = list.getAllowedExercises();
 
         List<WordPlan> plans = new ArrayList<>();
         for (SessionScheduler.Candidate candidate : sessionScheduler.selectCandidates(userId, listId)) {
@@ -126,9 +137,16 @@ public class SessionService {
             List<WordForm> forms = wordFormRepository.findByLexemeId(lexeme.getId());
             List<Translation> translations = translationRepository.findByLexemeId(lexeme.getId());
 
-            List<ExerciseGenerator.GeneratedExercise> queue = exerciseGenerator.buildExerciseQueue(
-                    lexeme, forms, translations, allowedTypes, targetLang, baseLang,
-                    sessionProperties.getExercisesPerWordPerSession(), candidate.isNew());
+            // History drives kind ORDER, not word selection: a kind this word
+            // got wrong comes back before one it has never seen, which comes
+            // before one it has already passed.
+            List<ExerciseBuilder.GeneratedExercise> queue = exerciseGenerator.buildExerciseQueue(
+                    new WordContext(lexeme, forms, translations, targetLang, baseLang),
+                    allowedTypes,
+                    listProgressKindRepository.findByIdUserIdAndIdListIdAndIdLexemeId(
+                            userId, listId, lexeme.getId()),
+                    sessionProperties.getExercisesPerWordPerSession(),
+                    candidate.isNew());
             if (queue.isEmpty()) {
                 // Word qualifies for nothing under this list's allowed
                 // types - skip rather than fail (doc/CLAUDE.md).
@@ -166,10 +184,11 @@ public class SessionService {
                     index++;
                     plan.introEmitted = true;
                 }
-                ExerciseGenerator.GeneratedExercise generated = plan.exercises.poll();
+                ExerciseBuilder.GeneratedExercise generated = plan.exercises.poll();
                 items.add(new ExerciseItem(
                         "it_%02d".formatted(index),
-                        generated.exerciseType(),
+                        generated.kind(),
+                        exerciseGenerator.renderShapeOf(generated.kind()),
                         generated.lexemeId(),
                         generated.formType(),
                         generated.prompt(),
@@ -212,7 +231,19 @@ public class SessionService {
             attemptRepository.save(attempt);
 
             upsertProgress(pending.userId(), pending.listId(), result.lexemeId(), result.isCorrect());
+            upsertKindProgress(pending.userId(), pending.listId(), result.lexemeId(),
+                    result.exerciseType(), result.isCorrect(), savedSession.getId());
             touchedLexemeIds.add(result.lexemeId());
+        }
+
+        // Stamp mastery for the words this session touched, BEFORE the
+        // enrollment check reads it. Done once per word here rather than on
+        // every progress read, and it records the applicable set as it stood -
+        // later data that widens applicability must not revoke the credit.
+        String baseLang = enrollmentService.requireEnrollment(pending.userId(), pending.listId())
+                .getBaseLang().getCode().trim();
+        for (Long lexemeId : touchedLexemeIds) {
+            stampMasteryIfEarned(pending.userId(), pending.listId(), lexemeId, baseLang);
         }
 
         // Auto-completion check - every word mastered flips the enrollment
@@ -243,6 +274,44 @@ public class SessionService {
         listProgressRepository.save(progress);
     }
 
+    private void stampMasteryIfEarned(Long userId, Long listId, Long lexemeId, String baseLang) {
+        ListProgressId id = new ListProgressId(userId, listId, lexemeId);
+        ListProgress progress = listProgressRepository.findById(id).orElse(null);
+        if (progress == null || progress.getMasteredAt() != null) {
+            return;
+        }
+        progressService.evaluateMastery(userId, listId, lexemeId, baseLang).ifPresent(kinds -> {
+            progress.setMasteredAt(OffsetDateTime.now());
+            progress.setMasteredKinds(kinds);
+            listProgressRepository.save(progress);
+        });
+    }
+
+    // Per-(word, kind) rollup. Mastery reads correctCount; session ordering
+    // reads lastIsCorrect; the >= 3 spaced gate reads sessionsSeen, which is
+    // incremented once per session rather than once per answer - two exercises
+    // of the same kind in one sitting are one spaced encounter, not two.
+    private void upsertKindProgress(Long userId, Long listId, Long lexemeId,
+                                    String kindCode, boolean correct, Long sessionId) {
+        ListProgressKindId id = new ListProgressKindId(userId, listId, lexemeId, kindCode);
+        ListProgressKind progress = listProgressKindRepository.findById(id).orElseGet(() -> {
+            ListProgressKind created = new ListProgressKind();
+            created.setId(id);
+            return created;
+        });
+        if (correct) {
+            progress.setCorrectCount(progress.getCorrectCount() + 1);
+        } else {
+            progress.setWrongCount(progress.getWrongCount() + 1);
+        }
+        progress.setLastIsCorrect(correct);
+        if (!Objects.equals(progress.getLastSessionId(), sessionId)) {
+            progress.setSessionsSeen(progress.getSessionsSeen() + 1);
+            progress.setLastSessionId(sessionId);
+        }
+        listProgressKindRepository.save(progress);
+    }
+
     private List<WordProgress> progressFor(Long userId, Long listId, Set<Long> lexemeIds) {
         return lexemeIds.stream()
                 .map(lexemeId -> listProgressRepository.findById(new ListProgressId(userId, listId, lexemeId)))
@@ -267,10 +336,10 @@ public class SessionService {
     private static final class WordPlan {
         private final Long lexemeId;
         private final IntroduceItem.Card card;
-        private final Deque<ExerciseGenerator.GeneratedExercise> exercises;
+        private final Deque<ExerciseBuilder.GeneratedExercise> exercises;
         private boolean introEmitted;
 
-        private WordPlan(Long lexemeId, IntroduceItem.Card card, Deque<ExerciseGenerator.GeneratedExercise> exercises) {
+        private WordPlan(Long lexemeId, IntroduceItem.Card card, Deque<ExerciseBuilder.GeneratedExercise> exercises) {
             this.lexemeId = lexemeId;
             this.card = card;
             this.exercises = exercises;

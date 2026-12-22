@@ -1,10 +1,7 @@
 package com.artgr.learner.data.entity;
 
-import com.artgr.learner.data.enums.ExerciseType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,8 +10,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.time.OffsetDateTime;
 
@@ -44,10 +39,11 @@ public class Attempt {
     @JoinColumn(name = "session_id")
     private LearningSession session;
 
-    @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    // Kind code, FK-checked against exercise_kind. Plain text, not an enum:
+    // the vocabulary is open so a new language can register a kind without a
+    // type change here.
     @Column(name = "exercise_type", nullable = false)
-    private ExerciseType exerciseType;
+    private String exerciseType;
 
     @Column(name = "form_type")
     private String formType;
@@ -72,8 +68,8 @@ public class Attempt {
     public void setLexeme(Lexeme lexeme) { this.lexeme = lexeme; }
     public LearningSession getSession() { return session; }
     public void setSession(LearningSession session) { this.session = session; }
-    public ExerciseType getExerciseType() { return exerciseType; }
-    public void setExerciseType(ExerciseType exerciseType) { this.exerciseType = exerciseType; }
+    public String getExerciseType() { return exerciseType; }
+    public void setExerciseType(String exerciseType) { this.exerciseType = exerciseType; }
     public String getFormType() { return formType; }
     public void setFormType(String formType) { this.formType = formType; }
     public boolean isCorrect() { return correct; }
